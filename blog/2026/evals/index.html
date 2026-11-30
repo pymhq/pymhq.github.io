@@ -194,7 +194,7 @@
          <div class="post">
             <header class="post-header">
                <h1 class="post-title"><span class="lang-en">The State of AI Evaluation: Models, Agents, Products and Physical AI</span><span class="lang-zh" hidden>AI 评测综述：模型、智能体、产品与物理 AI</span></h1>
-               <p class="post-meta"><span class="lang-en"> Created in Nov 2026<span class="post-readstats"> · 4,803 words · 25 min read</span> </span><span class="lang-zh" hidden> 创建于 2026 年 11 月<span class="post-readstats"> · 约 7,751 字 · 22 分钟阅读</span> </span></p>
+               <p class="post-meta"><span class="lang-en"> Created in Nov 2026<span class="post-readstats"> · 5,076 words · 26 min read</span> </span><span class="lang-zh" hidden> 创建于 2026 年 11 月<span class="post-readstats"> · 约 8,175 字 · 23 分钟阅读</span> </span></p>
                <p class="post-tags"> <a href="/blog/archive/2026/"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/evals"> <i class="fa-solid fa-hashtag fa-sm"></i> evals</a>   <a href="/blog/tag/llm"> <i class="fa-solid fa-hashtag fa-sm"></i> llm</a>   <a href="/blog/tag/agenticai"> <i class="fa-solid fa-hashtag fa-sm"></i> agentic ai</a>   ·   <a href="/blog/category/research"> <i class="fa-solid fa-tag fa-sm"></i> research</a> </p>
             </header>
             <div class="post-views" style="margin:14px 0 18px 0;">
@@ -226,6 +226,7 @@
                      <li><a href="#validity">Who validates the benchmarks?</a></li>
                      <li><a href="#product-evals">Product evals: the loop</a></li>
                      <li><a href="#judges">Judging the judges</a></li>
+                     <li><a href="#rl-envs">From eval to environment</a></li>
                      <li><a href="#adversarial">Adversarial evals</a></li>
                      <li><a href="#physical-ai">Physical AI evals</a></li>
                      <li><a href="#industry">The eval industry</a></li>
@@ -438,7 +439,7 @@
                   <text class="lab m" x="610" y="196" text-anchor="middle" style="font-size:10px">✕ one number</text>
                   <text class="lab m" x="340" y="232" text-anchor="middle">every stage is a place where the eval can lie</text>
                   </svg></div>
-                  <figcaption>The bottom row is the failure to design against at each stage. Most disputes about a benchmark (Section 06) turn out to be a failure in one of these five boxes, not in the model.</figcaption>
+                  <figcaption>The bottom row is the failure to design against at each stage. Most disputes about a benchmark (see <a href="#validity">Who validates the benchmarks?</a>) turn out to be a failure in one of these five boxes, not in the model.</figcaption>
                </figure>
 
                <h3>The dataset: where tasks come from</h3>
@@ -556,6 +557,15 @@
                   If the judge is a small <a href="https://hamel.dev/blog/posts/decision-model-evals/" target="_blank" rel="noopener">decision model</a> that returns a failure probability, do not ship the default 0.5 threshold: sweep it on labeled traces, fix the precision and recall bar before comparing models, and check calibration before reading scores as confidence. In <em>Hamel</em> and <em>Antaripa Saha</em>'s comparison, tuning let a model 4.5× cheaper reach F1 0.79 against 0.87 for the most expensive. Re-tune whenever the prompt changes.
                </p>
 
+               <h2 id="rl-envs">From eval to environment</h2>
+
+               <p>
+                  Take the <a href="#anatomy">anatomy of a task</a> one step further. A task, an environment and a verifier make an eval when you only read the score; feed the same score back as a reward and they make an RL environment. Verifiable-reward RL began where the grader was a unit test or a math answer, and rubrics-as-rewards work extends it to anything an expert can write binary criteria for (a unit test is just a rubric with one essential criterion). So a thousand expert-graded legal tasks bought by a lab are a benchmark and a training signal from the same spend, and the companies that build evals now sell environments too. Mercor, Surge AI and Scale AI do both. <a href="https://mechanize.work/" target="_blank" rel="noopener">Mechanize</a> builds environments for labs, reportedly including Anthropic. Prime Intellect's open <a href="https://primeintellect.ai/blog/environments" target="_blank" rel="noopener">Environments Hub</a> (August 2025) packages environments and evals in one format. Preference Model, which raised a $16M seed led by a16z, open-sourced Karotte, the framework it uses to build environments for frontier labs. Epoch AI's <a href="https://epoch.ai/gradient-updates/state-of-rl-envs" target="_blank" rel="noopener">survey of the market</a> puts typical contracts at six to seven figures per quarter.
+               </p>
+               <p>
+                  The catch is that optimization is a far harsher user than measurement. A judge good enough to report a score can be gamed once a policy trains against it, and, as Preference Model argues, reward hacking found during training is not a noisy benchmark number but a behavior that gets reinforced. Three rules follow. Validate a verifier more strictly before you train on it than before you report with it (TNR matters most; see <a href="#judges">Judging the judges</a>). Scan trajectories for reward hacking, as KiroBench does, instead of trusting the pass rate. And never report a score on an environment you trained on: keep a held-out eval set the training loop never sees, or the eval measures memorization.
+               </p>
+
                <h2 id="adversarial">Adversarial evals</h2>
 
                <p>
@@ -649,10 +659,10 @@
 
                <h3>Mercor and the expert-data companies: evals as training data</h3>
                <p>
-                  Mercor's CEO <em>Brendan Foody</em> told <em>Lenny</em>'s podcast in September 2025 that Mercor works with six of the "Magnificent 7" and all top five AI labs, hiring experts to "create evaluations and training data"; the episode billed it as the fastest company in history from $1M to $500M in revenue, in 17 months. Forbes reported in July 2026 that it was in talks to raise at a $20B valuation. Mercor also publishes its own benchmarks, the <a href="https://www.mercor.com/apex/" target="_blank" rel="noopener">APEX family</a>, built exactly as described in Section 05: professional tasks written by bankers, consultants, lawyers and doctors, graded criterion by criterion.
+                  Mercor's CEO <em>Brendan Foody</em> told <em>Lenny</em>'s podcast in September 2025 that Mercor works with six of the "Magnificent 7" and all top five AI labs, hiring experts to "create evaluations and training data"; the episode billed it as the fastest company in history from $1M to $500M in revenue, in 17 months. Forbes reported in July 2026 that it was in talks to raise at a $20B valuation. Mercor also publishes its own benchmarks, the <a href="https://www.mercor.com/apex/" target="_blank" rel="noopener">APEX family</a>, built exactly as described in <a href="#anatomy">Anatomy of a task</a>: professional tasks written by bankers, consultants, lawyers and doctors, graded criterion by criterion.
                </p>
                <p>
-                  The economic insight is that an expert rubric is simultaneously an eval and a reward signal. A lab that pays for a thousand expert-graded legal tasks gets a benchmark and an RL environment from the same spend. That is why the largest "eval" businesses by revenue are really expert-data businesses (Mercor, Surge AI, Scale AI, Handshake, AfterQuery), and why they compete on recruiting PhDs, lawyers and physicians rather than on software.
+                  Because an expert rubric is both an eval and a reward signal (see <a href="#rl-envs">From eval to environment</a>), the largest "eval" businesses by revenue are really expert-data businesses (Mercor, Surge AI, Scale AI, Handshake, AfterQuery), and they compete on recruiting PhDs, lawyers and physicians rather than on software.
                </p>
 
                <h3 id="kirobench">In-house benchmarks: KiroBench</h3>
@@ -739,6 +749,7 @@
                      <li><a href="#zh-validity">谁来验证基准？</a></li>
                      <li><a href="#zh-product-evals">产品评测：闭环</a></li>
                      <li><a href="#zh-judges">评审员也要被评</a></li>
+                     <li><a href="#zh-rl-envs">从评测到训练环境</a></li>
                      <li><a href="#zh-adversarial">对抗评测</a></li>
                      <li><a href="#zh-physical-ai">物理 AI 评测</a></li>
                      <li><a href="#zh-industry">评测产业</a></li>
@@ -951,7 +962,7 @@
                   <text class="lab m" x="610" y="196" text-anchor="middle" style="font-size:10px">✕ 只看单一数字</text>
                   <text class="lab m" x="340" y="232" text-anchor="middle">每个箭头都是评测可能「说谎」的地方</text>
                   </svg></div>
-                  <figcaption>下面一行是每个环节需要防范的失效。关于基准的大多数争议（第 06 节），最后都会落到这五个框中的某一个，而不是模型本身。</figcaption>
+                  <figcaption>下面一行是每个环节需要防范的失效。关于基准的大多数争议（见<a href="#zh-validity">谁来验证基准？</a>），最后都会落到这五个框中的某一个，而不是模型本身。</figcaption>
                </figure>
 
                <h3>数据集：任务从哪里来</h3>
@@ -1069,6 +1080,15 @@
                   如果评审员是输出失败概率的小型<a href="https://hamel.dev/blog/posts/decision-model-evals/" target="_blank" rel="noopener">决策模型</a>，不要直接用默认的 0.5 阈值：在已标注的 trace 上扫阈值，比较模型前先定好精确率和召回率的门槛，把分数当置信度前先查校准。在 <em>Hamel</em> 与 <em>Antaripa Saha</em> 的比较中，调好阈值后，一个便宜 4.5 倍的模型 F1 达到 0.79，最贵的是 0.87。改了 prompt 就要重新调。
                </p>
 
+               <h2 id="zh-rl-envs">从评测到训练环境</h2>
+
+               <p>
+                  把<a href="#zh-anatomy">任务的构成</a>一节的拆解再往前推一步。任务、环境加评分器，只读分数时是评测；把同一个分数作为奖励反馈回去，它就成了 RL 环境。可验证奖励 RL 起步于评分器是单元测试或数学答案的场景，「细则即奖励」的工作把它推广到任何专家能写出二元标准的任务（单元测试不过是只有一条关键标准的细则）。所以实验室买一千道专家评分的法律任务，同一笔钱既得到基准，也得到训练信号；做评测的公司如今也卖训练环境。Mercor、Surge AI 和 Scale AI 两样都做。<a href="https://mechanize.work/" target="_blank" rel="noopener">Mechanize</a> 为实验室构建环境，据报道客户包括 Anthropic。Prime Intellect 开放的 <a href="https://primeintellect.ai/blog/environments" target="_blank" rel="noopener">Environments Hub</a>（2025 年 8 月）用同一种格式打包环境和评测。Preference Model 拿到了 a16z 领投的 1,600 万美元种子轮，开源了它为前沿实验室构建环境所用的框架 Karotte。Epoch AI 的<a href="https://epoch.ai/gradient-updates/state-of-rl-envs" target="_blank" rel="noopener">市场调研</a>显示，典型合同规模是每季度六到七位数美元。
+               </p>
+               <p>
+                  问题在于，优化比测量苛刻得多。一个足以用来报分的评审员，一旦有策略针对它训练，就可能被钻空子；而且正如 Preference Model 所说，训练中出现的奖励作弊不是一个不准的基准分数，而是会被强化的行为。由此有三条规矩。拿评分器做训练之前，要比拿它报分时验证得更严（最关键的是 TNR，见<a href="#zh-judges">评审员也要被评</a>）。像 KiroBench 那样扫描轨迹查奖励作弊，而不是只看通过率。绝不在训练过的环境上报分：留一份训练循环永远看不到的评测集，否则评测测到的只是记忆。
+               </p>
+
                <h2 id="zh-adversarial">对抗评测</h2>
 
                <p>
@@ -1162,10 +1182,10 @@
 
                <h3>Mercor 与专家数据公司：评测即训练数据</h3>
                <p>
-                  Mercor CEO <em>Brendan Foody</em> 在 2025 年 9 月的 <em>Lenny</em> 播客中说，Mercor 与「七巨头」中的六家以及排名前五的 AI 实验室全部合作，招募专家来「创建评测和训练数据」；那一期节目称它是史上从 100 万美元做到 5 亿美元收入最快的公司，用时 17 个月。福布斯 2026 年 7 月报道，它正在洽谈以 200 亿美元估值融资。Mercor 也发布自己的基准，即 <a href="https://www.mercor.com/apex/" target="_blank" rel="noopener">APEX 系列</a>，构建方式和第 05 节描述的完全一样：由银行家、咨询顾问、律师和医生撰写职业任务，逐条标准打分。
+                  Mercor CEO <em>Brendan Foody</em> 在 2025 年 9 月的 <em>Lenny</em> 播客中说，Mercor 与「七巨头」中的六家以及排名前五的 AI 实验室全部合作，招募专家来「创建评测和训练数据」；那一期节目称它是史上从 100 万美元做到 5 亿美元收入最快的公司，用时 17 个月。福布斯 2026 年 7 月报道，它正在洽谈以 200 亿美元估值融资。Mercor 也发布自己的基准，即 <a href="https://www.mercor.com/apex/" target="_blank" rel="noopener">APEX 系列</a>，构建方式和<a href="#zh-anatomy">任务的构成</a>一节描述的完全一样：由银行家、咨询顾问、律师和医生撰写职业任务，逐条标准打分。
                </p>
                <p>
-                  背后的经济逻辑是：一份专家细则同时是评测，也是奖励信号。一家实验室花钱买一千道专家评分的法律任务，同一笔钱既得到了基准，也得到了 RL 环境。这就是为什么按收入算最大的「评测」业务，其实是专家数据业务（Mercor、Surge AI、Scale AI、Handshake、AfterQuery），也是为什么它们比拼的是招募博士、律师和医生，而不是软件。
+                  因为一份专家细则既是评测也是奖励信号（见<a href="#zh-rl-envs">从评测到训练环境</a>），按收入算最大的「评测」业务，其实是专家数据业务（Mercor、Surge AI、Scale AI、Handshake、AfterQuery），它们比拼的是招募博士、律师和医生，而不是软件。
                </p>
 
                <h3 id="zh-kirobench">公司自建基准：KiroBench</h3>
