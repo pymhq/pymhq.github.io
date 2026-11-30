@@ -5,19 +5,19 @@
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <title>The State of AI Evaluation: Models, Agents, Products and Physical AI</title>
       <meta name="author" content="Peng, Andy">
-      <meta name="description" content="A field guide to AI evaluation in 2026: the benchmarks that matter and who builds them, agent metrics like pass@k and pass^k, KiroBench, benchmark validity, product evals, red teaming and physical AI.">
+      <meta name="description" content="A field guide to AI evaluation in 2026: the benchmarks that matter and who builds them, agent metrics like pass@k and pass^k, benchmark validity, product evals, red teaming and physical AI.">
       <link rel="canonical" href="https://pengandy.com/blog/2026/evals">
 
       <meta property="og:type" content="website">
       <meta property="og:url" content="https://pengandy.com/blog/2026/evals">
       <meta property="og:title" content="The State of AI Evaluation: Models, Agents, Products and Physical AI">
-      <meta property="og:description" content="A field guide to AI evaluation in 2026: benchmarks, pass@k vs pass^k, KiroBench, product evals and physical AI.">
+      <meta property="og:description" content="A field guide to AI evaluation in 2026: benchmarks, pass@k vs pass^k, product evals, the eval industry and physical AI.">
       <meta property="og:image" content="https://pengandy.com/assets/photos/events/2026-evals-book-launch-c-1600.webp">
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:site" content="@pymhq">
       <meta name="twitter:creator" content="@pymhq">
       <meta name="twitter:title" content="The State of AI Evaluation: Models, Agents, Products and Physical AI">
-      <meta name="twitter:description" content="A field guide to AI evaluation in 2026: benchmarks, pass@k vs pass^k, KiroBench, product evals and physical AI.">
+      <meta name="twitter:description" content="A field guide to AI evaluation in 2026: benchmarks, pass@k vs pass^k, product evals, the eval industry and physical AI.">
       <meta name="twitter:image" content="https://pengandy.com/assets/photos/events/2026-evals-book-launch-c-1600.webp">
 
       <link rel="icon" href="/assets/brand/logo-mark.svg" type="image/svg+xml">
@@ -157,15 +157,13 @@
      .ev-formula code { display: block; font: 600 .95rem/1.6 var(--fx-mono); margin: 6px 0; color: var(--fx-text); background: none; }
      .ev-formula .h { font: 700 .7rem/1.4 var(--fx-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--fx-accent); }
      @media (max-width: 560px) { .ev-formula { grid-template-columns: 1fr; } }
-     .post div.lang-en > p.ev-aside, .post div.lang-zh > p.ev-aside {
-       font-family: var(--fx-serif); font-style: italic; font-size: .93rem; line-height: 1.7; color: var(--fx-mute);
-       padding-left: 16px; border-left: 2px solid var(--fx-hair); }
      /* Photo b is landscape (4:3): it gets its own full-width row at its
         native ratio so nobody at the front of the room is cropped out. The
         two portrait shots (3:4) sit side by side beneath it. */
-     .ev-photos { max-width: var(--fx-prose); margin: 22px auto; display: flex; flex-wrap: wrap; gap: 8px; }
-     .ev-photos img { height: 170px; width: auto; border: 1px solid var(--fx-hair); border-radius: 4px; display: block; }
-     @media (max-width: 560px) { .ev-photos img { height: 104px; } }
+     .ev-photos { max-width: var(--fx-prose); margin: 22px auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+     .ev-photos img { flex: 1 1 0; min-width: 0; width: 100%; height: auto; border: 1px solid var(--fx-hair); border-radius: 4px; display: block; }
+     .ev-photos img[height="600"] { flex-grow: 1.3333; }
+     .ev-photos img[height="1067"] { flex-grow: .75; }
      .ev-photos figcaption { flex-basis: 100%; font-family: var(--fx-serif); font-style: italic; font-size: .86rem; color: var(--fx-mute); line-height: 1.6; }
 
      /* reading aids */
@@ -215,7 +213,7 @@
                   Every model launch in 2026 arrives with a wall of numbers: Terminal-Bench, SWE-Bench Pro, Humanity's Last Exam, ARC-AGI-2, OSWorld. Every team shipping an agent eventually learns that none of those numbers tells them whether <em>their</em> agent refunds the right order. Both statements are true, and the gap between them is what this post is about.
                </p>
                <p>
-                  This autumn I spent seven weeks in Shreya Shankar and Hamel Husain's <a href="https://maven.com/parlance-labs/evals" target="_blank" rel="noopener">AI Evals course</a>, went to the launch of their O'Reilly book <em>Evals for AI Engineers</em>, and read through the public benchmark landscape again with fresh eyes. This is the survey I wish I had at the start: who builds the benchmarks that matter, how agent evaluation differs from model evaluation, what a company-internal benchmark like <a href="https://kiro.dev/blog/kirobench/" target="_blank" rel="noopener">KiroBench</a> adds, how to evaluate your own product, and why physical AI is the hardest eval problem of all.
+                  This autumn I spent seven weeks in <em>Shreya Shankar</em> and <em>Hamel Husain</em>'s <a href="https://maven.com/parlance-labs/evals" target="_blank" rel="noopener">AI Evals course</a>, went to the launch of their O'Reilly book <em>Evals for AI Engineers</em>, and read through the public benchmark landscape again with fresh eyes. This is the survey I wish I had at the start: who builds the benchmarks that matter, how agent evaluation differs from model evaluation, what companies learn by building their own benchmarks, how to evaluate your own product, and why physical AI is the hardest eval problem of all.
                </p>
 
                <nav class="fx-toc">
@@ -226,8 +224,6 @@
                      <li><a href="#agent-evals">Agent evals: state, tools and nondeterminism</a></li>
                      <li><a href="#passk">pass@k vs pass^k</a></li>
                      <li><a href="#anatomy">Anatomy of a task: dataset, user, rubric</a></li>
-                     <li><a href="#kirobench">KiroBench: a company benchmark</a></li>
-                     <li><a href="#hurdle">Hurdle: evaluating your product for agents</a></li>
                      <li><a href="#validity">Who validates the benchmarks?</a></li>
                      <li><a href="#product-evals">Product evals: the loop</a></li>
                      <li><a href="#judges">Judging the judges</a></li>
@@ -242,7 +238,7 @@
                <h2 id="taxonomy">A taxonomy of evaluation</h2>
 
                <p>
-                  "Eval" is overloaded. A researcher means a held-out benchmark; a platform team means a CI gate; a product manager means "are users happy". I find it useful to split the field into four families, by <strong>what is being graded</strong> and <strong>who owns the test set</strong>.
+                  "Eval" is overloaded. A researcher means a held-out benchmark; a platform team means a CI gate; a product manager means "are users happy". I find it useful to split the field into four families, by what is being graded and who owns the test set.
                </p>
 
                <figure class="ev-fig">
@@ -252,7 +248,7 @@
                      <div class="c"><div class="h">Family 1</div><div class="n">Model evals</div>
                         <dl><dt>Graded</dt><dd>One output per prompt</dd>
                         <dt>Owner</dt><dd>Academia, labs, independent orgs</dd>
-                        <dt>Metric</dt><dd>Accuracy, pass@1, Elo</dd>
+                        <dt>Metric</dt><dd>Accuracy, pass@1, Elo, time horizon</dd>
                         <dt>Answers</dt><dd>Which model is more capable in general?</dd></dl></div>
                      <div class="c"><div class="h">Family 2</div><div class="n">Agent evals</div>
                         <dl><dt>Graded</dt><dd>A trajectory and the final environment state</dd>
@@ -274,13 +270,13 @@
                </figure>
 
                <p>
-                  Two further axes run through every family. <strong>How is it graded?</strong> Exact match, unit tests and environment-state checks are cheap and stable; LLM judges handle subjective criteria but must themselves be validated; humans and pairwise arenas are the gold standard and the most expensive. <strong>Is it static or live?</strong> Static test sets leak into training data and saturate; live sets (LiveCodeBench, LMArena, private company suites) trade reproducibility for freshness.
+                  Two further axes run through every family. How is it graded? Exact match, unit tests and environment-state checks are cheap and stable; LLM judges handle subjective criteria but must themselves be validated; humans and pairwise arenas are the gold standard and the most expensive. Is it static or live? Static test sets leak into training data and saturate; live sets (LiveCodeBench, LMArena, private company suites) trade reproducibility for freshness.
                </p>
 
                <h2 id="model-evals">Model evals: the benchmarks and who builds them</h2>
 
                <p>
-                  The table below is the shortlist I keep coming back to, grouped by capability. The "builder" column matters more than it looks: a benchmark inherits the incentives and the rigor of whoever maintains it. Status reflects where the frontier sits at the end of 2026.
+                  The table below is the shortlist I keep coming back to, grouped by capability. A benchmark is listed here if it is reported per model to compare models, even when the model runs inside a fixed agent harness (SWE-bench, Terminal-Bench, METR); the next section covers benchmarks where operating in an interactive environment is itself the test. The "builder" column matters more than it looks: a benchmark inherits the incentives and the rigor of whoever maintains it. Status reflects where the frontier sits at the end of 2026.
                </p>
 
                <div class="ev-tbl">
@@ -288,20 +284,27 @@
                      <thead><tr><th>Benchmark</th><th>Builder</th><th>Measures</th><th>Status</th></tr></thead>
                      <tbody>
                         <tr class="grp"><td colspan="4">Knowledge and reasoning</td></tr>
-                        <tr><td><a href="https://arxiv.org/abs/2009.03300" target="_blank" rel="noopener">MMLU</a></td><td>UC Berkeley (Hendrycks et al., 2020)</td><td>57-subject multiple choice</td><td class="st">Saturated</td></tr>
+                        <tr><td><a href="https://arxiv.org/abs/2009.03300" target="_blank" rel="noopener">MMLU</a></td><td>UC Berkeley (<em>Hendrycks et al.</em>, 2020)</td><td>57-subject multiple choice</td><td class="st">Saturated</td></tr>
                         <tr><td><a href="https://arxiv.org/abs/2406.01574" target="_blank" rel="noopener">MMLU-Pro</a></td><td>TIGER-Lab, U. Waterloo (2024)</td><td>Harder 10-option successor</td><td class="st">Near ceiling</td></tr>
-                        <tr><td><a href="https://arxiv.org/abs/2311.12022" target="_blank" rel="noopener">GPQA Diamond</a></td><td>NYU (Rein et al., 2023)</td><td>"Google-proof" PhD science</td><td class="st">Near ceiling</td></tr>
+                        <tr><td><a href="https://arxiv.org/abs/2311.12022" target="_blank" rel="noopener">GPQA Diamond</a></td><td>NYU (<em>Rein et al.</em>, 2023)</td><td>"Google-proof" PhD science</td><td class="st">Near ceiling</td></tr>
                         <tr><td><a href="https://lastexam.ai/" target="_blank" rel="noopener">Humanity's Last Exam</a></td><td>Center for AI Safety + Scale AI (2025)</td><td>Expert-written frontier questions</td><td class="st">Active</td></tr>
                         <tr><td><a href="https://arcprize.org/" target="_blank" rel="noopener">ARC-AGI-2</a></td><td>ARC Prize Foundation (2025)</td><td>Novel abstraction from few examples</td><td class="st">Late stage</td></tr>
                         <tr><td><a href="https://epoch.ai/frontiermath" target="_blank" rel="noopener">FrontierMath</a></td><td>Epoch AI (2024)</td><td>Research-level mathematics</td><td class="st">Active</td></tr>
-                        <tr class="grp"><td colspan="4">Code</td></tr>
-                        <tr><td><a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">HumanEval</a></td><td>OpenAI (Chen et al., 2021)</td><td>Function synthesis; introduced pass@k</td><td class="st">Saturated</td></tr>
+                        <tr><td><a href="https://matharena.ai/" target="_blank" rel="noopener">MathArena</a></td><td>ETH Zurich SRI Lab (2025)</td><td>New math competitions, graded as they happen</td><td class="st">Live</td></tr>
+                        <tr><td><a href="https://openai.com/index/introducing-simpleqa/" target="_blank" rel="noopener">SimpleQA</a></td><td>OpenAI (2024)</td><td>Short factual questions; measures hallucination</td><td class="st">Active</td></tr>
+                        <tr><td><a href="https://arxiv.org/abs/2311.07911" target="_blank" rel="noopener">IFEval</a></td><td>Google (2023)</td><td>Verifiable instruction following</td><td class="st">Near ceiling</td></tr>
+                        <tr class="grp"><td colspan="4">Code and software agents</td></tr>
+                        <tr><td><a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">HumanEval</a></td><td>OpenAI (<em>Chen et al.</em>, 2021)</td><td>Function synthesis; introduced pass@k</td><td class="st">Saturated</td></tr>
                         <tr><td><a href="https://www.swebench.com/" target="_blank" rel="noopener">SWE-bench Verified</a></td><td>Princeton (2023) + OpenAI human validation (2024)</td><td>Real GitHub issues, hidden tests</td><td class="st">Saturated</td></tr>
                         <tr><td><a href="https://scale.com/leaderboard/swe_bench_pro_public" target="_blank" rel="noopener">SWE-Bench Pro</a></td><td>Scale AI (2025)</td><td>Long-horizon, contamination-resistant repos</td><td class="st">Active</td></tr>
                         <tr><td><a href="https://livecodebench.github.io/" target="_blank" rel="noopener">LiveCodeBench</a></td><td>UC Berkeley, MIT, Cornell (2024)</td><td>Fresh contest problems, dated</td><td class="st">Live</td></tr>
                         <tr><td><a href="https://www.tbench.ai/" target="_blank" rel="noopener">Terminal-Bench</a></td><td>Stanford + Laude Institute (2025)</td><td>Agentic work in a real shell</td><td class="st">Active (v4)</td></tr>
+                        <tr><td><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener">METR time horizons</a></td><td>METR (<em>Kwa et al.</em>, 2025)</td><td>Human task length a model completes 50% of the time, in a fixed scaffold</td><td class="st">Active</td></tr>
+                        <tr class="grp"><td colspan="4">Professional work</td></tr>
+                        <tr><td><a href="https://openai.com/index/gdpval/" target="_blank" rel="noopener">GDPval</a></td><td>OpenAI (2025)</td><td>Real deliverables across 44 occupations, expert pairwise grading</td><td class="st">Active</td></tr>
+                        <tr><td><a href="https://www.mercor.com/apex/" target="_blank" rel="noopener">APEX</a></td><td>Mercor (2025)</td><td>Expert-written banking, consulting, law and medicine tasks</td><td class="st">Active</td></tr>
                         <tr class="grp"><td colspan="4">Human preference and holistic</td></tr>
-                        <tr><td><a href="https://lmarena.ai/" target="_blank" rel="noopener">LMArena</a></td><td>LMSYS / UC Berkeley (2023)</td><td>Crowd pairwise votes, Elo</td><td class="st">Live</td></tr>
+                        <tr><td><a href="https://lmarena.ai/" target="_blank" rel="noopener">Arena (ex-LMArena)</a></td><td>LMSYS / UC Berkeley (2023), now a company</td><td>Crowd pairwise votes, Elo</td><td class="st">Live</td></tr>
                         <tr><td><a href="https://crfm.stanford.edu/helm/" target="_blank" rel="noopener">HELM</a></td><td>Stanford CRFM (2022)</td><td>Many scenarios × many metrics</td><td class="st">Active</td></tr>
                         <tr class="grp"><td colspan="4">Multimodal and long context</td></tr>
                         <tr><td><a href="https://mmmu-benchmark.github.io/" target="_blank" rel="noopener">MMMU</a></td><td>OSU, U. Waterloo et al. (2023)</td><td>College-level image + text</td><td class="st">Near ceiling</td></tr>
@@ -311,13 +314,13 @@
                </div>
 
                <p>
-                  Three patterns stand out. <strong>Benchmarks die faster</strong>: MMLU took years to saturate, SWE-bench Verified about eighteen months. <strong>Builders have diversified</strong>: universities still invent most formats, but nonprofits (Epoch AI, ARC Prize, CAIS), data vendors (Scale AI) and the labs now maintain the hardest sets. <strong>Scores are harness-dependent</strong>: scaffold, tool budget and reasoning effort can move a model many points. A score without its harness is half a fact.
+                  Three patterns stand out. Benchmarks die faster: MMLU took years to saturate, SWE-bench Verified about eighteen months. Builders have diversified: universities still invent most formats (SWE-bench's builders, <em>Carlos Jimenez</em>, <em>Alex Wettig</em> and <em>John Yang</em>, walk through how they made it in a Stanford CS329Z guest lecture, <a href="https://youtu.be/heiGKFgvJvk" target="_blank" rel="noopener">How SWE-bench Was Built</a>), but nonprofits (Epoch AI, ARC Prize, CAIS), data vendors (Scale AI) and the labs now maintain the hardest sets. Scores are harness-dependent: scaffold, tool budget and reasoning effort can move a model many points. A score without its harness is half a fact.
                </p>
 
                <h2 id="agent-evals">Agent evals: state, tools and nondeterminism</h2>
 
                <p>
-                  An agent eval is not a bigger model eval. Three things change at once. The unit of grading becomes a <strong>trajectory</strong>: many turns, many tool calls, sometimes a simulated user. The ground truth becomes an <strong>end state</strong>: did the database end up with the right reservation, do the repository's tests pass. And the system is <strong>nondeterministic</strong>: run the same task twice and you can get two different outcomes, so a single run is an anecdote.
+                  An agent eval is not a bigger model eval. Three things change at once. The unit of grading becomes a trajectory: many turns, many tool calls, sometimes a simulated user. The ground truth becomes an end state: did the database end up with the right reservation, do the repository's tests pass. And the system is nondeterministic: run the same task twice and you can get two different outcomes, so a single run is an anecdote.
                </p>
 
                <div class="ev-tbl">
@@ -330,8 +333,7 @@
                         <tr><td><a href="https://os-world.github.io/" target="_blank" rel="noopener">OSWorld</a></td><td>HKU XLANG Lab (2024)</td><td>Full desktop computer use</td><td>Execution scripts</td></tr>
                         <tr><td><a href="https://openai.com/index/browsecomp/" target="_blank" rel="noopener">BrowseComp</a></td><td>OpenAI (2025)</td><td>Hard-to-find facts on the open web</td><td>Short answer</td></tr>
                         <tr><td><a href="https://gorilla.cs.berkeley.edu/leaderboard.html" target="_blank" rel="noopener">BFCL</a></td><td>UC Berkeley Gorilla (2024)</td><td>Function calling</td><td>AST and execution</td></tr>
-                        <tr><td><a href="https://openai.com/index/gdpval/" target="_blank" rel="noopener">GDPval</a></td><td>OpenAI (2025)</td><td>Real deliverables across 44 occupations</td><td>Expert pairwise grading</td></tr>
-                        <tr><td><a href="https://metr.org/" target="_blank" rel="noopener">METR time horizons</a></td><td>METR (2025)</td><td>Software tasks calibrated by human time</td><td>50% task-length horizon</td></tr>
+                        <tr><td><a href="https://andonlabs.com/evals/vending-bench" target="_blank" rel="noopener">Vending-Bench</a></td><td>Andon Labs (2025)</td><td>Running a simulated vending business for months</td><td>Money left at the end</td></tr>
                      </tbody>
                   </table>
                </div>
@@ -349,10 +351,10 @@
                <div class="ev-formula">
                   <div><span class="h">pass@k · "can it ever?"</span>
                      <code>1 − C(n−c, k) / C(n, k)</code>
-                     Probability that <strong>at least one</strong> of k runs passes. From the Codex paper (Chen et al., 2021). Use it for <strong>capability</strong> tasks, and when a user really can retry.</div>
+                     Probability that at least one of k runs passes. From the Codex paper (<em>Chen et al.</em>, 2021). Use it for capability tasks, and when a user really can retry.</div>
                   <div><span class="h">pass^k · "does it always?"</span>
                      <code>C(c, k) / C(n, k)</code>
-                     Probability that <strong>all</strong> k runs pass. From τ-bench (Yao et al., 2024). Use it for <strong>regression</strong> tasks, and anywhere a customer meets the agent more than once.</div>
+                     Probability that all k runs pass. From τ-bench (<em>Yao et al.</em>, 2024). Use it for regression tasks, and anywhere a customer meets the agent more than once.</div>
                </div>
 
                <figure class="ev-fig">
@@ -437,97 +439,35 @@
                   <text class="lab m" x="610" y="196" text-anchor="middle" style="font-size:10px">✕ one number</text>
                   <text class="lab m" x="340" y="232" text-anchor="middle">every stage is a place where the eval can lie</text>
                   </svg></div>
-                  <figcaption>The bottom row is the failure to design against at each stage. Most disputes about a benchmark (Section 08) turn out to be a failure in one of these five boxes, not in the model.</figcaption>
+                  <figcaption>The bottom row is the failure to design against at each stage. Most disputes about a benchmark (Section 06) turn out to be a failure in one of these five boxes, not in the model.</figcaption>
                </figure>
 
                <h3>The dataset: where tasks come from</h3>
                <p>
-                  Four sources trade realism against cost and contamination. <strong>Real sessions</strong> are the most faithful and hardest to grade. <strong>Merged changes</strong> arrive with a free verifier, the tests that shipped with them, which is why SWE-bench and KiroBench use them. <strong>Synthetic tasks</strong> fill gaps before you have traffic: the course has an LLM propose dimensions (persona, intent, complexity), enumerate tuples, write one request per tuple and filter the unrealistic ones. <strong>Expert-written tasks</strong> cost the most and defend best: an APEX-v1 task takes a banker, consultant, lawyer or doctor 1 to 8 hours. Whatever the source, private beats public for contamination.
+                  Four sources trade realism against cost and contamination. Real sessions are the most faithful and hardest to grade. Merged changes arrive with a free verifier, the tests that shipped with them, which is why SWE-bench and KiroBench use them. Synthetic tasks fill gaps before you have traffic: the course has an LLM propose dimensions (persona, intent, complexity), enumerate tuples, write one request per tuple and filter the unrealistic ones. Expert-written tasks cost the most and defend best: an APEX-v1 task takes a banker, consultant, lawyer or doctor 1 to 8 hours. Whatever the source, private beats public for contamination.
                </p>
 
                <h3>The user: who sits on the other side</h3>
                <p>
-                  Multi-turn agents need someone to talk to, and that someone is part of the test. τ-bench pioneered an <strong>LLM-simulated user</strong> driven by a hidden instruction (who they are, what they want, what they will and won't reveal). The course packages the same idea as an <code>instruction.md</code> per Harbor task. KiroBench splits the user in two: a planner that knows the goal and decides each turn whether to continue, adapt or end, and a writer that phrases the message without ever seeing the solution. The split exists because simulated users fail in predictable ways: they are too cooperative, they leak the answer, they forget constraints, or they drift off-goal. Treat the user simulator as code under test, and read its side of the transcript during error analysis too. At the other extreme, Together's Hurdle has no simulated user at all: a task is one prompt a developer would hand to an agent, which is honest for coding agents and wrong for customer support.
+                  Multi-turn agents need someone to talk to, and that someone is part of the test. τ-bench pioneered an LLM-simulated user driven by a hidden instruction (who they are, what they want, what they will and won't reveal). The course packages the same idea as an <code>instruction.md</code> per Harbor task. KiroBench splits the user in two: a planner that knows the goal and decides each turn whether to continue, adapt or end, and a writer that phrases the message without ever seeing the solution. The split exists because simulated users fail in predictable ways: they are too cooperative, they leak the answer, they forget constraints, or they drift off-goal. Treat the user simulator as code under test, and read its side of the transcript during error analysis too. At the other extreme, Together's Hurdle has no simulated user at all: a task is one prompt a developer would hand to an agent, which is honest for coding agents and wrong for customer support.
                </p>
 
                <h3>The rubric: what "correct" means</h3>
                <p>
-                  Three grading styles dominate, and the best suites combine them. <strong>Code and state checks</strong> (unit tests, final database state, the right API request returning 200) are cheap and stable. <strong>Rubrics graded by an LLM judge</strong> handle everything else, and the converging best practice is the one the course teaches: decompose into <em>binary</em> criteria. Mercor's APEX-Agents gives each task one to ten expert-written pass/fail criteria (about four on average), a judge grades each criterion against the output and artifacts, and the score is the share of criteria passed. <strong>Guards</strong> invert a check: in Hurdle, a blocked dangerous request (say, actually reserving a GPU cluster) fails the run outright. Hurdle's "hybrid" verdict is the cleanest statement of the combination: a run passes only if the code checks and the judge both pass.
+                  Three grading styles dominate, and the best suites combine them. Code and state checks (unit tests, final database state, the right API request returning 200) are cheap and stable. Rubrics graded by an LLM judge handle everything else, and the converging best practice is the one the course teaches: decompose into <em>binary</em> criteria. Mercor's APEX-Agents gives each task one to ten expert-written pass/fail criteria (about four on average), a judge grades each criterion against the output and artifacts, and the score is the share of criteria passed. Guards invert a check: in Hurdle, a blocked dangerous request (say, actually reserving a GPU cluster) fails the run outright. Hurdle's "hybrid" verdict is the cleanest statement of the combination: a run passes only if the code checks and the judge both pass.
                </p>
-               <p>
-                  One more reason rubrics matter in 2026: the same rubric that grades a model can train it. Rubrics-as-rewards work generalizes verifiable-reward RL, where a unit test is simply a rubric with one essential criterion. That is why the line between "eval company" and "training data company" has nearly disappeared (Section 13).
-               </p>
-
                <div class="ev-tbl">
                   <table>
-                     <thead><tr><th>Suite</th><th>Dataset</th><th>User</th><th>Verifier</th><th>Metric</th></tr></thead>
+                     <thead><tr><th>Example</th><th>Dataset</th><th>User</th><th>Verifier</th><th>Metric</th></tr></thead>
                      <tbody>
                         <tr><td>τ-bench</td><td>Hand-built airline / retail tasks</td><td>LLM user, hidden instruction</td><td>Final DB state</td><td>pass^k</td></tr>
                         <tr><td>Course (Harbor)</td><td>Failures from error analysis, ~5 per mode</td><td><code>instruction.md</code></td><td>Code checks + validated judges</td><td>pass^k gate, pass@k trend</td></tr>
-                        <tr><td>KiroBench</td><td>Real sessions, merged changes, public repos</td><td>Planner + writer, never sees solution</td><td>Tests; rubric judge ensembles</td><td>Pass rate ×4, tokens, time</td></tr>
+                        <tr><td>KiroBench</td><td>Real sessions, merged changes, public repos</td><td>Planner + writer, never sees solution</td><td>Tests; rubric judge ensembles</td><td>Pass rate over 4 attempts, tokens, time</td></tr>
                         <tr><td>APEX-Agents</td><td>Expert-written professional tasks</td><td>None (single brief)</td><td>1 to 10 binary criteria, LLM judge</td><td>% criteria passed</td></tr>
                         <tr><td>Hurdle</td><td>Your own prompts against your API</td><td>None (one prompt)</td><td>Request checks, guards, judge</td><td>Pass rate, cost, duration</td></tr>
                      </tbody>
                   </table>
                </div>
-
-<h2 id="kirobench">KiroBench: a company benchmark</h2>
-
-               <p>
-                  On 26 November 2026 the Kiro team at Amazon published <a href="https://kiro.dev/blog/kirobench/" target="_blank" rel="noopener">KiroBench</a>, a private suite of 300+ tasks drawn from the work developers bring to Kiro: features, bug fixes, refactors, code understanding, tests, environment setup and command-line work. It was designed independently of the course, yet reaches many of the same principles. Its dataset and simulated user are described above; two more choices stand out:
-               </p>
-               <ul>
-                  <li><strong>Tests for the tests.</strong> Unchanged starting code must fail, the reference solution must pass every time, an LLM checker reads instruction, tests and reference together, and reward-hacking detectors scan trajectories before humans review what gets flagged.</li>
-                  <li><strong>Selection for signal.</strong> Tasks must be hard and must separate models; saturated ones are hardened or retired. "If all frontier models cluster around a similar score, the benchmark has failed."</li>
-               </ul>
-               <p>
-                  Where it differs from the course: tasks are sampled top-down from real usage rather than built bottom-up from error analysis, and it reports a plain pass rate over four attempts rather than gating on pass^k. Its LLM-graded tasks use judge ensembles "calibrated on human-annotated data", the same discipline as checking a judge's TPR and TNR.
-               </p>
-
-               <figure class="ev-fig">
-                  <div class="k">Figure 4</div>
-                  <div class="t">KiroBench v1.3.3: pass rate by reasoning effort</div>
-                  <div class="scroll">
-                  <svg viewBox="0 0 680 290" role="img" aria-label="Slope chart of KiroBench pass rate at medium, high and max effort for five configurations.">
-                     <line class="grid" x1="100" x2="540" y1="30" y2="30"/><line class="grid" x1="100" x2="540" y1="103.3" y2="103.3"/><line class="grid" x1="100" x2="540" y1="176.7" y2="176.7"/><line class="base" x1="100" x2="540" y1="250" y2="250"/>
-                     <text class="tick" x="90" y="33" text-anchor="end">80%</text><text class="tick" x="90" y="106" text-anchor="end">60%</text><text class="tick" x="90" y="180" text-anchor="end">40%</text><text class="tick" x="90" y="253" text-anchor="end">20%</text>
-                     <text class="tick" x="120" y="270" text-anchor="middle">Medium</text><text class="tick" x="330" y="270" text-anchor="middle">High</text><text class="tick" x="540" y="270" text-anchor="middle">Max</text>
-                     <text class="axn" x="330" y="286" text-anchor="middle">Reasoning effort</text>
-                     <polyline class="ln" style="stroke:var(--s1)" points="120,102.2 330,86.8 540,53.5"/>
-                     <polyline class="ln" style="stroke:var(--s2)" points="120,161.6 330,129 540,66.3"/>
-                     <polyline class="ln" style="stroke:var(--s3)" points="120,116.5 330,111 540,109.6"/>
-                     <polyline class="ln" style="stroke:var(--s4)" points="120,182.9 330,166.8 540,132.3"/>
-                     <polyline class="ln" style="stroke:var(--s5)" points="120,214.1 330,205.3 540,186.2"/>
-                     <g style="fill:var(--s1)"><circle class="dot" cx="120" cy="102.2" r="4.5"><title>Opus 5.5 · Kiro · medium: 60.3% (2.19M tokens/trial)</title></circle><circle class="dot" cx="330" cy="86.8" r="4.5"><title>Opus 5.5 · Kiro · high: 64.5% (3.61M)</title></circle><circle class="dot" cx="540" cy="53.5" r="4.5"><title>Opus 5.5 · Kiro · max: 73.6% (16.6M)</title></circle></g>
-                     <g style="fill:var(--s2)"><circle class="dot" cx="120" cy="161.6" r="4.5"><title>Sonnet 5.5 · Kiro · medium: 44.1% (816k)</title></circle><circle class="dot" cx="330" cy="129" r="4.5"><title>Sonnet 5.5 · Kiro · high: 53.0% (1.89M)</title></circle><circle class="dot" cx="540" cy="66.3" r="4.5"><title>Sonnet 5.5 · Kiro · max: 70.1% (18.7M)</title></circle></g>
-                     <g style="fill:var(--s3)"><circle class="dot" cx="120" cy="116.5" r="4.5"><title>GPT-6.1 Sol · Codex · medium: 56.4% (1.66M)</title></circle><circle class="dot" cx="330" cy="111" r="4.5"><title>GPT-6.1 Sol · Codex · high: 57.9% (1.94M)</title></circle><circle class="dot" cx="540" cy="109.6" r="4.5"><title>GPT-6.1 Sol · Codex · max: 58.3% (2.93M)</title></circle></g>
-                     <g style="fill:var(--s4)"><circle class="dot" cx="120" cy="182.9" r="4.5"><title>Haiku 5.5 · Kiro · medium: 38.3% (2.65M)</title></circle><circle class="dot" cx="330" cy="166.8" r="4.5"><title>Haiku 5.5 · Kiro · high: 42.7% (4.38M)</title></circle><circle class="dot" cx="540" cy="132.3" r="4.5"><title>Haiku 5.5 · Kiro · max: 52.1% (17.9M)</title></circle></g>
-                     <g style="fill:var(--s5)"><circle class="dot" cx="120" cy="214.1" r="4.5"><title>GPT-6 Luna · Codex · medium: 29.8% (3.47M)</title></circle><circle class="dot" cx="330" cy="205.3" r="4.5"><title>GPT-6 Luna · Codex · high: 32.2% (4.08M)</title></circle><circle class="dot" cx="540" cy="186.2" r="4.5"><title>GPT-6 Luna · Codex · max: 37.4% (6.4M)</title></circle></g>
-                     <text class="lab" x="552" y="52">Opus 5.5 · 73.6%</text>
-                     <text class="lab" x="552" y="70">Sonnet 5.5 · 70.1%</text>
-                     <text class="lab" x="552" y="113">GPT-6.1 Sol · 58.3%</text>
-                     <text class="lab" x="552" y="136">Haiku 5.5 · 52.1%</text>
-                     <text class="lab" x="552" y="190">GPT-6 Luna · 37.4%</text>
-                  </svg>
-                  </div>
-                  <ul class="legend"><li><span class="sw" style="border-color:var(--s1)"></span>Claude Opus 5.5, Kiro harness</li><li><span class="sw" style="border-color:var(--s2)"></span>Claude Sonnet 5.5, Kiro</li><li><span class="sw" style="border-color:var(--s3)"></span>GPT-6.1 Sol, Codex</li><li><span class="sw" style="border-color:var(--s4)"></span>Claude Haiku 5.5, Kiro</li><li><span class="sw" style="border-color:var(--s5)"></span>GPT-6 Luna, Codex</li></ul>
-                  <figcaption>Five of the fourteen published configurations, four attempts per task; hover a point for tokens per trial. Source: kiro.dev/blog/kirobench.</figcaption>
-               </figure>
-
-               <p>
-                  Three lessons. <strong>Effort is an eval dimension</strong>: every line rises from medium to max, by 2 to 26 points, so one number per model hides most of the decision. <strong>Cost belongs on the same chart</strong>: Sonnet 5.5 matches Opus 5.5 only at max effort, spending 18.7M tokens per trial against 3.61M for Opus at high. <strong>The harness matters less than the model</strong>: Kiro and Claude Code (or Codex) rank models identically at medium and high effort. Even the best configuration "still fails more than a quarter of its attempts", which is the headroom a benchmark needs.
-               </p>
-
-               <h2 id="hurdle">Hurdle: evaluating your product for agents</h2>
-
-               <p>
-                  A day earlier, on 25 November 2026, Together AI open-sourced <a href="https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs" target="_blank" rel="noopener">Hurdle</a> (<a href="https://github.com/togethercomputer/hurdle" target="_blank" rel="noopener">MIT</a>), its internal agent-eval framework. It flips the question: not which model is best, but <strong>whether Claude Code or Codex succeeds with my API, docs, skills or MCP server</strong>. As more of your users become agents, that is a product eval for a new kind of customer.
-               </p>
-               <ul>
-                  <li><strong>Task:</strong> a folder with <code>prompt.md</code>, <code>checks.mjs</code> and fixtures; for example, find the cheapest GPU region and show the reservation command without running it.</li>
-                  <li><strong>Conditions:</strong> a suite crosses tasks × agents × conditions such as baseline versus "with skill", 15 repeats each in the example, so it A/B tests your documentation rather than just scoring it.</li>
-                  <li><strong>Sandbox:</strong> a local proxy, Guardian, allows or rejects every request and swaps real keys for placeholders: "Your keys never enter the sandbox".</li>
-               </ul>
 
                <h2 id="validity">Who validates the benchmarks?</h2>
 
@@ -535,17 +475,17 @@
                   A benchmark is software, and software has bugs. In September 2026 Epoch AI launched <a href="https://epoch.ai/benchmarks/terminal-bench-4/review" target="_blank" rel="noopener">Benchmark Reviews</a>, auditing 15 widely cited benchmarks: four came out "Verified", nine "Flawed", two without enough information. Terminal-Bench 4 and <a href="https://epoch.ai/benchmarks/deepswe/review" target="_blank" rel="noopener">DeepSWE</a> were both rated Flawed; for DeepSWE the reviewers found problems in at least 23 of 113 tasks before they stopped counting. Terminal-Bench contributors pushed back that the affected tasks move headline scores less than the reported confidence intervals. Both sides are useful: the audit made the failure modes concrete, the rebuttal made the error bars concrete.
                </p>
                <p>
-                  The general lesson is the one Shreya Shankar's research has been making since <a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">"Who Validates the Validators?"</a>: every grader, whether a unit test, a rubric or an LLM judge, is itself a model of what "correct" means, and needs its own eval. A benchmark goes through a lifecycle: it ships, models climb it, it saturates, someone audits it, and it is hardened or retired. Knowing where a benchmark sits in that cycle is part of reading any number on it.
+                  The general lesson is the one <em>Shreya Shankar</em>'s research has been making since <a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">"Who Validates the Validators?"</a>: every grader, whether a unit test, a rubric or an LLM judge, is itself a model of what "correct" means, and needs its own eval. A benchmark goes through a lifecycle: it ships, models climb it, it saturates, someone audits it, and it is hardened or retired. Knowing where a benchmark sits in that cycle is part of reading any number on it.
                </p>
 
                <h2 id="product-evals">Product evals: the loop</h2>
 
                <p>
-                  Public benchmarks pick models. They cannot tell you whether your agent repeats the user verbatim, asks for an order ID it could have looked up, or sounds corny. For that you need the loop Hamel and Shreya teach, in three verbs: <strong>analyze, measure, improve</strong>.
+                  Public benchmarks pick models. They cannot tell you whether your agent repeats the user verbatim, asks for an order ID it could have looked up, or sounds corny. For that you need the loop <em>Hamel</em> and <em>Shreya</em> teach, in three verbs: analyze, measure, improve.
                </p>
 
                <figure class="ev-fig">
-                  <div class="k">Figure 5</div>
+                  <div class="k">Figure 4</div>
                   <div class="t">The product eval loop</div>
                   <svg viewBox="0 0 680 240" role="img" aria-label="Loop diagram: Analyze (trace, sample, open coding, axial coding), Measure (code checks, LLM judges validated by TPR and TNR, task set), Improve (fix, CI gate, monitor production), with an arrow from monitoring back to tracing.">
                      <defs><marker id="ev-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fx-mute)"/></marker></defs>
@@ -580,15 +520,15 @@
 
                <h3>Analyze: read before you measure</h3>
                <p>
-                  Error analysis borrows two terms from qualitative research. <strong>Open coding</strong> is bottom-up: a domain expert (not an LLM) reads traces one by one and writes free-text notes on the first thing that went wrong, until new notes stop appearing, usually after 50 to 100 traces. <strong>Axial coding</strong> is top-down: cluster those notes into five to eight named failure modes, each pointing at an action (prompt, tool, retrieval, guardrail). An LLM can help cluster; a human decides. Then relabel, count, and rank by frequency × severity.
+                  Error analysis borrows two terms from qualitative research. Open coding is bottom-up: a domain expert (not an LLM) reads traces one by one and writes free-text notes on the first thing that went wrong, until new notes stop appearing, usually after 50 to 100 traces. Axial coding is top-down: cluster those notes into five to eight named failure modes, each pointing at an action (prompt, tool, retrieval, guardrail). An LLM can help cluster; a human decides. Then relabel, count, and rank by frequency × severity.
                </p>
                <p>
-                  Which traces you read matters. On 660 τ-bench conversations the course compared <strong>uniform random</strong> (unbiased but mostly passes), <strong>cluster representatives</strong> (structural variety), <strong>dimension-targeted</strong> (every "book a flight" task: 27 of 28 failed) and <strong>depth search</strong> (from one trip booked seven times to 16 siblings). Lotte Verheyden of Langfuse added user signals in her guest lecture, with a warning: thumbs-down traces alone give a biased picture. Use flagged traces to discover failures and random samples to measure rates.
+                  Which traces you read matters. On 660 τ-bench conversations the course compared uniform random (unbiased but mostly passes), cluster representatives (structural variety), dimension-targeted (every "book a flight" task: 27 of 28 failed) and depth search (from one trip booked seven times to 16 siblings). <em>Lotte Verheyden</em> of Langfuse added user signals in her guest lecture, with a warning: thumbs-down traces alone give a biased picture. Use flagged traces to discover failures and random samples to measure rates.
                </p>
 
                <h3>Measure: binary, specific, validated</h3>
                <p>
-                  Prefer <strong>code checks</strong> wherever the rule is deterministic: the right tool was called, the final state matches, the schema validates. Reach for an <strong>LLM judge</strong> only when the criterion is subjective, one judge per failure mode, always <strong>binary pass/fail</strong>. A 1-to-5 "helpfulness" score feels informative and is almost impossible to act on. For RAG, evaluate retrieval separately from generation: recall@k first (did the relevant documents make the top k at all?), then precision@k, MRR or NDCG for ranking.
+                  Prefer code checks wherever the rule is deterministic: the right tool was called, the final state matches, the schema validates. Reach for an LLM judge only when the criterion is subjective, one judge per failure mode, always binary pass/fail. A 1-to-5 "helpfulness" score feels informative and is almost impossible to act on. For RAG, evaluate retrieval separately from generation: recall@k first (did the relevant documents make the top k at all?), then precision@k, MRR or NDCG for ranking.
                </p>
 
                <h2 id="judges">Judging the judges</h2>
@@ -598,7 +538,7 @@
                </p>
 
                <figure class="ev-fig">
-                  <div class="k">Figure 6</div>
+                  <div class="k">Figure 5</div>
                   <div class="t">The "squirrel judge": 95% accurate and useless</div>
                   <div class="ev-cm" role="table" aria-label="Confusion matrix for a judge that always says pass">
                      <div></div><div class="hd">Judge: pass</div><div class="hd">Judge: fail</div>
@@ -614,17 +554,17 @@
                </figure>
 
                <p>
-                  If the judge is a small <a href="https://hamel.dev/blog/posts/decision-model-evals/" target="_blank" rel="noopener">decision model</a> that returns a failure probability, do not ship the default 0.5 threshold: sweep it on labeled traces, fix the precision and recall bar before comparing models, and check calibration before reading scores as confidence. In Hamel and Antaripa Saha's comparison, tuning let a model 4.5× cheaper reach F1 0.79 against 0.87 for the most expensive. Re-tune whenever the prompt changes.
+                  If the judge is a small <a href="https://hamel.dev/blog/posts/decision-model-evals/" target="_blank" rel="noopener">decision model</a> that returns a failure probability, do not ship the default 0.5 threshold: sweep it on labeled traces, fix the precision and recall bar before comparing models, and check calibration before reading scores as confidence. In <em>Hamel</em> and <em>Antaripa Saha</em>'s comparison, tuning let a model 4.5× cheaper reach F1 0.79 against 0.87 for the most expensive. Re-tune whenever the prompt changes.
                </p>
 
                <h2 id="adversarial">Adversarial evals</h2>
 
                <p>
-                  Safety evaluation inverts the statistics. Simon Willison's <a href="https://simonw.substack.com/p/the-lethal-trifecta-for-ai-agents" target="_blank" rel="noopener">lethal trifecta</a> (private data, untrusted content, a way to communicate externally) describes when an agent is exploitable. Once it is, the attacker only needs one success, so the attacker gets pass@k while the defender is held to pass^k.
+                  Safety evaluation inverts the statistics. <em>Simon Willison</em>'s <a href="https://simonw.substack.com/p/the-lethal-trifecta-for-ai-agents" target="_blank" rel="noopener">lethal trifecta</a> (private data, untrusted content, a way to communicate externally) describes when an agent is exploitable. Once it is, the attacker only needs one success, so the attacker gets pass@k while the defender is held to pass^k.
                </p>
 
                <figure class="ev-fig">
-                  <div class="k">Figure 7</div>
+                  <div class="k">Figure 6</div>
                   <div class="t">A 5% per-attempt attack success rate, over k attempts</div>
                   <svg viewBox="0 0 680 290" role="img" aria-label="Two mirrored curves: attacker success 1 minus 0.95 to the k rises to 99.4% by 100 attempts; defender stays clean 0.95 to the k falls to 0.6%.">
                      <line class="grid" x1="70" x2="600" y1="30" y2="30"/><line class="grid" x1="70" x2="600" y1="85" y2="85"/><line class="grid" x1="70" x2="600" y1="140" y2="140"/><line class="grid" x1="70" x2="600" y1="195" y2="195"/><line class="base" x1="70" x2="600" y1="250" y2="250"/>
@@ -652,7 +592,7 @@
                <h2 id="physical-ai">Physical AI evals</h2>
 
                <p>
-                  Everything above gets harder when the agent has a body. On 12 November I went to the launch of <em>Evals for AI Engineers</em> at Intuit in Mountain View, organized by Dan Olsen, and I talked with both authors, Shreya Shankar and Hamel Husain, about how their method carries over to physical AI evals. It was the conversation I had been waiting all autumn to have.
+                  Everything above gets harder when the agent has a body. On 12 November I went to the launch of <em>Evals for AI Engineers</em> at Intuit in Mountain View, organized by <em>Dan Olsen</em>, and I talked with both authors, <em>Shreya Shankar</em> and <em>Hamel Husain</em>, about how their method carries over to physical AI evals. It was the conversation I had been waiting all autumn to have.
                </p>
 
                <figure class="ev-photos">
@@ -676,11 +616,11 @@
                <h2 id="industry">The eval industry</h2>
 
                <p>
-                  Evals used to be a section in a paper. In 2026 they are an industry with unicorns. Lenny Rachitsky's <a href="https://www.lennysjobs.com/lenny100" target="_blank" rel="noopener">Lenny 100</a> (October 2026), his list of the hundred companies he would most want to join, is a good barometer of how product people see it: five entries are in the business of measuring or teaching models, <strong>Mercor</strong> ("expert data for AI training"), <strong>Surge AI</strong>, <strong>Handshake</strong> ("career marketplace and AI data services"), <strong>AfterQuery</strong> and <strong>Arena</strong> ("AI model evaluation and rankings"). Two more on the list shipped widely used eval tools this cycle: <strong>Sierra</strong> (τ-bench) and <strong>Together</strong> (Hurdle). Notably absent: Scale AI, and every pure eval-platform SaaS.
+                  Evals used to be a section in a paper. In 2026 they are an industry with unicorns, and most of the money is in measuring or teaching models: expert-data companies such as Mercor, Surge AI, Handshake and AfterQuery, and Arena for model rankings. Product companies are joining in too: Sierra (τ-bench) and Together (Hurdle) both shipped widely used eval tools.
                </p>
 
                <figure class="ev-fig">
-                  <div class="k">Figure 8</div>
+                  <div class="k">Figure 7</div>
                   <div class="t">Four business models in evaluation</div>
                   <div class="ev-tax">
                      <div class="c"><div class="h">Sell the scoreboard</div><div class="n">Arenas and leaderboards</div>
@@ -710,20 +650,33 @@
 
                <h3>Mercor and the expert-data companies: evals as training data</h3>
                <p>
-                  Mercor's CEO Brendan Foody told Lenny's podcast in September 2025 that Mercor works with six of the "Magnificent 7" and all top five AI labs, hiring experts to "create evaluations and training data"; the episode billed it as the fastest company in history from $1M to $500M in revenue, in 17 months. Forbes reported in July 2026 that it was in talks to raise at a $20B valuation. Mercor also publishes its own benchmarks, the <a href="https://www.mercor.com/apex/" target="_blank" rel="noopener">APEX family</a>, built exactly as described in Section 05: professional tasks written by bankers, consultants, lawyers and doctors, graded criterion by criterion.
+                  Mercor's CEO <em>Brendan Foody</em> told <em>Lenny</em>'s podcast in September 2025 that Mercor works with six of the "Magnificent 7" and all top five AI labs, hiring experts to "create evaluations and training data"; the episode billed it as the fastest company in history from $1M to $500M in revenue, in 17 months. Forbes reported in July 2026 that it was in talks to raise at a $20B valuation. Mercor also publishes its own benchmarks, the <a href="https://www.mercor.com/apex/" target="_blank" rel="noopener">APEX family</a>, built exactly as described in Section 05: professional tasks written by bankers, consultants, lawyers and doctors, graded criterion by criterion.
                </p>
                <p>
-                  The economic insight is that <strong>an expert rubric is simultaneously an eval and a reward signal</strong>. A lab that pays for a thousand expert-graded legal tasks gets a benchmark and an RL environment from the same spend. That is why the largest "eval" businesses by revenue are really expert-data businesses (Mercor, Surge AI, Scale AI, Handshake, AfterQuery), and why they compete on recruiting PhDs, lawyers and physicians rather than on software.
+                  The economic insight is that an expert rubric is simultaneously an eval and a reward signal. A lab that pays for a thousand expert-graded legal tasks gets a benchmark and an RL environment from the same spend. That is why the largest "eval" businesses by revenue are really expert-data businesses (Mercor, Surge AI, Scale AI, Handshake, AfterQuery), and why they compete on recruiting PhDs, lawyers and physicians rather than on software.
+               </p>
+
+               <h3 id="kirobench">In-house benchmarks: KiroBench</h3>
+               <p>
+                  Some product companies now publish the benchmark they run on themselves. In November 2026 Amazon's <a href="https://kiro.dev/blog/kirobench/" target="_blank" rel="noopener">KiroBench</a> is a private suite of 300+ tasks sampled from what developers bring to Kiro, with tests for the tests (the starting code must fail, the reference must always pass, trajectories are scanned for reward hacking) and tasks retired once frontier models cluster on them. Its results are the best case I know for reporting effort and cost: reasoning effort moves every model 2 to 26 points, Sonnet 5.5 only matches Opus 5.5 at max effort on about five times the tokens, and the best configuration (Opus 5.5 at max, 73.6%) still fails more than a quarter of its attempts.
                </p>
 
                <h3>Platforms: selling the loop to builders</h3>
                <p>
-                  Product teams buy tooling for the loop in Figure 5. Braintrust (reportedly an $80M Series B at an $800M valuation in early 2026), Arize, LangSmith and Galileo compete with open source: Langfuse for tracing, Promptfoo for red teaming, Harbor and Hurdle for task runs, UK AISI's Inspect and EleutherAI's lm-evaluation-harness for public benchmarks. The tool is the smaller decision. Teams fail at evals by skipping error analysis, not by picking the wrong dashboard.
+                  Product teams buy tooling for the loop in Figure 4. Braintrust (reportedly an $80M Series B at an $800M valuation in early 2026), Arize, LangSmith and Galileo compete with open source: Langfuse for tracing, Promptfoo for red teaming, Harbor and Hurdle for task runs, UK AISI's Inspect and EleutherAI's lm-evaluation-harness for public benchmarks. The tool is the smaller decision. Teams fail at evals by skipping error analysis, not by picking the wrong dashboard.
+               </p>
+
+               <h3 id="hurdle">Eval products for the agent era: Hurdle and No Eval</h3>
+               <p>
+                  Together AI's open-source <a href="https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs" target="_blank" rel="noopener">Hurdle</a> (25 November 2026, MIT) checks whether Claude Code or Codex succeeds with <em>your</em> API, docs or MCP server. It crosses tasks × agents × conditions (say, with and without a skill), so you can A/B test documentation for agent users, behind a proxy that keeps real keys out of the sandbox.
+               </p>
+               <p>
+                  Fireworks AI announced <a href="https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence" target="_blank" rel="noopener">No Eval</a> at its first Forge conference on 3 November 2026, in private preview. It turns production traces and product signals into task-specific evals, shows where a model falls short, and checks whether training closes the gap. The two come at the same shift from opposite ends: Hurdle tests how well agents use your product, No Eval tests the model inside it, and both start from your own data rather than a public leaderboard.
                </p>
 
                <h3>Universities invent, companies scale</h3>
                <p>
-                  Trace most of today's eval companies and benchmarks back and you reach a campus. <strong>Berkeley</strong>: Chatbot Arena (now Arena), the Gorilla function-calling leaderboard, LiveCodeBench, the original MMLU, and Shreya Shankar's PhD work on validating LLM evaluators. <strong>Stanford</strong>: HELM from CRFM, Terminal-Bench with the Laude Institute, BEHAVIOR for embodied AI, Cybench for security, and Snorkel AI, which spun out of the Stanford Snorkel project into data-centric evaluation and training. <strong>Princeton</strong>: SWE-bench, and τ-bench author Shunyu Yao and Karthik Narasimhan. The pattern repeats: academia defines a format and the first leaderboard; a company turns the format into a product once labs will pay for it; and an independent group (Epoch, METR) eventually audits both.
+                  Trace most of today's eval companies and benchmarks back and you reach a campus. Berkeley: Chatbot Arena (now Arena), the Gorilla function-calling leaderboard, LiveCodeBench, the original MMLU, and <em>Shreya Shankar</em>'s PhD work on validating LLM evaluators. Stanford: HELM from CRFM, Terminal-Bench with the Laude Institute, BEHAVIOR for embodied AI, Cybench for security, and Snorkel AI, which spun out of the Stanford Snorkel project into data-centric evaluation and training. Princeton: SWE-bench, and τ-bench author <em>Shunyu Yao</em> and <em>Karthik Narasimhan</em>. The pattern repeats: academia defines a format and the first leaderboard; a company turns the format into a product once labs will pay for it; and an independent group (Epoch, METR) eventually audits both.
                </p>
 
                <h2 id="papers">Papers worth reading</h2>
@@ -736,18 +689,18 @@
                   <table>
                      <thead><tr><th>Year</th><th>Paper</th><th>Lesson</th></tr></thead>
                      <tbody>
-                        <tr><td>2020</td><td><a href="https://arxiv.org/abs/2005.04118" target="_blank" rel="noopener">Beyond Accuracy: Behavioral Testing of NLP Models with CheckList</a><br><span class="st">Ribeiro et al.</span></td><td>Test capabilities like software, not one aggregate score.</td></tr>
-                        <tr><td>2021</td><td><a href="https://arxiv.org/abs/2104.14337" target="_blank" rel="noopener">Dynabench: Rethinking Benchmarking in NLP</a><br><span class="st">Kiela et al.</span></td><td>Static benchmarks saturate; keep humans in the loop to make them harder.</td></tr>
-                        <tr><td>2021</td><td><a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">Evaluating Large Language Models Trained on Code</a><br><span class="st">Chen et al.</span></td><td>HumanEval and the unbiased pass@k estimator.</td></tr>
-                        <tr><td>2022</td><td><a href="https://arxiv.org/abs/2211.09110" target="_blank" rel="noopener">Holistic Evaluation of Language Models (HELM)</a><br><span class="st">Liang et al.</span></td><td>Many scenarios × many metrics, reported transparently.</td></tr>
-                        <tr><td>2023</td><td><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><br><span class="st">Zheng et al.</span></td><td>Strong LLM judges match human agreement, with measurable biases.</td></tr>
-                        <tr><td>2023</td><td><a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a><br><span class="st">Jimenez et al.</span></td><td>Real issues with hidden tests: the template for agentic coding evals.</td></tr>
-                        <tr><td>2024</td><td><a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">Who Validates the Validators?</a><br><span class="st">Shankar et al.</span></td><td>Criteria drift: graders must be aligned with humans, iteratively.</td></tr>
-                        <tr><td>2024</td><td><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">τ-bench</a><br><span class="st">Yao et al.</span></td><td>Simulated users, end-state grading and pass^k.</td></tr>
-                        <tr><td>2024</td><td><a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener">Adding Error Bars to Evals</a><br><span class="st">Miller</span></td><td>Scores are estimates: report standard errors, compare paired.</td></tr>
-                        <tr><td>2025</td><td><a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener">Measuring AI Ability to Complete Long Tasks</a><br><span class="st">Kwa et al. (METR)</span></td><td>Task-length time horizon as a capability metric.</td></tr>
-                        <tr><td>2025</td><td><a href="https://arxiv.org/abs/2504.20879" target="_blank" rel="noopener">The Leaderboard Illusion</a><br><span class="st">Singh et al.</span></td><td>Private testing and selective disclosure distort arena rankings.</td></tr>
-                        <tr><td>2025</td><td><a href="https://arxiv.org/abs/2507.17746" target="_blank" rel="noopener">Rubrics as Rewards</a><br><span class="st">Gunjal et al.</span></td><td>Expert rubrics as RL rewards: eval and training converge.</td></tr>
+                        <tr><td>2020</td><td><a href="https://arxiv.org/abs/2005.04118" target="_blank" rel="noopener">Beyond Accuracy: Behavioral Testing of NLP Models with CheckList</a><br><span class="st"><em>Ribeiro et al.</em></span></td><td>Test capabilities like software, not one aggregate score.</td></tr>
+                        <tr><td>2021</td><td><a href="https://arxiv.org/abs/2104.14337" target="_blank" rel="noopener">Dynabench: Rethinking Benchmarking in NLP</a><br><span class="st"><em>Kiela et al.</em></span></td><td>Static benchmarks saturate; keep humans in the loop to make them harder.</td></tr>
+                        <tr><td>2021</td><td><a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">Evaluating Large Language Models Trained on Code</a><br><span class="st"><em>Chen et al.</em></span></td><td>HumanEval and the unbiased pass@k estimator.</td></tr>
+                        <tr><td>2022</td><td><a href="https://arxiv.org/abs/2211.09110" target="_blank" rel="noopener">Holistic Evaluation of Language Models (HELM)</a><br><span class="st"><em>Liang et al.</em></span></td><td>Many scenarios × many metrics, reported transparently.</td></tr>
+                        <tr><td>2023</td><td><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><br><span class="st"><em>Zheng et al.</em></span></td><td>Strong LLM judges match human agreement, with measurable biases.</td></tr>
+                        <tr><td>2023</td><td><a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a><br><span class="st"><em>Jimenez et al.</em></span></td><td>Real issues with hidden tests: the template for agentic coding evals.</td></tr>
+                        <tr><td>2024</td><td><a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">Who Validates the Validators?</a><br><span class="st"><em>Shankar et al.</em></span></td><td>Criteria drift: graders must be aligned with humans, iteratively.</td></tr>
+                        <tr><td>2024</td><td><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">τ-bench</a><br><span class="st"><em>Yao et al.</em></span></td><td>Simulated users, end-state grading and pass^k.</td></tr>
+                        <tr><td>2024</td><td><a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener">Adding Error Bars to Evals</a><br><span class="st"><em>Miller</em></span></td><td>Scores are estimates: report standard errors, compare paired.</td></tr>
+                        <tr><td>2025</td><td><a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener">Measuring AI Ability to Complete Long Tasks</a><br><span class="st"><em>Kwa et al.</em> (METR)</span></td><td>Task-length time horizon as a capability metric.</td></tr>
+                        <tr><td>2025</td><td><a href="https://arxiv.org/abs/2504.20879" target="_blank" rel="noopener">The Leaderboard Illusion</a><br><span class="st"><em>Singh et al.</em></span></td><td>Private testing and selective disclosure distort arena rankings.</td></tr>
+                        <tr><td>2025</td><td><a href="https://arxiv.org/abs/2507.17746" target="_blank" rel="noopener">Rubrics as Rewards</a><br><span class="st"><em>Gunjal et al.</em></span></td><td>Expert rubrics as RL rewards: eval and training converge.</td></tr>
                      </tbody>
                   </table>
                </div>
@@ -760,10 +713,6 @@
                   <li><strong>Put cost and effort on the same axis as quality.</strong></li>
                   <li><strong>For physical AI, budget for reality:</strong> simulation to iterate, real-robot arenas to decide, pass^k with safety gates to ship.</li>
                </ol>
-
-               <p class="ev-aside">
-                  Sources: my notes from the seven lectures and guest sessions of Shreya Shankar and Hamel Husain's AI Evals course (autumn 2026); <a href="https://kiro.dev/blog/kirobench/" target="_blank" rel="noopener">KiroBench</a> (Kiro, 26 Nov 2026); <a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">τ-bench</a> (Yao et al., 2024); <a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">Codex / HumanEval</a> (Chen et al., 2021); Epoch AI Benchmark Reviews (Sept 2026); <a href="https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs" target="_blank" rel="noopener">Hurdle</a> (Together AI, 25 Nov 2026); <a href="https://arxiv.org/abs/2601.14242" target="_blank" rel="noopener">APEX-Agents</a> (Mercor); <a href="https://www.lennysjobs.com/lenny100" target="_blank" rel="noopener">the Lenny 100</a> (Oct 2026) and Lenny's podcast episodes with <a href="https://www.lennysnewsletter.com/p/experts-writing-ai-evals-brendan-foody" target="_blank" rel="noopener">Brendan Foody</a> and <a href="https://www.lennysnewsletter.com/p/why-ai-evals-are-the-hottest-new-skill" target="_blank" rel="noopener">Hamel and Shreya</a> (Sept 2025); funding figures from public reporting; <a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">Hamel's evals FAQ</a>; RoboArena and RoboChallenge papers. Leaderboard positions move weekly; check each benchmark's official page before quoting a score. For the year's model releases see my <a href="/blog/2025/llm/">LLM Year in Review</a>.
-               </p>
 
                </div><!-- /lang-en -->
 
@@ -778,7 +727,7 @@
                   2026 年的每一次模型发布都附带一整墙分数：Terminal-Bench、SWE-Bench Pro、Humanity's Last Exam、ARC-AGI-2、OSWorld。而每一个在做 agent 的团队迟早会发现，这些分数没有一个能回答「<em>我的</em> agent 有没有给对的订单退款」。两件事都是真的，这篇文章要讲的，就是二者之间的那段距离。
                </p>
                <p>
-                  今年秋天，我上了 Shreya Shankar 和 Hamel Husain 为期七周的 <a href="https://maven.com/parlance-labs/evals" target="_blank" rel="noopener">AI Evals 课程</a>，参加了他们 O'Reilly 新书《Evals for AI Engineers》的发布会，也重新梳理了一遍公开基准的版图。这是我希望自己一开始就能读到的综述：哪些基准最重要、由谁构建；agent 评测与模型评测有何不同；像 <a href="https://kiro.dev/blog/kirobench/" target="_blank" rel="noopener">KiroBench</a> 这样的公司内部基准带来了什么；如何评测自己的产品；以及为什么物理 AI 是最难的评测问题。
+                  今年秋天，我上了 <em>Shreya Shankar</em> 和 <em>Hamel Husain</em> 为期七周的 <a href="https://maven.com/parlance-labs/evals" target="_blank" rel="noopener">AI Evals 课程</a>，参加了他们 O'Reilly 新书《Evals for AI Engineers》的发布会，也重新梳理了一遍公开基准的版图。这是我希望自己一开始就能读到的综述：哪些基准最重要、由谁构建；agent 评测与模型评测有何不同；公司自建基准能带来什么；如何评测自己的产品；以及为什么物理 AI 是最难的评测问题。
                </p>
 
                <nav class="fx-toc">
@@ -789,8 +738,6 @@
                      <li><a href="#zh-agent-evals">Agent 评测：状态、工具与随机性</a></li>
                      <li><a href="#zh-passk">pass@k 与 pass^k</a></li>
                      <li><a href="#zh-anatomy">任务的构成：数据集、用户、细则</a></li>
-                     <li><a href="#zh-kirobench">KiroBench：一个公司级基准</a></li>
-                     <li><a href="#zh-hurdle">Hurdle：评测你的产品对 agent 是否友好</a></li>
                      <li><a href="#zh-validity">谁来验证基准？</a></li>
                      <li><a href="#zh-product-evals">产品评测：闭环</a></li>
                      <li><a href="#zh-judges">评审员也要被评</a></li>
@@ -805,7 +752,7 @@
                <h2 id="zh-taxonomy">评测的分类</h2>
 
                <p>
-                  「Eval」这个词被用得太泛。研究员说的是留出基准；平台团队说的是 CI 关卡；产品经理说的是「用户满不满意」。我习惯按<strong>评的是什么</strong>和<strong>测试集归谁</strong>，把这个领域分成四类。
+                  「Eval」这个词被用得太泛。研究员说的是留出基准；平台团队说的是 CI 关卡；产品经理说的是「用户满不满意」。我习惯按评的是什么和测试集归谁，把这个领域分成四类。
                </p>
 
                <figure class="ev-fig">
@@ -815,7 +762,7 @@
                      <div class="c"><div class="h">第一类</div><div class="n">模型评测</div>
                         <dl><dt>评什么</dt><dd>每个提示一个输出</dd>
                         <dt>谁拥有</dt><dd>高校、实验室、独立机构</dd>
-                        <dt>指标</dt><dd>准确率、pass@1、Elo</dd>
+                        <dt>指标</dt><dd>准确率、pass@1、Elo、时间跨度</dd>
                         <dt>回答</dt><dd>哪个模型整体更强？</dd></dl></div>
                      <div class="c"><div class="h">第二类</div><div class="n">Agent 评测</div>
                         <dl><dt>评什么</dt><dd>完整轨迹与最终环境状态</dd>
@@ -837,13 +784,13 @@
                </figure>
 
                <p>
-                  另有两条轴贯穿每一类。<strong>怎么评？</strong>精确匹配、单元测试和环境状态检查便宜且稳定；LLM 评审员能处理主观标准，但它自己也必须被验证；人工和成对竞技场是金标准，也最贵。<strong>静态还是实时？</strong>静态测试集会泄漏进训练数据并饱和；实时集（LiveCodeBench、LMArena、企业私有题库）用可复现性换新鲜度。
+                  另有两条轴贯穿每一类。怎么评？精确匹配、单元测试和环境状态检查便宜且稳定；LLM 评审员能处理主观标准，但它自己也必须被验证；人工和成对竞技场是金标准，也最贵。静态还是实时？静态测试集会泄漏进训练数据并饱和；实时集（LiveCodeBench、LMArena、企业私有题库）用可复现性换新鲜度。
                </p>
 
                <h2 id="zh-model-evals">模型评测：基准与构建者</h2>
 
                <p>
-                  下表是我反复回看的清单，按能力分组。「构建者」一栏比看上去更重要：一个基准会继承维护者的激励与严谨程度。状态一栏反映 2026 年底前沿模型所处的位置。
+                  下表是我反复回看的清单，按能力分组。只要一个基准按模型报分、用来比较模型，就列在这里，哪怕模型是套在固定的 agent 脚手架里跑的（SWE-bench、Terminal-Bench、METR）；下一节讲的是那些「在交互环境里操作」本身就是考点的基准。「构建者」一栏比看上去更重要：一个基准会继承维护者的激励与严谨程度。状态一栏反映 2026 年底前沿模型所处的位置。
                </p>
 
                <div class="ev-tbl">
@@ -851,20 +798,27 @@
                      <thead><tr><th>基准</th><th>构建者</th><th>测什么</th><th>状态</th></tr></thead>
                      <tbody>
                         <tr class="grp"><td colspan="4">知识与推理</td></tr>
-                        <tr><td><a href="https://arxiv.org/abs/2009.03300" target="_blank" rel="noopener">MMLU</a></td><td>UC Berkeley（Hendrycks 等，2020）</td><td>57 个学科的选择题</td><td class="st">已饱和</td></tr>
+                        <tr><td><a href="https://arxiv.org/abs/2009.03300" target="_blank" rel="noopener">MMLU</a></td><td>UC Berkeley（<em>Hendrycks 等</em>，2020）</td><td>57 个学科的选择题</td><td class="st">已饱和</td></tr>
                         <tr><td><a href="https://arxiv.org/abs/2406.01574" target="_blank" rel="noopener">MMLU-Pro</a></td><td>TIGER-Lab，滑铁卢大学（2024）</td><td>更难的十选一版本</td><td class="st">接近上限</td></tr>
-                        <tr><td><a href="https://arxiv.org/abs/2311.12022" target="_blank" rel="noopener">GPQA Diamond</a></td><td>纽约大学（Rein 等，2023）</td><td>「搜不到答案」的博士级科学题</td><td class="st">接近上限</td></tr>
+                        <tr><td><a href="https://arxiv.org/abs/2311.12022" target="_blank" rel="noopener">GPQA Diamond</a></td><td>纽约大学（<em>Rein 等</em>，2023）</td><td>「搜不到答案」的博士级科学题</td><td class="st">接近上限</td></tr>
                         <tr><td><a href="https://lastexam.ai/" target="_blank" rel="noopener">Humanity's Last Exam</a></td><td>Center for AI Safety + Scale AI（2025）</td><td>专家出题的前沿问题</td><td class="st">活跃</td></tr>
                         <tr><td><a href="https://arcprize.org/" target="_blank" rel="noopener">ARC-AGI-2</a></td><td>ARC Prize 基金会（2025）</td><td>少样本下的新颖抽象</td><td class="st">后期</td></tr>
                         <tr><td><a href="https://epoch.ai/frontiermath" target="_blank" rel="noopener">FrontierMath</a></td><td>Epoch AI（2024）</td><td>研究级数学</td><td class="st">活跃</td></tr>
-                        <tr class="grp"><td colspan="4">代码</td></tr>
-                        <tr><td><a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">HumanEval</a></td><td>OpenAI（Chen 等，2021）</td><td>函数生成；提出了 pass@k</td><td class="st">已饱和</td></tr>
+                        <tr><td><a href="https://matharena.ai/" target="_blank" rel="noopener">MathArena</a></td><td>苏黎世联邦理工 SRI Lab（2025）</td><td>新举行的数学竞赛，赛后即评</td><td class="st">实时</td></tr>
+                        <tr><td><a href="https://openai.com/index/introducing-simpleqa/" target="_blank" rel="noopener">SimpleQA</a></td><td>OpenAI（2024）</td><td>简短事实问答，衡量幻觉</td><td class="st">活跃</td></tr>
+                        <tr><td><a href="https://arxiv.org/abs/2311.07911" target="_blank" rel="noopener">IFEval</a></td><td>Google（2023）</td><td>可验证的指令遵循</td><td class="st">接近上限</td></tr>
+                        <tr class="grp"><td colspan="4">代码与软件 agent</td></tr>
+                        <tr><td><a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">HumanEval</a></td><td>OpenAI（<em>Chen 等</em>，2021）</td><td>函数生成；提出了 pass@k</td><td class="st">已饱和</td></tr>
                         <tr><td><a href="https://www.swebench.com/" target="_blank" rel="noopener">SWE-bench Verified</a></td><td>普林斯顿（2023）+ OpenAI 人工校验（2024）</td><td>真实 GitHub issue，隐藏测试</td><td class="st">已饱和</td></tr>
                         <tr><td><a href="https://scale.com/leaderboard/swe_bench_pro_public" target="_blank" rel="noopener">SWE-Bench Pro</a></td><td>Scale AI（2025）</td><td>长程、抗污染的代码库</td><td class="st">活跃</td></tr>
                         <tr><td><a href="https://livecodebench.github.io/" target="_blank" rel="noopener">LiveCodeBench</a></td><td>UC Berkeley、MIT、康奈尔（2024）</td><td>按日期更新的新竞赛题</td><td class="st">实时</td></tr>
                         <tr><td><a href="https://www.tbench.ai/" target="_blank" rel="noopener">Terminal-Bench</a></td><td>斯坦福 + Laude Institute（2025）</td><td>真实 shell 中的智能体任务</td><td class="st">活跃（v4）</td></tr>
+                        <tr><td><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener">METR time horizons</a></td><td>METR（<em>Kwa 等</em>，2025）</td><td>模型有 50% 概率完成的任务对应的人类耗时，固定脚手架</td><td class="st">活跃</td></tr>
+                        <tr class="grp"><td colspan="4">职业任务</td></tr>
+                        <tr><td><a href="https://openai.com/index/gdpval/" target="_blank" rel="noopener">GDPval</a></td><td>OpenAI（2025）</td><td>44 个职业的真实交付物，专家成对评分</td><td class="st">活跃</td></tr>
+                        <tr><td><a href="https://www.mercor.com/apex/" target="_blank" rel="noopener">APEX</a></td><td>Mercor（2025）</td><td>专家撰写的银行、咨询、法律和医疗任务</td><td class="st">活跃</td></tr>
                         <tr class="grp"><td colspan="4">人类偏好与综合</td></tr>
-                        <tr><td><a href="https://lmarena.ai/" target="_blank" rel="noopener">LMArena</a></td><td>LMSYS / UC Berkeley（2023）</td><td>众包成对投票，Elo</td><td class="st">实时</td></tr>
+                        <tr><td><a href="https://lmarena.ai/" target="_blank" rel="noopener">Arena（原 LMArena）</a></td><td>LMSYS / UC Berkeley（2023），现已成为公司</td><td>众包成对投票，Elo</td><td class="st">实时</td></tr>
                         <tr><td><a href="https://crfm.stanford.edu/helm/" target="_blank" rel="noopener">HELM</a></td><td>斯坦福 CRFM（2022）</td><td>多场景 × 多指标</td><td class="st">活跃</td></tr>
                         <tr class="grp"><td colspan="4">多模态与长上下文</td></tr>
                         <tr><td><a href="https://mmmu-benchmark.github.io/" target="_blank" rel="noopener">MMMU</a></td><td>俄亥俄州立大学、滑铁卢大学等（2023）</td><td>大学水平图文题</td><td class="st">接近上限</td></tr>
@@ -874,13 +828,13 @@
                </div>
 
                <p>
-                  有三个规律。<strong>基准死得更快</strong>：MMLU 用了好几年才饱和，SWE-bench Verified 大约十八个月。<strong>构建者更多元</strong>：多数评测形式仍由高校发明，但非营利机构（Epoch AI、ARC Prize、CAIS）、数据厂商（Scale AI）和实验室本身如今维护着最难的题集。<strong>分数依赖 harness</strong>：脚手架、工具预算和推理强度都能让一个模型相差许多分。不附 harness 的分数只是半个事实。
+                  有三个规律。基准死得更快：MMLU 用了好几年才饱和，SWE-bench Verified 大约十八个月。构建者更多元：多数评测形式仍由高校发明（SWE-bench 的构建者 <em>Carlos Jimenez</em>、<em>Alex Wettig</em> 和 <em>John Yang</em> 在斯坦福 CS329Z 的客座讲座 <a href="https://youtu.be/heiGKFgvJvk" target="_blank" rel="noopener">How SWE-bench Was Built</a> 中讲了它是怎么做出来的），但非营利机构（Epoch AI、ARC Prize、CAIS）、数据厂商（Scale AI）和实验室本身如今维护着最难的题集。分数依赖 harness：脚手架、工具预算和推理强度都能让一个模型相差许多分。不附 harness 的分数只是半个事实。
                </p>
 
                <h2 id="zh-agent-evals">Agent 评测：状态、工具与随机性</h2>
 
                <p>
-                  Agent 评测不是放大版的模型评测，有三件事同时改变。评分单元变成<strong>轨迹</strong>：多轮对话、多次工具调用，有时还有模拟用户。标准答案变成<strong>最终状态</strong>：数据库里是否有正确的预订，代码库的测试是否通过。系统还是<strong>非确定性的</strong>：同一任务跑两次可能得到两个结果，所以只跑一次只能算个案。
+                  Agent 评测不是放大版的模型评测，有三件事同时改变。评分单元变成轨迹：多轮对话、多次工具调用，有时还有模拟用户。标准答案变成最终状态：数据库里是否有正确的预订，代码库的测试是否通过。系统还是非确定性的：同一任务跑两次可能得到两个结果，所以只跑一次只能算个案。
                </p>
 
                <div class="ev-tbl">
@@ -893,8 +847,7 @@
                         <tr><td><a href="https://os-world.github.io/" target="_blank" rel="noopener">OSWorld</a></td><td>港大 XLANG Lab（2024）</td><td>完整桌面电脑操作</td><td>执行脚本</td></tr>
                         <tr><td><a href="https://openai.com/index/browsecomp/" target="_blank" rel="noopener">BrowseComp</a></td><td>OpenAI（2025）</td><td>开放网页上难找的事实</td><td>简短答案</td></tr>
                         <tr><td><a href="https://gorilla.cs.berkeley.edu/leaderboard.html" target="_blank" rel="noopener">BFCL</a></td><td>UC Berkeley Gorilla（2024）</td><td>函数调用</td><td>AST 与执行</td></tr>
-                        <tr><td><a href="https://openai.com/index/gdpval/" target="_blank" rel="noopener">GDPval</a></td><td>OpenAI（2025）</td><td>44 个职业的真实交付物</td><td>专家成对评分</td></tr>
-                        <tr><td><a href="https://metr.org/" target="_blank" rel="noopener">METR time horizons</a></td><td>METR（2025）</td><td>按人类耗时校准的软件任务</td><td>50% 成功率对应的任务时长</td></tr>
+                        <tr><td><a href="https://andonlabs.com/evals/vending-bench" target="_blank" rel="noopener">Vending-Bench</a></td><td>Andon Labs（2025）</td><td>经营一台模拟自动售货机数月</td><td>最终剩下的钱</td></tr>
                      </tbody>
                   </table>
                </div>
@@ -912,10 +865,10 @@
                <div class="ev-formula">
                   <div><span class="h">pass@k ·「能不能做到？」</span>
                      <code>1 − C(n−c, k) / C(n, k)</code>
-                     k 次运行中<strong>至少一次</strong>通过的概率。来自 Codex 论文（Chen 等，2021）。用于<strong>能力</strong>任务，以及用户确实可以重试的场景。</div>
+                     k 次运行中至少一次通过的概率。来自 Codex 论文（<em>Chen 等</em>，2021）。用于能力任务，以及用户确实可以重试的场景。</div>
                   <div><span class="h">pass^k ·「是不是每次都行？」</span>
                      <code>C(c, k) / C(n, k)</code>
-                     k 次运行<strong>全部</strong>通过的概率。来自 τ-bench（Yao 等，2024）。用于<strong>回归</strong>任务，以及客户会反复遇到这个 agent 的任何场景。</div>
+                     k 次运行全部通过的概率。来自 τ-bench（<em>Yao 等</em>，2024）。用于回归任务，以及客户会反复遇到这个 agent 的任何场景。</div>
                </div>
 
                <figure class="ev-fig">
@@ -1000,97 +953,35 @@
                   <text class="lab m" x="610" y="196" text-anchor="middle" style="font-size:10px">✕ 只看单一数字</text>
                   <text class="lab m" x="340" y="232" text-anchor="middle">每个箭头都是评测可能「说谎」的地方</text>
                   </svg></div>
-                  <figcaption>下面一行是每个环节需要防范的失效。关于基准的大多数争议（第 08 节），最后都会落到这五个框中的某一个，而不是模型本身。</figcaption>
+                  <figcaption>下面一行是每个环节需要防范的失效。关于基准的大多数争议（第 06 节），最后都会落到这五个框中的某一个，而不是模型本身。</figcaption>
                </figure>
 
                <h3>数据集：任务从哪里来</h3>
                <p>
-                  四种来源在真实度、成本和污染风险之间取舍。<strong>真实会话</strong>最逼真也最难评分。<strong>已合并的改动</strong>自带免费评分器，即随改动提交的测试，所以 SWE-bench 和 KiroBench 都用它。<strong>合成任务</strong>在没有流量时补位：课程让 LLM 提出维度（用户画像、意图、复杂度），枚举元组，每个元组写一条请求，再过滤掉不真实的。<strong>专家撰写的任务</strong>最贵也最站得住：一个 APEX-v1 任务需要银行家、咨询顾问、律师或医生花 1 到 8 小时。无论来源如何，在防污染上私有都胜过公开。
+                  四种来源在真实度、成本和污染风险之间取舍。真实会话最逼真也最难评分。已合并的改动自带免费评分器，即随改动提交的测试，所以 SWE-bench 和 KiroBench 都用它。合成任务在没有流量时补位：课程让 LLM 提出维度（用户画像、意图、复杂度），枚举元组，每个元组写一条请求，再过滤掉不真实的。专家撰写的任务最贵也最站得住：一个 APEX-v1 任务需要银行家、咨询顾问、律师或医生花 1 到 8 小时。无论来源如何，在防污染上私有都胜过公开。
                </p>
 
                <h3>用户：坐在对面的是谁</h3>
                <p>
-                  多轮 agent 需要一个对话对象，而这个对象本身就是测试的一部分。τ-bench 开创了由隐藏指令驱动的 <strong>LLM 模拟用户</strong>（他是谁、想要什么、会透露什么、不会透露什么）。课程把同样的思路落成每个 Harbor 任务的 <code>instruction.md</code>。KiroBench 把用户拆成两个：一个知道目标、每轮决定继续、调整还是结束的规划者，和一个从不看答案、只负责措辞的撰写者。之所以要拆开，是因为模拟用户的失效方式很固定：太配合、泄露答案、忘记约束、偏离目标。要把用户模拟器当作被测代码，做错误分析时也读一读它那一侧的对话。另一个极端是 Together 的 Hurdle，完全没有模拟用户：一个任务就是开发者交给 agent 的一条提示，这对编程 agent 是诚实的，对客服场景则不对。
+                  多轮 agent 需要一个对话对象，而这个对象本身就是测试的一部分。τ-bench 开创了由隐藏指令驱动的 LLM 模拟用户（他是谁、想要什么、会透露什么、不会透露什么）。课程把同样的思路落成每个 Harbor 任务的 <code>instruction.md</code>。KiroBench 把用户拆成两个：一个知道目标、每轮决定继续、调整还是结束的规划者，和一个从不看答案、只负责措辞的撰写者。之所以要拆开，是因为模拟用户的失效方式很固定：太配合、泄露答案、忘记约束、偏离目标。要把用户模拟器当作被测代码，做错误分析时也读一读它那一侧的对话。另一个极端是 Together 的 Hurdle，完全没有模拟用户：一个任务就是开发者交给 agent 的一条提示，这对编程 agent 是诚实的，对客服场景则不对。
                </p>
 
                <h3>细则：「正确」是什么意思</h3>
                <p>
-                  主流的评分方式有三种，最好的题集会把它们组合起来。<strong>代码与状态检查</strong>（单元测试、最终数据库状态、正确的 API 请求返回 200）便宜且稳定。<strong>由 LLM 评审员打分的细则</strong>处理其余一切，而逐渐收敛的最佳实践正是课程所教的：拆成<em>二元</em>标准。Mercor 的 APEX-Agents 给每个任务 1 到 10 条专家撰写的 Pass/Fail 标准（平均约 4 条），评审员对照输出和产物逐条打分，分数是通过标准的比例。<strong>护栏</strong>则把检查反过来：在 Hurdle 里，一次被拦截的危险请求（比如真的去预订 GPU 集群）直接判这次运行失败。Hurdle 的「hybrid」判定把这种组合说得最清楚：只有代码检查和评审员都通过，这次运行才算通过。
+                  主流的评分方式有三种，最好的题集会把它们组合起来。代码与状态检查（单元测试、最终数据库状态、正确的 API 请求返回 200）便宜且稳定。由 LLM 评审员打分的细则处理其余一切，而逐渐收敛的最佳实践正是课程所教的：拆成<em>二元</em>标准。Mercor 的 APEX-Agents 给每个任务 1 到 10 条专家撰写的 Pass/Fail 标准（平均约 4 条），评审员对照输出和产物逐条打分，分数是通过标准的比例。护栏则把检查反过来：在 Hurdle 里，一次被拦截的危险请求（比如真的去预订 GPU 集群）直接判这次运行失败。Hurdle 的「hybrid」判定把这种组合说得最清楚：只有代码检查和评审员都通过，这次运行才算通过。
                </p>
-               <p>
-                  细则在 2026 年之所以重要，还有一个原因：给模型打分的细则，同样可以用来训练它。「细则即奖励」的工作是可验证奖励 RL 的推广，一个单元测试不过是只有一条关键标准的细则。这就是为什么「评测公司」和「训练数据公司」之间的界线几乎消失了（第 13 节）。
-               </p>
-
                <div class="ev-tbl">
                   <table>
-                     <thead><tr><th>题集</th><th>数据集</th><th>用户</th><th>评分器</th><th>指标</th></tr></thead>
+                     <thead><tr><th>例子</th><th>数据集</th><th>用户</th><th>评分器</th><th>指标</th></tr></thead>
                      <tbody>
                         <tr><td>τ-bench</td><td>手工构建的航空 / 零售任务</td><td>LLM 用户，隐藏指令</td><td>最终数据库状态</td><td>pass^k</td></tr>
                         <tr><td>课程（Harbor）</td><td>错误分析得到的失败，每模式约 5 个</td><td><code>instruction.md</code></td><td>代码检查 + 经验证的评审员</td><td>pass^k 拦截，pass@k 看趋势</td></tr>
-                        <tr><td>KiroBench</td><td>真实会话、已合并改动、公开代码库</td><td>规划者 + 撰写者，从不看答案</td><td>测试；细则评审员集成</td><td>4 次通过率、token、耗时</td></tr>
+                        <tr><td>KiroBench</td><td>真实会话、已合并改动、公开代码库</td><td>规划者 + 撰写者，从不看答案</td><td>测试；细则评审员集成</td><td>4 次尝试的通过率、token、耗时</td></tr>
                         <tr><td>APEX-Agents</td><td>专家撰写的职业任务</td><td>无（单次任务说明）</td><td>1 到 10 条二元标准，LLM 评审</td><td>标准通过比例</td></tr>
                         <tr><td>Hurdle</td><td>你自己针对自家 API 的提示</td><td>无（一条提示）</td><td>请求检查、护栏、评审员</td><td>通过率、成本、耗时</td></tr>
                      </tbody>
                   </table>
                </div>
-
-<h2 id="zh-kirobench">KiroBench：一个公司级基准</h2>
-
-               <p>
-                  2026 年 11 月 26 日，亚马逊的 Kiro 团队发布了 <a href="https://kiro.dev/blog/kirobench/" target="_blank" rel="noopener">KiroBench</a>：一个 300 多个任务的私有题集，取材于开发者交给 Kiro 的真实工作，包括功能开发、修 bug、重构、代码理解、写测试、环境配置和命令行操作。它独立于这门课程设计，却走到了许多相同的原则上。它的数据集和模拟用户在上一节已经讲过，另有两点值得一提：
-               </p>
-               <ul>
-                  <li><strong>给测试写测试。</strong>未改动的起始代码必须失败，参考答案必须每次都通过，LLM 检查器把指令、测试和参考答案放在一起读，奖励作弊检测器扫描轨迹，被标记的任务再交给人工复核。</li>
-                  <li><strong>为区分度而选题。</strong>任务要难，要能拉开模型差距；饱和的任务被加难或退役。「如果所有前沿模型都挤在相近的分数，这个基准就失败了。」</li>
-               </ul>
-               <p>
-                  它和课程的不同：任务按真实使用自上而下抽样，而不是从错误分析自下而上搭建；报告的是 4 次尝试的普通通过率，而不是以 pass^k 拦截。由 LLM 评分的任务使用「在人工标注数据上校准」的评审员集成，这和检查评审员的 TPR、TNR 是同一种纪律。
-               </p>
-
-               <figure class="ev-fig">
-                  <div class="k">图 4</div>
-                  <div class="t">KiroBench v1.3.3：不同推理强度下的通过率</div>
-                  <div class="scroll">
-                  <svg viewBox="0 0 680 290" role="img" aria-label="斜率图：五种配置在 medium、high、max 推理强度下的 KiroBench 通过率。">
-                     <line class="grid" x1="100" x2="540" y1="30" y2="30"/><line class="grid" x1="100" x2="540" y1="103.3" y2="103.3"/><line class="grid" x1="100" x2="540" y1="176.7" y2="176.7"/><line class="base" x1="100" x2="540" y1="250" y2="250"/>
-                     <text class="tick" x="90" y="33" text-anchor="end">80%</text><text class="tick" x="90" y="106" text-anchor="end">60%</text><text class="tick" x="90" y="180" text-anchor="end">40%</text><text class="tick" x="90" y="253" text-anchor="end">20%</text>
-                     <text class="tick" x="120" y="270" text-anchor="middle">Medium</text><text class="tick" x="330" y="270" text-anchor="middle">High</text><text class="tick" x="540" y="270" text-anchor="middle">Max</text>
-                     <text class="axn" x="330" y="286" text-anchor="middle">推理强度</text>
-                     <polyline class="ln" style="stroke:var(--s1)" points="120,102.2 330,86.8 540,53.5"/>
-                     <polyline class="ln" style="stroke:var(--s2)" points="120,161.6 330,129 540,66.3"/>
-                     <polyline class="ln" style="stroke:var(--s3)" points="120,116.5 330,111 540,109.6"/>
-                     <polyline class="ln" style="stroke:var(--s4)" points="120,182.9 330,166.8 540,132.3"/>
-                     <polyline class="ln" style="stroke:var(--s5)" points="120,214.1 330,205.3 540,186.2"/>
-                     <g style="fill:var(--s1)"><circle class="dot" cx="120" cy="102.2" r="4.5"><title>Opus 5.5 · Kiro · medium：60.3%（每次 2.19M token）</title></circle><circle class="dot" cx="330" cy="86.8" r="4.5"><title>Opus 5.5 · Kiro · high：64.5%（3.61M）</title></circle><circle class="dot" cx="540" cy="53.5" r="4.5"><title>Opus 5.5 · Kiro · max：73.6%（16.6M）</title></circle></g>
-                     <g style="fill:var(--s2)"><circle class="dot" cx="120" cy="161.6" r="4.5"><title>Sonnet 5.5 · Kiro · medium：44.1%（816k）</title></circle><circle class="dot" cx="330" cy="129" r="4.5"><title>Sonnet 5.5 · Kiro · high：53.0%（1.89M）</title></circle><circle class="dot" cx="540" cy="66.3" r="4.5"><title>Sonnet 5.5 · Kiro · max：70.1%（18.7M）</title></circle></g>
-                     <g style="fill:var(--s3)"><circle class="dot" cx="120" cy="116.5" r="4.5"><title>GPT-6.1 Sol · Codex · medium：56.4%（1.66M）</title></circle><circle class="dot" cx="330" cy="111" r="4.5"><title>GPT-6.1 Sol · Codex · high：57.9%（1.94M）</title></circle><circle class="dot" cx="540" cy="109.6" r="4.5"><title>GPT-6.1 Sol · Codex · max：58.3%（2.93M）</title></circle></g>
-                     <g style="fill:var(--s4)"><circle class="dot" cx="120" cy="182.9" r="4.5"><title>Haiku 5.5 · Kiro · medium：38.3%（2.65M）</title></circle><circle class="dot" cx="330" cy="166.8" r="4.5"><title>Haiku 5.5 · Kiro · high：42.7%（4.38M）</title></circle><circle class="dot" cx="540" cy="132.3" r="4.5"><title>Haiku 5.5 · Kiro · max：52.1%（17.9M）</title></circle></g>
-                     <g style="fill:var(--s5)"><circle class="dot" cx="120" cy="214.1" r="4.5"><title>GPT-6 Luna · Codex · medium：29.8%（3.47M）</title></circle><circle class="dot" cx="330" cy="205.3" r="4.5"><title>GPT-6 Luna · Codex · high：32.2%（4.08M）</title></circle><circle class="dot" cx="540" cy="186.2" r="4.5"><title>GPT-6 Luna · Codex · max：37.4%（6.4M）</title></circle></g>
-                     <text class="lab" x="552" y="52">Opus 5.5 · 73.6%</text>
-                     <text class="lab" x="552" y="70">Sonnet 5.5 · 70.1%</text>
-                     <text class="lab" x="552" y="113">GPT-6.1 Sol · 58.3%</text>
-                     <text class="lab" x="552" y="136">Haiku 5.5 · 52.1%</text>
-                     <text class="lab" x="552" y="190">GPT-6 Luna · 37.4%</text>
-                  </svg>
-                  </div>
-                  <ul class="legend"><li><span class="sw" style="border-color:var(--s1)"></span>Claude Opus 5.5，Kiro harness</li><li><span class="sw" style="border-color:var(--s2)"></span>Claude Sonnet 5.5，Kiro</li><li><span class="sw" style="border-color:var(--s3)"></span>GPT-6.1 Sol，Codex</li><li><span class="sw" style="border-color:var(--s4)"></span>Claude Haiku 5.5，Kiro</li><li><span class="sw" style="border-color:var(--s5)"></span>GPT-6 Luna，Codex</li></ul>
-                  <figcaption>Kiro 公布的十四种配置中的五种，每题 4 次尝试；悬停数据点可看每次的 token 用量。来源：kiro.dev/blog/kirobench。</figcaption>
-               </figure>
-
-               <p>
-                  三点启示。<strong>推理强度是评测维度</strong>：从 medium 到 max 每条线都上升 2 到 26 个百分点，每个模型只报一个数会藏起大部分决策信息。<strong>成本应画在同一张图上</strong>：Sonnet 5.5 只有在 max 强度下才追上 Opus 5.5，每次花 1,870 万 token，而 Opus 在 high 强度下只用 361 万。<strong>Harness 的影响小于模型</strong>：在 medium 和 high 强度下，Kiro 与 Claude Code（或 Codex）给出的模型排序完全一致。即使最好的配置也「仍有超过四分之一的尝试失败」，这正是一个基准需要的上升空间。
-               </p>
-
-               <h2 id="zh-hurdle">Hurdle：评测你的产品对 agent 是否友好</h2>
-
-               <p>
-                  前一天，2026 年 11 月 25 日，Together AI 开源了内部的 agent 评测框架 <a href="https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs" target="_blank" rel="noopener">Hurdle</a>（<a href="https://github.com/togethercomputer/hurdle" target="_blank" rel="noopener">MIT 许可</a>）。它把问题反了过来：不是问哪个模型最好，而是问<strong>Claude Code 或 Codex 能否用好我的 API、文档、skills 或 MCP 服务器</strong>。当你的用户越来越多是 agent，这就是面向一类新客户的产品评测。
-               </p>
-               <ul>
-                  <li><strong>任务：</strong>一个包含 <code>prompt.md</code>、<code>checks.mjs</code> 和 fixtures 的文件夹；例如找出最便宜的 GPU 区域，给出预订命令但不执行。</li>
-                  <li><strong>条件：</strong>题集是任务 × agent × 条件（如基线对比「加 skill」）的组合，示例中每个组合重复 15 次，因此它是在对你的文档做 A/B 测试，而不只是打分。</li>
-                  <li><strong>沙箱：</strong>本地代理 Guardian 放行或拒绝每个请求，并把占位密钥换成真实密钥：「你的密钥永远不会进入沙箱」。</li>
-               </ul>
 
                <h2 id="zh-validity">谁来验证基准？</h2>
 
@@ -1098,17 +989,17 @@
                   基准是软件，软件就有 bug。2026 年 9 月，Epoch AI 推出 <a href="https://epoch.ai/benchmarks/terminal-bench-4/review" target="_blank" rel="noopener">Benchmark Reviews</a>，审计了 15 个被广泛引用的基准：4 个评为「Verified」，9 个「Flawed」，2 个信息不足。Terminal-Bench 4 和 <a href="https://epoch.ai/benchmarks/deepswe/review" target="_blank" rel="noopener">DeepSWE</a> 都被评为 Flawed；DeepSWE 的审阅者在 113 个任务中至少发现 23 个有问题后就停止了计数。Terminal-Bench 的贡献者反驳说，受影响的任务对主分数的影响小于报告的置信区间。双方都有价值：审计让失败模式变得具体，反驳让误差范围变得具体。
                </p>
                <p>
-                  更普遍的教训，正是 Shreya Shankar 的研究自 <a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">《Who Validates the Validators?》</a>以来一直在讲的：每一个评分器，无论是单元测试、评分细则还是 LLM 评审员，本身都是对「什么算对」的一种建模，都需要自己的评测。基准有一个生命周期：发布、被模型攀爬、饱和、被审计、被加难或退役。知道一个基准处在周期的哪个阶段，是读懂它上面任何分数的一部分。
+                  更普遍的教训，正是 <em>Shreya Shankar</em> 的研究自 <a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">《Who Validates the Validators?》</a>以来一直在讲的：每一个评分器，无论是单元测试、评分细则还是 LLM 评审员，本身都是对「什么算对」的一种建模，都需要自己的评测。基准有一个生命周期：发布、被模型攀爬、饱和、被审计、被加难或退役。知道一个基准处在周期的哪个阶段，是读懂它上面任何分数的一部分。
                </p>
 
                <h2 id="zh-product-evals">产品评测：闭环</h2>
 
                <p>
-                  公开基准用来选模型。它们没法告诉你，你的 agent 会不会逐字复述用户的话、会不会追问一个它本可以自己查到的订单号、会不会说话很俗套。为此你需要 Hamel 和 Shreya 教的闭环，三个动词：<strong>分析、度量、改进</strong>。
+                  公开基准用来选模型。它们没法告诉你，你的 agent 会不会逐字复述用户的话、会不会追问一个它本可以自己查到的订单号、会不会说话很俗套。为此你需要 <em>Hamel</em> 和 <em>Shreya</em> 教的闭环，三个动词：分析、度量、改进。
                </p>
 
                <figure class="ev-fig">
-                  <div class="k">图 5</div>
+                  <div class="k">图 4</div>
                   <div class="t">产品评测闭环</div>
                   <svg viewBox="0 0 680 240" role="img" aria-label="闭环图：分析（记录 trace、抽样、开放编码、轴心编码），度量（代码检查、经 TPR 与 TNR 验证的 LLM 评审员、任务集），改进（修复、CI 关卡、线上监控），监控结果回流到记录。">
                      <defs><marker id="ev-ar-zh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fx-mute)"/></marker></defs>
@@ -1143,15 +1034,15 @@
 
                <h3>分析：先读，再量</h3>
                <p>
-                  错误分析借用了定性研究的两个术语。<strong>开放编码</strong>自下而上：由领域专家（不是 LLM）逐条读 trace，用自由文字记下第一个出错的地方，直到不再出现新笔记，通常读 50 到 100 条。<strong>轴心编码</strong>自上而下：把笔记归并成 5 到 8 个有名字的失败模式，每个模式对应一个行动（prompt、工具、检索、护栏）。LLM 可以帮忙聚类，由人来拍板。然后重新标注、计数，按频率 × 严重程度排序。
+                  错误分析借用了定性研究的两个术语。开放编码自下而上：由领域专家（不是 LLM）逐条读 trace，用自由文字记下第一个出错的地方，直到不再出现新笔记，通常读 50 到 100 条。轴心编码自上而下：把笔记归并成 5 到 8 个有名字的失败模式，每个模式对应一个行动（prompt、工具、检索、护栏）。LLM 可以帮忙聚类，由人来拍板。然后重新标注、计数，按频率 × 严重程度排序。
                </p>
                <p>
-                  读哪些 trace 很重要。课程在 660 条 τ-bench 对话上比较了<strong>均匀随机</strong>（无偏，但大多是通过的）、<strong>聚类代表</strong>（覆盖结构多样性）、<strong>按维度定向</strong>（所有「订机票」任务：28 个失败 27 个）和<strong>深度搜索</strong>（从一个被订了 7 次的行程找到 16 个同类）。Langfuse 的 Lotte Verheyden 在客座讲座中补充了用户信号，并提醒：只看差评 trace 会得到有偏的画面。用被标记的 trace 发现失败，用随机样本度量比率。
+                  读哪些 trace 很重要。课程在 660 条 τ-bench 对话上比较了均匀随机（无偏，但大多是通过的）、聚类代表（覆盖结构多样性）、按维度定向（所有「订机票」任务：28 个失败 27 个）和深度搜索（从一个被订了 7 次的行程找到 16 个同类）。Langfuse 的 <em>Lotte Verheyden</em> 在客座讲座中补充了用户信号，并提醒：只看差评 trace 会得到有偏的画面。用被标记的 trace 发现失败，用随机样本度量比率。
                </p>
 
                <h3>度量：二元、具体、经过验证</h3>
                <p>
-                  规则确定的地方优先用<strong>代码检查</strong>：调用了正确的工具、最终状态匹配、schema 校验通过。只有标准带主观性时才用 <strong>LLM 评审员</strong>，每个失败模式一个，永远<strong>二元 Pass/Fail</strong>。1 到 5 分的「有用性」看似信息量大，实际几乎无法据此行动。对 RAG，要把检索和生成分开评：先看 recall@k（相关文档有没有进前 k），再用 precision@k、MRR 或 NDCG 看排序。
+                  规则确定的地方优先用代码检查：调用了正确的工具、最终状态匹配、schema 校验通过。只有标准带主观性时才用 LLM 评审员，每个失败模式一个，永远二元 Pass/Fail。1 到 5 分的「有用性」看似信息量大，实际几乎无法据此行动。对 RAG，要把检索和生成分开评：先看 recall@k（相关文档有没有进前 k），再用 precision@k、MRR 或 NDCG 看排序。
                </p>
 
                <h2 id="zh-judges">评审员也要被评</h2>
@@ -1161,7 +1052,7 @@
                </p>
 
                <figure class="ev-fig">
-                  <div class="k">图 6</div>
+                  <div class="k">图 5</div>
                   <div class="t">「松鼠评审员」：准确率 95%，毫无用处</div>
                   <div class="ev-cm" role="table" aria-label="一个永远判通过的评审员的混淆矩阵">
                      <div></div><div class="hd">评审员：通过</div><div class="hd">评审员：失败</div>
@@ -1177,17 +1068,17 @@
                </figure>
 
                <p>
-                  如果评审员是输出失败概率的小型<a href="https://hamel.dev/blog/posts/decision-model-evals/" target="_blank" rel="noopener">决策模型</a>，不要直接用默认的 0.5 阈值：在已标注的 trace 上扫阈值，比较模型前先定好精确率和召回率的门槛，把分数当置信度前先查校准。在 Hamel 与 Antaripa Saha 的比较中，调好阈值后，一个便宜 4.5 倍的模型 F1 达到 0.79，最贵的是 0.87。改了 prompt 就要重新调。
+                  如果评审员是输出失败概率的小型<a href="https://hamel.dev/blog/posts/decision-model-evals/" target="_blank" rel="noopener">决策模型</a>，不要直接用默认的 0.5 阈值：在已标注的 trace 上扫阈值，比较模型前先定好精确率和召回率的门槛，把分数当置信度前先查校准。在 <em>Hamel</em> 与 <em>Antaripa Saha</em> 的比较中，调好阈值后，一个便宜 4.5 倍的模型 F1 达到 0.79，最贵的是 0.87。改了 prompt 就要重新调。
                </p>
 
                <h2 id="zh-adversarial">对抗评测</h2>
 
                <p>
-                  安全评测把统计反了过来。Simon Willison 的<a href="https://simonw.substack.com/p/the-lethal-trifecta-for-ai-agents" target="_blank" rel="noopener">致命三要素</a>（私有数据、不可信内容、对外通信的能力）描述了 agent 何时可被利用。一旦可被利用，攻击者只需成功一次，于是攻击者享有 pass@k，防守方却要对 pass^k 负责。
+                  安全评测把统计反了过来。<em>Simon Willison</em> 的<a href="https://simonw.substack.com/p/the-lethal-trifecta-for-ai-agents" target="_blank" rel="noopener">致命三要素</a>（私有数据、不可信内容、对外通信的能力）描述了 agent 何时可被利用。一旦可被利用，攻击者只需成功一次，于是攻击者享有 pass@k，防守方却要对 pass^k 负责。
                </p>
 
                <figure class="ev-fig">
-                  <div class="k">图 7</div>
+                  <div class="k">图 6</div>
                   <div class="t">单次攻击成功率 5%，经过 k 次尝试</div>
                   <svg viewBox="0 0 680 290" role="img" aria-label="两条对称曲线：攻击者成功率 1 减 0.95 的 k 次方，100 次后升到 99.4%；防守方全部拦住的概率 0.95 的 k 次方降到 0.6%。">
                      <line class="grid" x1="70" x2="600" y1="30" y2="30"/><line class="grid" x1="70" x2="600" y1="85" y2="85"/><line class="grid" x1="70" x2="600" y1="140" y2="140"/><line class="grid" x1="70" x2="600" y1="195" y2="195"/><line class="base" x1="70" x2="600" y1="250" y2="250"/>
@@ -1215,7 +1106,7 @@
                <h2 id="zh-physical-ai">物理 AI 评测</h2>
 
                <p>
-                  当 agent 有了身体，上面的一切都会变难。11 月 12 日，我去了 Dan Olsen 在 Mountain View 的 Intuit 组织的《Evals for AI Engineers》新书发布会，并亲自和两位作者 Shreya Shankar、Hamel Husain 聊了他们的方法如何迁移到物理 AI 评测上。这是我整个秋天都在等的一次对话。
+                  当 agent 有了身体，上面的一切都会变难。11 月 12 日，我去了 <em>Dan Olsen</em> 在 Mountain View 的 Intuit 组织的《Evals for AI Engineers》新书发布会，并亲自和两位作者 <em>Shreya Shankar</em>、<em>Hamel Husain</em> 聊了他们的方法如何迁移到物理 AI 评测上。这是我整个秋天都在等的一次对话。
                </p>
 
                <figure class="ev-photos">
@@ -1239,11 +1130,11 @@
                <h2 id="zh-industry">评测产业</h2>
 
                <p>
-                  评测过去只是论文里的一个小节，到 2026 年它已经是出了独角兽的产业。Lenny Rachitsky 的 <a href="https://www.lennysjobs.com/lenny100" target="_blank" rel="noopener">Lenny 100</a>（2026 年 10 月版）是他最想加入的一百家公司名单，很适合用来观察产品圈怎么看这件事：其中五家的业务就是度量或「教」模型，<strong>Mercor</strong>（「为 AI 训练提供专家数据」）、<strong>Surge AI</strong>、<strong>Handshake</strong>（「求职平台与 AI 数据服务」）、<strong>AfterQuery</strong> 和 <strong>Arena</strong>（「AI 模型评测与排名」）。名单上还有两家在这一轮发布了被广泛使用的评测工具：<strong>Sierra</strong>（τ-bench）和 <strong>Together</strong>（Hurdle）。值得注意的缺席者：Scale AI，以及所有纯评测平台类 SaaS。
+                  评测过去只是论文里的一个小节，到 2026 年它已经是出了独角兽的产业，而大部分钱流向度量或「教」模型的业务：Mercor、Surge AI、Handshake、AfterQuery 这样的专家数据公司，以及做模型排名的 Arena。产品公司也在加入：Sierra（τ-bench）和 Together（Hurdle）都发布了被广泛使用的评测工具。
                </p>
 
                <figure class="ev-fig">
-                  <div class="k">图 8</div>
+                  <div class="k">图 7</div>
                   <div class="t">评测领域的四种商业模式</div>
                   <div class="ev-tax">
                      <div class="c"><div class="h">卖记分牌</div><div class="n">竞技场与排行榜</div>
@@ -1273,20 +1164,33 @@
 
                <h3>Mercor 与专家数据公司：评测即训练数据</h3>
                <p>
-                  Mercor CEO Brendan Foody 在 2025 年 9 月的 Lenny 播客中说，Mercor 与「七巨头」中的六家以及排名前五的 AI 实验室全部合作，招募专家来「创建评测和训练数据」；那一期节目称它是史上从 100 万美元做到 5 亿美元收入最快的公司，用时 17 个月。福布斯 2026 年 7 月报道，它正在洽谈以 200 亿美元估值融资。Mercor 也发布自己的基准，即 <a href="https://www.mercor.com/apex/" target="_blank" rel="noopener">APEX 系列</a>，构建方式和第 05 节描述的完全一样：由银行家、咨询顾问、律师和医生撰写职业任务，逐条标准打分。
+                  Mercor CEO <em>Brendan Foody</em> 在 2025 年 9 月的 <em>Lenny</em> 播客中说，Mercor 与「七巨头」中的六家以及排名前五的 AI 实验室全部合作，招募专家来「创建评测和训练数据」；那一期节目称它是史上从 100 万美元做到 5 亿美元收入最快的公司，用时 17 个月。福布斯 2026 年 7 月报道，它正在洽谈以 200 亿美元估值融资。Mercor 也发布自己的基准，即 <a href="https://www.mercor.com/apex/" target="_blank" rel="noopener">APEX 系列</a>，构建方式和第 05 节描述的完全一样：由银行家、咨询顾问、律师和医生撰写职业任务，逐条标准打分。
                </p>
                <p>
-                  背后的经济逻辑是：<strong>一份专家细则同时是评测，也是奖励信号</strong>。一家实验室花钱买一千道专家评分的法律任务，同一笔钱既得到了基准，也得到了 RL 环境。这就是为什么按收入算最大的「评测」业务，其实是专家数据业务（Mercor、Surge AI、Scale AI、Handshake、AfterQuery），也是为什么它们比拼的是招募博士、律师和医生，而不是软件。
+                  背后的经济逻辑是：一份专家细则同时是评测，也是奖励信号。一家实验室花钱买一千道专家评分的法律任务，同一笔钱既得到了基准，也得到了 RL 环境。这就是为什么按收入算最大的「评测」业务，其实是专家数据业务（Mercor、Surge AI、Scale AI、Handshake、AfterQuery），也是为什么它们比拼的是招募博士、律师和医生，而不是软件。
+               </p>
+
+               <h3 id="zh-kirobench">公司自建基准：KiroBench</h3>
+               <p>
+                  一些产品公司开始公开自己内部在用的基准。2026 年 11 月，亚马逊的 <a href="https://kiro.dev/blog/kirobench/" target="_blank" rel="noopener">KiroBench</a> 是一个 300 多个任务的私有题集，从开发者交给 Kiro 的真实工作中抽样，并且「给测试写测试」（起始代码必须失败、参考答案必须每次通过、扫描轨迹检测奖励作弊），前沿模型分数扎堆的任务会被退役。它的结果是我见过最能说明「要同时报告推理强度和成本」的例子：推理强度让每个模型相差 2 到 26 个百分点，Sonnet 5.5 只有在 max 强度下、花约五倍 token 才追上 Opus 5.5，而最好的配置（Opus 5.5 max，73.6%）仍有超过四分之一的尝试失败。
                </p>
 
                <h3>平台：把闭环卖给构建者</h3>
                <p>
-                  做产品的团队购买的是服务于图 5 闭环的工具。Braintrust（据报道 2026 年初完成 8,000 万美元 B 轮，估值 8 亿美元）、Arize、LangSmith 和 Galileo 与开源方案竞争：追踪用 Langfuse，红队用 Promptfoo，跑任务用 Harbor 和 Hurdle，公开基准用英国 AISI 的 Inspect 和 EleutherAI 的 lm-evaluation-harness。选工具是较小的决定。团队做不好评测，是因为跳过了错误分析，而不是选错了看板。
+                  做产品的团队购买的是服务于图 4 闭环的工具。Braintrust（据报道 2026 年初完成 8,000 万美元 B 轮，估值 8 亿美元）、Arize、LangSmith 和 Galileo 与开源方案竞争：追踪用 Langfuse，红队用 Promptfoo，跑任务用 Harbor 和 Hurdle，公开基准用英国 AISI 的 Inspect 和 EleutherAI 的 lm-evaluation-harness。选工具是较小的决定。团队做不好评测，是因为跳过了错误分析，而不是选错了看板。
+               </p>
+
+               <h3 id="zh-hurdle">面向 agent 时代的评测产品：Hurdle 与 No Eval</h3>
+               <p>
+                  Together AI 开源的 <a href="https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs" target="_blank" rel="noopener">Hurdle</a>（2026 年 11 月 25 日，MIT 许可）检验的是 Claude Code 或 Codex 能否用好<em>你的</em> API、文档或 MCP 服务器。它把任务 × agent × 条件（例如有无某个 skill）组合起来跑，让你为 agent 用户 A/B 测试文档；一个本地代理确保真实密钥不进入沙箱。
+               </p>
+               <p>
+                  Fireworks AI 在 2026 年 11 月 3 日的首届 Forge 大会上发布了 <a href="https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence" target="_blank" rel="noopener">No Eval</a>，目前处于私有预览。它把生产环境的 trace 和产品信号转成针对具体任务的评测，指出模型在哪里不够好，并检验训练能否补上差距。两者从两端切入同一个变化：Hurdle 测的是 agent 能否用好你的产品，No Eval 测的是你产品里的模型，而且都从你自己的数据出发，而不是公开排行榜。
                </p>
 
                <h3>高校发明，公司放大</h3>
                <p>
-                  把今天的大多数评测公司和基准往回追，都会追到某个校园。<strong>伯克利</strong>：Chatbot Arena（现在的 Arena）、Gorilla 函数调用排行榜、LiveCodeBench、最初的 MMLU，以及 Shreya Shankar 关于验证 LLM 评估器的博士研究。<strong>斯坦福</strong>：CRFM 的 HELM、与 Laude Institute 合作的 Terminal-Bench、具身智能的 BEHAVIOR、安全方向的 Cybench，以及从斯坦福 Snorkel 项目分拆出来、做以数据为中心的评测与训练的 Snorkel AI。<strong>普林斯顿</strong>：SWE-bench，以及 τ-bench 作者姚顺雨和 Karthik Narasimhan。规律一再重复：学术界定义形式和第一个排行榜；当实验室愿意付钱时，公司把形式做成产品；最后由独立机构（Epoch、METR）来审计两者。
+                  把今天的大多数评测公司和基准往回追，都会追到某个校园。伯克利：Chatbot Arena（现在的 Arena）、Gorilla 函数调用排行榜、LiveCodeBench、最初的 MMLU，以及 <em>Shreya Shankar</em> 关于验证 LLM 评估器的博士研究。斯坦福：CRFM 的 HELM、与 Laude Institute 合作的 Terminal-Bench、具身智能的 BEHAVIOR、安全方向的 Cybench，以及从斯坦福 Snorkel 项目分拆出来、做以数据为中心的评测与训练的 Snorkel AI。普林斯顿：SWE-bench，以及 τ-bench 作者<em>姚顺雨</em>和 <em>Karthik Narasimhan</em>。规律一再重复：学术界定义形式和第一个排行榜；当实验室愿意付钱时，公司把形式做成产品；最后由独立机构（Epoch、METR）来审计两者。
                </p>
 
                <h2 id="zh-papers">值得一读的论文</h2>
@@ -1299,18 +1203,18 @@
                   <table>
                      <thead><tr><th>年份</th><th>论文</th><th>教训</th></tr></thead>
                      <tbody>
-                        <tr><td>2020</td><td><a href="https://arxiv.org/abs/2005.04118" target="_blank" rel="noopener">Beyond Accuracy: Behavioral Testing of NLP Models with CheckList</a><br><span class="st">Ribeiro et al.</span></td><td>像测软件一样测能力，而不是只看一个总分。</td></tr>
-                        <tr><td>2021</td><td><a href="https://arxiv.org/abs/2104.14337" target="_blank" rel="noopener">Dynabench: Rethinking Benchmarking in NLP</a><br><span class="st">Kiela et al.</span></td><td>静态基准会饱和；让人留在回路里，持续把题变难。</td></tr>
-                        <tr><td>2021</td><td><a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">Evaluating Large Language Models Trained on Code</a><br><span class="st">Chen et al.</span></td><td>HumanEval 与 pass@k 的无偏估计。</td></tr>
-                        <tr><td>2022</td><td><a href="https://arxiv.org/abs/2211.09110" target="_blank" rel="noopener">Holistic Evaluation of Language Models (HELM)</a><br><span class="st">Liang et al.</span></td><td>多场景 × 多指标，透明报告。</td></tr>
-                        <tr><td>2023</td><td><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><br><span class="st">Zheng et al.</span></td><td>强 LLM 评审员与人类的一致度接近人类之间的一致度，偏差可度量。</td></tr>
-                        <tr><td>2023</td><td><a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a><br><span class="st">Jimenez et al.</span></td><td>真实 issue 加隐藏测试：编程 agent 评测的模板。</td></tr>
-                        <tr><td>2024</td><td><a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">Who Validates the Validators?</a><br><span class="st">Shankar et al.</span></td><td>标准会漂移：评分器需要与人反复对齐。</td></tr>
-                        <tr><td>2024</td><td><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">τ-bench</a><br><span class="st">Yao et al.</span></td><td>模拟用户、终态评分与 pass^k。</td></tr>
-                        <tr><td>2024</td><td><a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener">Adding Error Bars to Evals</a><br><span class="st">Miller</span></td><td>分数是估计值：报告标准误，做配对比较。</td></tr>
-                        <tr><td>2025</td><td><a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener">Measuring AI Ability to Complete Long Tasks</a><br><span class="st">Kwa et al. (METR)</span></td><td>以任务时长衡量能力的 time horizon。</td></tr>
-                        <tr><td>2025</td><td><a href="https://arxiv.org/abs/2504.20879" target="_blank" rel="noopener">The Leaderboard Illusion</a><br><span class="st">Singh et al.</span></td><td>私下测试与选择性披露会扭曲竞技场排名。</td></tr>
-                        <tr><td>2025</td><td><a href="https://arxiv.org/abs/2507.17746" target="_blank" rel="noopener">Rubrics as Rewards</a><br><span class="st">Gunjal et al.</span></td><td>专家细则作为 RL 奖励：评测与训练合流。</td></tr>
+                        <tr><td>2020</td><td><a href="https://arxiv.org/abs/2005.04118" target="_blank" rel="noopener">Beyond Accuracy: Behavioral Testing of NLP Models with CheckList</a><br><span class="st"><em>Ribeiro et al.</em></span></td><td>像测软件一样测能力，而不是只看一个总分。</td></tr>
+                        <tr><td>2021</td><td><a href="https://arxiv.org/abs/2104.14337" target="_blank" rel="noopener">Dynabench: Rethinking Benchmarking in NLP</a><br><span class="st"><em>Kiela et al.</em></span></td><td>静态基准会饱和；让人留在回路里，持续把题变难。</td></tr>
+                        <tr><td>2021</td><td><a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">Evaluating Large Language Models Trained on Code</a><br><span class="st"><em>Chen et al.</em></span></td><td>HumanEval 与 pass@k 的无偏估计。</td></tr>
+                        <tr><td>2022</td><td><a href="https://arxiv.org/abs/2211.09110" target="_blank" rel="noopener">Holistic Evaluation of Language Models (HELM)</a><br><span class="st"><em>Liang et al.</em></span></td><td>多场景 × 多指标，透明报告。</td></tr>
+                        <tr><td>2023</td><td><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><br><span class="st"><em>Zheng et al.</em></span></td><td>强 LLM 评审员与人类的一致度接近人类之间的一致度，偏差可度量。</td></tr>
+                        <tr><td>2023</td><td><a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a><br><span class="st"><em>Jimenez et al.</em></span></td><td>真实 issue 加隐藏测试：编程 agent 评测的模板。</td></tr>
+                        <tr><td>2024</td><td><a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">Who Validates the Validators?</a><br><span class="st"><em>Shankar et al.</em></span></td><td>标准会漂移：评分器需要与人反复对齐。</td></tr>
+                        <tr><td>2024</td><td><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">τ-bench</a><br><span class="st"><em>Yao et al.</em></span></td><td>模拟用户、终态评分与 pass^k。</td></tr>
+                        <tr><td>2024</td><td><a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener">Adding Error Bars to Evals</a><br><span class="st"><em>Miller</em></span></td><td>分数是估计值：报告标准误，做配对比较。</td></tr>
+                        <tr><td>2025</td><td><a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener">Measuring AI Ability to Complete Long Tasks</a><br><span class="st"><em>Kwa et al.</em> (METR)</span></td><td>以任务时长衡量能力的 time horizon。</td></tr>
+                        <tr><td>2025</td><td><a href="https://arxiv.org/abs/2504.20879" target="_blank" rel="noopener">The Leaderboard Illusion</a><br><span class="st"><em>Singh et al.</em></span></td><td>私下测试与选择性披露会扭曲竞技场排名。</td></tr>
+                        <tr><td>2025</td><td><a href="https://arxiv.org/abs/2507.17746" target="_blank" rel="noopener">Rubrics as Rewards</a><br><span class="st"><em>Gunjal et al.</em></span></td><td>专家细则作为 RL 奖励：评测与训练合流。</td></tr>
                      </tbody>
                   </table>
                </div>
@@ -1323,10 +1227,6 @@
                   <li><strong>把成本和推理强度与质量放在同一条轴上。</strong></li>
                   <li><strong>做物理 AI，要为现实留预算：</strong>用仿真迭代，用真实机器人竞技场做决策，用 pass^k 加安全关卡来发布。</li>
                </ol>
-
-               <p class="ev-aside">
-                  资料来源：我在 Shreya Shankar 与 Hamel Husain 的 AI Evals 课程（2026 年秋）七讲及客座讲座中的笔记；<a href="https://kiro.dev/blog/kirobench/" target="_blank" rel="noopener">KiroBench</a>（Kiro，2026 年 11 月 26 日）；<a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">τ-bench</a>（Yao 等，2024）；<a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">Codex / HumanEval</a>（Chen 等，2021）；Epoch AI Benchmark Reviews（2026 年 9 月）；<a href="https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs" target="_blank" rel="noopener">Hurdle</a>（Together AI，2026 年 11 月 25 日）；<a href="https://arxiv.org/abs/2601.14242" target="_blank" rel="noopener">APEX-Agents</a>（Mercor）；<a href="https://www.lennysjobs.com/lenny100" target="_blank" rel="noopener">Lenny 100</a>（2026 年 10 月）及 Lenny 播客对 <a href="https://www.lennysnewsletter.com/p/experts-writing-ai-evals-brendan-foody" target="_blank" rel="noopener">Brendan Foody</a>、<a href="https://www.lennysnewsletter.com/p/why-ai-evals-are-the-hottest-new-skill" target="_blank" rel="noopener">Hamel 与 Shreya</a> 的访谈（2025 年 9 月）；融资数据来自公开报道；<a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">Hamel 的 evals FAQ</a>；RoboArena 与 RoboChallenge 论文。榜单排名每周都在变，引用分数前请查看各基准的官方页面。今年的模型发布见我的<a href="/blog/2025/llm/">LLM 年度回顾</a>。
-               </p>
 
                </div><!-- /lang-zh -->
 
