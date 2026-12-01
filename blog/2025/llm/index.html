@@ -149,10 +149,10 @@
         Nested blocks follow the component that holds them. */
      .post :is(.comment-note-2026, .comment-note-2025, .timeline-description) :is(p, ul, ol, li) { font-size: inherit; line-height: inherit; }
 
-     /* ---------- 2026 layer: teal marks sections new for the 2026 review.
-        System: blue = article + 2026 notes · amber = 2025 notes · teal = 2026 sections. ---------- */
-     :root { --fx-26: #0d9488; --fx-26-soft: rgba(13, 148, 136, .08); }
-     html[data-theme=dark] { --fx-26: #2dd4bf; --fx-26-soft: rgba(45, 212, 191, .1); }
+     /* ---------- 2026 layer: marks sections new for the 2026 review.
+        System: blue = 2026 (notes, sections, chips, timelines) · amber = 2025 notes.
+        One accent, so --fx-26 follows the article accent in both themes. ---------- */
+     :root { --fx-26: var(--fx-accent); --fx-26-soft: var(--fx-soft); }
      .post div.lang-en > h2.h2-2026::before, .post div.lang-zh > h2.h2-2026::before { background: var(--fx-26); }
      .yr-chip { display: inline-block; vertical-align: 3px; margin-left: 12px; padding: 1px 10px; border-radius: 999px;
        font: 700 .6rem/1.7 var(--fx-sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
@@ -199,7 +199,7 @@
          <div class="post">
             <header class="post-header">
                <h1 class="post-title"><span class="lang-en">LLM Year in Review</span><span class="lang-zh" hidden>LLM 年度回顾</span></h1>
-               <p class="post-meta"><span class="lang-en"> Created in December, 2025<span class="post-readstats"> · 2,804 words · 15 min read</span> </span><span class="lang-zh" hidden> 创建于 2025 年 12 月<span class="post-readstats"> · 约 4,879 字 · 15 分钟阅读</span> </span></p>
+               <p class="post-meta"><span class="lang-en"> Edited 2026-12-1 · Created in December, 2025<span class="post-readstats"> · 2,804 words · 15 min read</span> </span><span class="lang-zh" hidden> 编辑于 2026-12-1 · 创建于 2025 年 12 月<span class="post-readstats"> · 约 4,879 字 · 15 分钟阅读</span> </span></p>
                <p class="post-tags"> <a href="/blog/archive/2025/"> <i class="fa-solid fa-calendar fa-sm"></i> 2025 </a>   ·   <a href="/blog/tag/llm"> <i class="fa-solid fa-hashtag fa-sm"></i> llm</a>   <a href="/blog/tag/opensource"> <i class="fa-solid fa-hashtag fa-sm"></i> open source</a>   <a href="/blog/tag/review"> <i class="fa-solid fa-hashtag fa-sm"></i> review</a>      ·   <a href="/blog/category/research"> <i class="fa-solid fa-tag fa-sm"></i> research</a>   <a href="/blog/category/products"> <i class="fa-solid fa-tag fa-sm"></i> products</a> </p>
             </header>
             <div class="post-views" style="margin:14px 0 18px 0;">
@@ -212,11 +212,17 @@
 
             <article class="post-content">
                <div id="markdown-content">
+                  <div class="comment-note-2026">
+                     <span class="note-date">2026 edition ·</span> I plan to update this post a little every year, so it grows along with the field. This is now the 2026 edition: sections and notes marked 2026 are new this year, and the original 2025 opening is kept below as it was.
+                  </div>
+                  <div class="comment-note-2025">
+                  <span class="note-date">2025 edition ·</span>
                   <p>Following <a href="https://x.com/karpathy/status/2002118205729562949?s=20" target="_blank">@karpathy's 2025 LLM Year in Review</a>, here are my observations on the LLM landscape in 2025.</p>
                   <p><em>my year with ChatGPT:</em></p>
                   <p><em>("Hallucination": not GPU, but TPU?)</em></p>
                   <img src="/assets/blog/llm/Still-Life-with-TPU-Chip-and-Coffee-Mug-ChatGPT-2025.png" alt="tweet" class="img-fluid" style="max-width: 50%; height: auto; margin: 20px auto; display: block;">
                   <p><em>My Favorite AI Breakthrough This Year: <a href="https://pengandy.com/blog/2025/deepseek/" target="_blank">DeepSeek</a></em></p>
+                  </div>
                </div>
             </article>
 
@@ -845,11 +851,17 @@
 
             <article class="post-content">
                <div id="markdown-content">
+                  <div class="comment-note-2026">
+                     <span class="note-date">2026 版 ·</span> 我计划每年逐步更新这篇文章，让它随着这个领域一起生长。现在是 2026 版：标有 2026 的章节和批注是今年新增的，下面保留了 2025 年的原始开篇。
+                  </div>
+                  <div class="comment-note-2025">
+                  <span class="note-date">2025 版 ·</span>
                   <p>继 <a href="https://x.com/karpathy/status/2002118205729562949?s=20" target="_blank">@karpathy 的 2025 LLM 年度回顾</a>之后，这里是我对 2025 年 LLM 领域的一些观察。</p>
                   <p><em>我与 ChatGPT 的这一年：</em></p>
                   <p><em>（"幻觉"：不是 GPU，而是 TPU？）</em></p>
                   <img src="/assets/blog/llm/Still-Life-with-TPU-Chip-and-Coffee-Mug-ChatGPT-2025.png" alt="tweet" class="img-fluid" style="max-width: 50%; height: auto; margin: 20px auto; display: block;">
                   <p><em>我今年最喜欢的 AI 突破：<a href="https://pengandy.com/blog/2025/deepseek/" target="_blank">DeepSeek</a></em></p>
+                  </div>
                </div>
             </article>
 
