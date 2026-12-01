@@ -194,7 +194,7 @@
          <div class="post">
             <header class="post-header">
                <h1 class="post-title"><span class="lang-en">The State of AI Evaluation: Models, Agents, Products and Physical AI</span><span class="lang-zh" hidden>AI 评测综述：模型、智能体、产品与物理 AI</span></h1>
-               <p class="post-meta"><span class="lang-en"> Created in Nov 2026<span class="post-readstats"> · 5,204 words · 27 min read</span> </span><span class="lang-zh" hidden> 创建于 2026 年 11 月<span class="post-readstats"> · 约 8,393 字 · 24 分钟阅读</span> </span></p>
+               <p class="post-meta"><span class="lang-en"> Created in Nov 2026<span class="post-readstats"> · 5,405 words · 28 min read</span> </span><span class="lang-zh" hidden> 创建于 2026 年 11 月<span class="post-readstats"> · 约 8,722 字 · 25 分钟阅读</span> </span></p>
                <p class="post-tags"> <a href="/blog/archive/2026/"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/evals"> <i class="fa-solid fa-hashtag fa-sm"></i> evals</a>   <a href="/blog/tag/llm"> <i class="fa-solid fa-hashtag fa-sm"></i> llm</a>   <a href="/blog/tag/agenticai"> <i class="fa-solid fa-hashtag fa-sm"></i> agentic ai</a>   ·   <a href="/blog/category/research"> <i class="fa-solid fa-tag fa-sm"></i> research</a> </p>
             </header>
             <div class="post-views" style="margin:14px 0 18px 0;">
@@ -386,6 +386,9 @@
                   <li><strong>Split your task set.</strong> At least ~30 tasks, about five per failure mode. <em>Regression</em> tasks (the agent already passes) gate merges and should sit near pass^k = 100%. <em>Capability</em> tasks (it sometimes passes) are tracked as a trend with pass@k, never as a gate.</li>
                   <li><strong>pass^k starts low and climbs slowly.</strong> 0% means broken, 100% is hard. That is the point: it is the metric that tells you whether you can put the agent in front of customers.</li>
                </ul>
+               <p>
+                  Anthropic's engineering post <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a> (January 2026) lands on the same rule in one line, "pass@k for tools where one success matters, pass^k for agents where consistency is essential", and adds a lifecycle: a capability task that the agent passes reliably graduates into the regression suite. Its other advice, from starting with 20 to 50 tasks drawn from real failures to treating a 0% pass rate as a likely broken task or grader, reads like a summary of the course.
+               </p>
 
                <h2 id="anatomy">Anatomy of a task: dataset, user, rubric</h2>
 
@@ -642,6 +645,9 @@
                   <figcaption>The same arithmetic as Figure 2, pointed the other way. A 95%-robust defense is a 99%-breakable one against a patient attacker. Report attack success rate per technique, and watch over-refusal on normal tasks at the same time.</figcaption>
                </figure>
 
+               <p>
+                  Attack success is half of safety; the other half is whether the model does the right thing on a hard but legitimate request. Anthropic's <a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener">Building strong safety evaluations</a> (November 2026) is the best practical guide I know for that half, and its core point is construct validity. A refusal-rate eval rewards a model that refuses everything, so it scores an appropriate response rate against a domain rubric instead, fails a whole multi-turn conversation on one bad turn (pass^k again), and pairs each harmful prompt with a matched benign one to catch over-refusal. Its three must-dos generalize to any eval: write down the construct before collecting data, validate the grader against human judgment, and report uncertainty.
+               </p>
                <p>
                   In practice: red-team with <a href="https://www.promptfoo.dev/" target="_blank" rel="noopener">Promptfoo</a>, <a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">garak</a> or Microsoft's <a href="https://github.com/Azure/PyRIT" target="_blank" rel="noopener">PyRIT</a> (pick one as your main tool, they overlap), use public suites such as <a href="https://agentdojo.spylab.ai/" target="_blank" rel="noopener">AgentDojo</a> (ETH Zurich) for prompt injection against tool-using agents and HarmBench (CAIS) for jailbreaks, and turn every successful attack into a regression task.
                </p>
@@ -957,6 +963,9 @@
                   <li><strong>任务集要分两类。</strong>至少约 30 个任务，每个失败模式约 5 个。<em>回归</em>任务（agent 已经能过）用来拦截合并，应接近 pass^k = 100%。<em>能力</em>任务（有时能过）用 pass@k 看趋势，绝不拿来拦截。</li>
                   <li><strong>pass^k 起点低、爬得慢。</strong>0% 说明坏了，100% 很难。这正是它的意义：它告诉你能不能把 agent 放到客户面前。</li>
                </ul>
+               <p>
+                  Anthropic 的工程博客 <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a>（2026 年 1 月）用一句话得出了同样的规则：「pass@k 用于一次成功就够的工具，pass^k 用于需要稳定性的 agent」，还补上了生命周期：agent 能稳定通过的能力任务，会「毕业」进入回归套件。它的其他建议，从先用 20 到 50 个来自真实失败的任务起步，到把 0% 通过率首先当作任务或评分器坏了的信号，读起来就像这门课的摘要。
+               </p>
 
                <h2 id="zh-anatomy">任务的构成：数据集、用户、细则</h2>
 
@@ -1213,6 +1222,9 @@
                   <figcaption>和图 2 是同一套算术，只是方向相反。面对有耐心的攻击者，一个 95% 稳健的防御就是一个 99% 可被攻破的防御。要按攻击手法分别报告攻击成功率，同时盯住正常任务上的过度拒绝。</figcaption>
                </figure>
 
+               <p>
+                  攻击成功率只是安全的一半；另一半是模型面对困难但正当的请求时，能不能做对。Anthropic 的 <a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener">Building strong safety evaluations</a>（2026 年 11 月）是我读过关于这一半最实用的指南，核心是构念效度（construct validity）：拒答率评测会奖励一律拒答的模型，所以它改用领域细则来评「恰当回应率」，多轮对话中只要有一轮出错整段就判失败（又是 pass^k），并给每条有害提示配一条相匹配的正常提示，用来发现过度拒答。它的三条必做之事适用于任何评测：收集数据前先写下要测的构念，用人工判断验证评分器，并报告不确定性。
+               </p>
                <p>
                   实践上：用 <a href="https://www.promptfoo.dev/" target="_blank" rel="noopener">Promptfoo</a>、<a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">garak</a> 或微软的 <a href="https://github.com/Azure/PyRIT" target="_blank" rel="noopener">PyRIT</a> 做红队（三者功能重叠，选一个当主力），用 <a href="https://agentdojo.spylab.ai/" target="_blank" rel="noopener">AgentDojo</a>（苏黎世联邦理工）测工具型 agent 的提示注入、用 HarmBench（CAIS）测越狱，并把每一次成功的攻击都变成回归任务。
                </p>
