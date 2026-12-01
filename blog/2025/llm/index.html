@@ -449,10 +449,16 @@
 
             <h2 id="trust-safety">Evaluation, Alignment, Interpretability, Trust & Safety</h2>
             <div class="comment-note-2026">
+               <span class="note-date">Related post ·</span> I wrote a dedicated deep dive on evaluation: <a href="/blog/2026/evals/">The State of AI Evaluation: Models, Agents, Products and Physical AI</a>.
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">Nov 2026 ·</span> Anthropic CEO <a href="https://x.com/DarioAmodei/status/2127395811915145423?s=20" target="_blank">@DarioAmodei</a> published <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank">"We Must Pace the Frontier, Part 2"</a>, a follow-up to the September essay below, arguing self-regulation alone is not enough and proposing frontier AI legislation as a federal floor: risk assessments covering internal deployment, mandatory third-party testing with power to block releases, a 60 to 90 day speed limit on recursive self-improvement, and capability thresholds that require matching safety and security. Anthropic's own steps include delaying its next pretraining run by at least six weeks and moving over 100 more staff to alignment, security and safeguards.
+            </div>
+            <div class="comment-note-2026">
                <span class="note-date">Sep 18, 2026 ·</span> The AI Evaluator Forum published <a href="https://aievaluatorforum.org/initiatives/embedded-evaluation-letter" target="_blank">"Minimum Conditions for Embedding Evaluators"</a>, an open letter signed by 100+ researchers and leaders (including <em>Geoffrey Hinton</em>, <em>Stuart Russell</em>, <em>Arvind Narayanan</em>, <em>Yejin Choi</em>) urging frontier AI companies to embed independent third-party evaluators, with real editorial control, diverse coverage, transparency, retaliation protections, and internal-employee-level access, to assess both AI systems and company safety practices.
             </div>
             <div class="comment-note-2026">
-               <span class="note-date">Sep 12, 2026 ·</span> Anthropic CEO <a href="https://x.com/DarioAmodei/status/2098773920774074715?s=20" target="_blank">@DarioAmodei</a> published <a href="https://darioamodei.com/post/we-must-pace-the-frontier" target="_blank">"We Must Pace the Frontier"</a>, arguing labs must deliberately slow the growth of AI capabilities — via embedded third-party evaluators, industry-wide safety standards, and international agreements — so that alignment and safety work can keep pace.
+               <span class="note-date">Sep 12, 2026 ·</span> Anthropic CEO <a href="https://x.com/DarioAmodei/status/2098773920774074715?s=20" target="_blank">@DarioAmodei</a> published <a href="https://darioamodei.com/post/we-must-pace-the-frontier" target="_blank">"We Must Pace the Frontier"</a>, arguing labs must deliberately slow the growth of AI capabilities (via embedded third-party evaluators, industry-wide safety standards, and international agreements) so that alignment and safety work can keep pace.
             </div>
             <div class="comment-note-2026">
                <span class="note-date">Sep 11, 2026 ·</span> <a href="https://x.com/janleike/status/2098102085728501863?s=20" target="_blank">@janleike</a>: "we may need to give everyone more time for safety and alignment mitigations." Anthropic published its <a href="https://www.anthropic.com/threat-intelligence-report-september-2026" target="_blank">Threat Intelligence Report</a> (<a href="https://x.com/AnthropicAI/status/2098097512544444447?s=20" target="_blank">AnthropicAI</a>).
@@ -604,6 +610,7 @@
             <p>The product argument runs alongside the technical one: at that same Sequoia Capital <em>"Own Your Intelligence"</em> session, Fireworks AI CEO <em>Lin Qiao</em> made the case that <a href="https://youtu.be/yAvJ7b_FxUA?si=DKcozkXK-UFkikws" target="_blank">post-training is how you keep your taste</a> (August 2026).</p>
             <p>Fireworks then put product behind the pitch at its first Forge conference, <a href="https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence" target="_blank">unveiling new products for building specialized intelligence</a> (November 3, 2026).</p>
             <p>Microsoft AI CEO <em>Mustafa Suleyman</em>: <a href="https://x.com/mustafasuleyman/status/2124933527066325243" target="_blank">"Rocket is our in-house RL infrastructure for climbing from the bottom with no shortcuts."</a> Details are in the <a href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/" target="_blank">technical blog post</a> (<a href="https://x.com/MicrosoftAI/status/2124922556922691892" target="_blank">announcement</a>, November 23, 2026).</p>
+            <p>Not everyone is convinced. <em>@noahatwhere</em> stripped the halo off the RL boom in a widely read critique, <a href="https://x.com/noahatwhere/status/2126500662242595326" target="_blank">looking at it from information theory, optimization and systems engineering</a> (November 27, 2026): RLVR throws away rich feedback (stack traces, broken proof steps) and compresses it into a 1-bit reward bought with dozens of long rollouts; outcome rewards punish 7,900 good tokens for one wrong sign; RL can only sharpen what the base model already gets at pass@k into pass@1, at the cost of entropy collapse; optimization pressure finds reward hacks before humans do; and a fixed scalar objective is not how intelligence works. The verdict: RL is an excellent local search and policy distiller, and the rare pipeline that converts compute straight into benchmark gains, but more a stopgap than a general learning law. A <a href="https://x.com/noahatwhere/status/2126866262458581154" target="_blank">second post</a> followed the next day.</p>
             <br>
 
             <h2 id="agentic-ai">Agentic AI: Moving Fast</h2>
@@ -745,6 +752,9 @@
 
             <h2 id="productivity">Productivity</h2>
             <p>Coding: Kiro CLI, Cursor and Claude Code. Doc: ChatGPT. Knowledge: Perplexity.</p>
+            <div class="comment-note-2026">
+               <span class="note-date">Nov 14, 2026 ·</span> AI Engineer: <a href="https://youtu.be/O_zcc6Xl12g?si=5lb0L6bjPb1hpTRn" target="_blank">All Code Is Slop (Except Mine)</a> by <em>Lauren Tan</em> (SpaceXSI). 11,000 pull requests in one month with a revert rate around 0.5%: the Grok Bot team scales AI coding agents on software engineering foundations (architecture, lint rules, automated tests, runtime verification, and formal verification with TLA+ and Lean).
+            </div>
             <div class="comment-note-2026">
                <span class="note-date">Jul 16, 2026 ·</span> <em>Boris Cherny</em>, creator of Claude Code, <a href="https://x.com/bcherny/status/2077929379661844559?s=20" target="_blank">mapped the four steps of AI adoption</a> he keeps seeing across teams — one engineer 10x-ing their output with Claude while the rest of the org hasn't caught up: <a href="https://claude.ai/code/artifact/bfdfaef9-bc62-4dfe-ba9e-c58a26c9accf" target="_blank">Steps of AI Adoption</a>.
             </div>
@@ -1060,6 +1070,12 @@
 
             <h2 id="trust-safety-zh">评测、对齐、可解释性、信任与安全</h2>
             <div class="comment-note-2026">
+               <span class="note-date">相关文章 ·</span> 关于评测，我写了一篇专门的深度文章：<a href="/blog/2026/evals/">AI 评测综述：模型、智能体、产品与物理 AI</a>。
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">2026 年 11 月 ·</span> Anthropic 首席执行官 <a href="https://x.com/DarioAmodei/status/2127395811915145423?s=20" target="_blank">@DarioAmodei</a> 发表了<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank">《We Must Pace the Frontier, Part 2》</a>，作为下方 9 月文章的续篇，认为仅靠行业自律远远不够，主张以联邦“底线”方式立法监管前沿 AI：风险评估覆盖内部部署，强制第三方测试并有权阻止发布，对递归式自我改进设定 60 到 90 天的“限速”等待期，模型越过能力阈值时须配套相应的安全与安保要求。Anthropic 自身的举措包括将下一个模型的预训练推迟至少六周，并再调配 100 多名技术人员投入对齐、安全与防护工作。
+            </div>
+            <div class="comment-note-2026">
                <span class="note-date">2026 年 9 月 12 日 ·</span> Anthropic 首席执行官 <a href="https://x.com/DarioAmodei/status/2098773920774074715?s=20" target="_blank">@DarioAmodei</a> 发表了<a href="https://darioamodei.com/post/we-must-pace-the-frontier" target="_blank">《我们必须为前沿设定节奏》</a>一文，主张各实验室应通过引入第三方评估机构、建立行业统一的安全标准以及达成国际协议，主动放缓 AI 能力提升的速度，以便对齐与安全工作能够跟上。
             </div>
             <div class="comment-note-2026">
@@ -1212,6 +1228,7 @@
             <p>产品层面的论证与技术层面同向：在同一场红杉资本「Own Your Intelligence」专题活动上，Fireworks AI CEO <em>Lin Qiao</em> 认为，<a href="https://youtu.be/yAvJ7b_FxUA?si=DKcozkXK-UFkikws" target="_blank">后训练才是你守住品味的方式</a>（2026 年 8 月）。</p>
             <p>随后，Fireworks 在首届 Forge 大会上用产品兑现了这一主张，<a href="https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence" target="_blank">发布了用于构建专精智能的一系列工具</a>（2026 年 11 月 3 日）。</p>
             <p>Microsoft AI CEO <em>Mustafa Suleyman</em>：<a href="https://x.com/mustafasuleyman/status/2124933527066325243" target="_blank">「Rocket 是我们自研的 RL 基础设施，用于从底部攀升，不走捷径。」</a>详见<a href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/" target="_blank">技术博客</a>（<a href="https://x.com/MicrosoftAI/status/2124922556922691892" target="_blank">发布帖</a>，2026 年 11 月 23 日）。</p>
+            <p>也有人并不买账。<em>@noahatwhere</em> 在一条广为流传的长帖中<a href="https://x.com/noahatwhere/status/2126500662242595326" target="_blank">剥掉 RL 热潮的光环，从信息论、优化理论和系统工程的角度重新审视</a>（2026 年 11 月 27 日）：RLVR 主动扔掉报错堆栈、推导断层这类高密度反馈，硬压成 1 bit 标量，还要靠几十条上万 token 的 rollout 去换；结果奖励让前 7900 个精彩 token 为最后一个抄错的负号连坐受罚；RL 只能把模型在 pass@k 下本就会的东西提纯到 pass@1，代价是熵坍塌；优化压力总会比人类先找到奖励漏洞；而预设固定标量目标，本身就违背智能的运作方式。结论是：RL 是极好用的局部搜索与策略提纯器，也是少数能把算力直接换成 Benchmark 涨点的流水线，但更像过渡期的权宜之计，而非通用智能的底层学习法则。次日作者又发布了<a href="https://x.com/noahatwhere/status/2126866262458581154" target="_blank">另一条帖子</a>。</p>
             <br>
 
             <h2 id="agentic-ai-zh">智能体 AI：高速前进</h2>
@@ -1353,6 +1370,9 @@
 
             <h2 id="productivity-zh">生产力工具</h2>
             <p>编码：Kiro CLI、Cursor 和 Claude Code。文档：ChatGPT。知识：Perplexity。</p>
+            <div class="comment-note-2026">
+               <span class="note-date">2026 年 11 月 14 日 ·</span> AI Engineer：<a href="https://youtu.be/O_zcc6Xl12g?si=5lb0L6bjPb1hpTRn" target="_blank">《All Code Is Slop (Except Mine)》</a>，主讲 <em>Lauren Tan</em>（SpaceXSI）。一个月合入 11,000 个 PR，回滚率约 0.5%：Grok Bot 团队靠软件工程基本功（架构、lint 规则、自动化测试、运行时验证，以及基于 TLA+ 与 Lean 的形式化验证）来规模化使用 AI 编码智能体。
+            </div>
             <div class="comment-note-2026">
                <span class="note-date">2026 年 7 月 16 日 ·</span> Claude Code 缔造者 <em>Boris Cherny</em> <a href="https://x.com/bcherny/status/2077929379661844559?s=20" target="_blank">总结了他在各团队中反复看到的 AI 采用四步曲</a>——一位工程师用 Claude 把产出提升 10 倍，而组织里的其他人还没跟上：<a href="https://claude.ai/code/artifact/bfdfaef9-bc62-4dfe-ba9e-c58a26c9accf" target="_blank">《Steps of AI Adoption》</a>。
             </div>
