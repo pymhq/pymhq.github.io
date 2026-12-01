@@ -6,13 +6,13 @@
     <description>Andy Peng&#x27;s notes on research, products, and technical exploration.</description>
     <language>en-us</language>
     <managingEditor>Andy Peng</managingEditor>
-    <lastBuildDate>Tue, 01 Dec 2026 23:51:03 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 23:53:53 +0000</lastBuildDate>
     <atom:link href="https://pengandy.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>The State of AI Evaluation: Models, Agents, Products and Physical AI</title>
       <link>https://pengandy.com/blog/2026/evals</link>
       <guid isPermaLink="true">https://pengandy.com/blog/2026/evals</guid>
-      <pubDate>Tue, 01 Dec 2026 23:51:03 +0000</pubDate>
+      <pubDate>Tue, 01 Dec 2026 23:53:53 +0000</pubDate>
       <description>A field guide to AI evaluation in 2026: benchmarks, pass@k vs pass^k, product evals, the eval industry and physical AI.</description>
       <enclosure url="https://pengandy.com/assets/blog/2026/evals/og-signed-book.jpg" type="image/png" length="0" />
     </item>
@@ -20,7 +20,7 @@
       <title>My Story with Anthropic</title>
       <link>https://pengandy.com/blog/2026/ant</link>
       <guid isPermaLink="true">https://pengandy.com/blog/2026/ant</guid>
-      <pubDate>Tue, 01 Dec 2026 23:51:03 +0000</pubDate>
+      <pubDate>Tue, 01 Dec 2026 23:53:53 +0000</pubDate>
       <description>My Story with Anthropic</description>
       <enclosure url="https://pengandy.com/assets/blog/2026/ant/og-card.png" type="image/png" length="0" />
     </item>
