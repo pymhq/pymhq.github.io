@@ -194,7 +194,7 @@
          <div class="post">
             <header class="post-header">
                <h1 class="post-title"><span class="lang-en">The State of AI Evaluation: Models, Agents, Products and Physical AI</span><span class="lang-zh" hidden>AI 评测综述：模型、智能体、产品与物理 AI</span></h1>
-               <p class="post-meta"><span class="lang-en"> Created in Nov 2026<span class="post-readstats"> · 5,076 words · 26 min read</span> </span><span class="lang-zh" hidden> 创建于 2026 年 11 月<span class="post-readstats"> · 约 8,175 字 · 23 分钟阅读</span> </span></p>
+               <p class="post-meta"><span class="lang-en"> Created in Nov 2026<span class="post-readstats"> · 5,204 words · 27 min read</span> </span><span class="lang-zh" hidden> 创建于 2026 年 11 月<span class="post-readstats"> · 约 8,393 字 · 24 分钟阅读</span> </span></p>
                <p class="post-tags"> <a href="/blog/archive/2026/"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/evals"> <i class="fa-solid fa-hashtag fa-sm"></i> evals</a>   <a href="/blog/tag/llm"> <i class="fa-solid fa-hashtag fa-sm"></i> llm</a>   <a href="/blog/tag/agenticai"> <i class="fa-solid fa-hashtag fa-sm"></i> agentic ai</a>   ·   <a href="/blog/category/research"> <i class="fa-solid fa-tag fa-sm"></i> research</a> </p>
             </header>
             <div class="post-views" style="margin:14px 0 18px 0;">
@@ -562,6 +562,54 @@
                <p>
                   Take the <a href="#anatomy">anatomy of a task</a> one step further. A task, an environment and a verifier make an eval when you only read the score; feed the same score back as a reward and they make an RL environment. Verifiable-reward RL began where the grader was a unit test or a math answer, and rubrics-as-rewards work extends it to anything an expert can write binary criteria for (a unit test is just a rubric with one essential criterion). So a thousand expert-graded legal tasks bought by a lab are a benchmark and a training signal from the same spend, and the companies that build evals now sell environments too. Mercor, Surge AI and Scale AI do both. <a href="https://mechanize.work/" target="_blank" rel="noopener">Mechanize</a> builds environments for labs, reportedly including Anthropic. Prime Intellect's open <a href="https://primeintellect.ai/blog/environments" target="_blank" rel="noopener">Environments Hub</a> (August 2025) packages environments and evals in one format. Preference Model, which raised a $16M seed led by a16z, open-sourced Karotte, the framework it uses to build environments for frontier labs. Epoch AI's <a href="https://epoch.ai/gradient-updates/state-of-rl-envs" target="_blank" rel="noopener">survey of the market</a> puts typical contracts at six to seven figures per quarter.
                </p>
+               <figure class="ev-fig">
+                  <div class="k">Figure 6</div>
+                  <div class="t">One artifact, sold twice</div>
+                  <div class="scroll"><svg class="mobile-pan" viewBox="0 0 680 240" role="img" aria-label="Suppliers such as Mercor, Surge AI, Scale AI, Mechanize, Preference Model and Prime Intellect build one task package (task, environment, verifier). Read the score and it is an eval, bought by labs to pick models and by product teams to ship. Feed the score back as a reward and it is an RL environment, bought by frontier labs to train. A dashed line separates the two: never report on what you trained on.">
+                  <defs><marker id="ev-ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fx-mute)"/></marker></defs>
+                  <text class="lab m" x="85" y="16" text-anchor="middle" style="font-size:10.5px">who builds</text>
+                  <text class="lab m" x="260" y="16" text-anchor="middle" style="font-size:10.5px">one artifact</text>
+                  <text class="lab m" x="427.5" y="16" text-anchor="middle" style="font-size:10.5px">two uses</text>
+                  <text class="lab m" x="595" y="16" text-anchor="middle" style="font-size:10.5px">who buys</text>
+                  <rect x="10" y="30" width="150" height="200" rx="8" style="fill:var(--fx-soft);stroke:var(--fx-accent)"/>
+                  <text x="85" y="52" text-anchor="middle" style="fill:var(--fx-accent);font:700 11px var(--fx-sans);letter-spacing:.08em">SUPPLIERS</text>
+                  <text class="lab" x="22" y="80" style="font-size:10.5px">Mercor · Surge AI</text>
+                  <text class="lab" x="22" y="102" style="font-size:10.5px">Scale AI</text>
+                  <text class="lab" x="22" y="124" style="font-size:10.5px">Mechanize</text>
+                  <text class="lab" x="22" y="146" style="font-size:10.5px">Preference Model</text>
+                  <text class="lab" x="22" y="168" style="font-size:10.5px">Prime Intellect hub</text>
+                  <text class="lab m" x="22" y="212" style="font-size:10.5px">+ in-house teams</text>
+                  <path d="M161,130 L183,130" style="fill:none;stroke:var(--fx-mute);stroke-width:1.5" marker-end="url(#ev-ar6)"/>
+                  <rect x="185" y="75" width="150" height="110" rx="8" style="fill:var(--fx-soft);stroke:var(--fx-accent)"/>
+                  <text x="260" y="97" text-anchor="middle" style="fill:var(--fx-accent);font:700 11px var(--fx-sans);letter-spacing:.08em">TASK PACKAGE</text>
+                  <text class="lab" x="197" y="125" style="font-size:10.5px">task + fixtures</text>
+                  <text class="lab" x="197" y="147" style="font-size:10.5px">environment</text>
+                  <text class="lab" x="197" y="169" style="font-size:10.5px">verifier</text>
+                  <path d="M336,112 C350,112 350,70 363,70" style="fill:none;stroke:var(--fx-mute);stroke-width:1.5" marker-end="url(#ev-ar6)"/>
+                  <path d="M336,148 C350,148 350,190 363,190" style="fill:none;stroke:var(--fx-mute);stroke-width:1.5" marker-end="url(#ev-ar6)"/>
+                  <rect x="365" y="30" width="125" height="80" rx="8" style="fill:var(--fx-soft);stroke:var(--fx-accent)"/>
+                  <text x="427.5" y="52" text-anchor="middle" style="fill:var(--fx-accent);font:700 11px var(--fx-sans);letter-spacing:.08em">EVAL</text>
+                  <text class="lab" x="377" y="78" style="font-size:10.5px">read the score</text>
+                  <text class="lab" x="377" y="98" style="font-size:10.5px">report, compare</text>
+                  <rect x="365" y="150" width="125" height="80" rx="8" style="fill:var(--fx-soft);stroke:var(--fx-accent)"/>
+                  <text x="427.5" y="172" text-anchor="middle" style="fill:var(--fx-accent);font:700 11px var(--fx-sans);letter-spacing:.08em">RL ENV</text>
+                  <text class="lab" x="377" y="198" style="font-size:10.5px">score = reward</text>
+                  <text class="lab" x="377" y="218" style="font-size:10.5px">update the policy</text>
+                  <path d="M491,70 L518,70" style="fill:none;stroke:var(--fx-mute);stroke-width:1.5" marker-end="url(#ev-ar6)"/>
+                  <path d="M491,190 L518,190" style="fill:none;stroke:var(--fx-mute);stroke-width:1.5" marker-end="url(#ev-ar6)"/>
+                  <rect x="520" y="30" width="150" height="80" rx="8" style="fill:var(--fx-soft);stroke:var(--fx-accent)"/>
+                  <text x="595" y="52" text-anchor="middle" style="fill:var(--fx-accent);font:700 11px var(--fx-sans);letter-spacing:.08em">LABS + TEAMS</text>
+                  <text class="lab" x="532" y="78" style="font-size:10.5px">labs pick models</text>
+                  <text class="lab" x="532" y="98" style="font-size:10.5px">teams ship products</text>
+                  <rect x="520" y="150" width="150" height="80" rx="8" style="fill:var(--fx-soft);stroke:var(--fx-accent)"/>
+                  <text x="595" y="172" text-anchor="middle" style="fill:var(--fx-accent);font:700 11px var(--fx-sans);letter-spacing:.08em">FRONTIER LABS</text>
+                  <text class="lab" x="532" y="198" style="font-size:10.5px">train the next model</text>
+                  <text class="lab" x="532" y="218" style="font-size:10.5px">on many environments</text>
+                  <line x1="365" y1="124" x2="670" y2="124" style="stroke:var(--fx-accent);stroke-width:1.2;stroke-dasharray:5 4"/>
+                  <text class="lab m" x="517.5" y="141" text-anchor="middle" style="font-size:10.5px">held-out wall: never report on what you trained on</text>
+                  </svg></div>
+                  <figcaption>The same task, environment and verifier are sold as an eval and as an RL environment. Labs buy both; product teams mostly buy eval tooling or build their own (KiroBench, Hurdle, No Eval). The dashed line is the one rule that keeps the eval honest.</figcaption>
+               </figure>
                <p>
                   The catch is that optimization is a far harsher user than measurement. A judge good enough to report a score can be gamed once a policy trains against it, and, as Preference Model argues, reward hacking found during training is not a noisy benchmark number but a behavior that gets reinforced. Three rules follow. Validate a verifier more strictly before you train on it than before you report with it (TNR matters most; see <a href="#judges">Judging the judges</a>). Scan trajectories for reward hacking, as KiroBench does, instead of trusting the pass rate. And never report a score on an environment you trained on: keep a held-out eval set the training loop never sees, or the eval measures memorization.
                </p>
@@ -573,7 +621,7 @@
                </p>
 
                <figure class="ev-fig">
-                  <div class="k">Figure 6</div>
+                  <div class="k">Figure 7</div>
                   <div class="t">A 5% per-attempt attack success rate, over k attempts</div>
                   <svg viewBox="0 0 680 290" role="img" aria-label="Two mirrored curves: attacker success 1 minus 0.95 to the k rises to 99.4% by 100 attempts; defender stays clean 0.95 to the k falls to 0.6%.">
                      <line class="grid" x1="70" x2="600" y1="30" y2="30"/><line class="grid" x1="70" x2="600" y1="85" y2="85"/><line class="grid" x1="70" x2="600" y1="140" y2="140"/><line class="grid" x1="70" x2="600" y1="195" y2="195"/><line class="base" x1="70" x2="600" y1="250" y2="250"/>
@@ -629,7 +677,7 @@
                </p>
 
                <figure class="ev-fig">
-                  <div class="k">Figure 7</div>
+                  <div class="k">Figure 8</div>
                   <div class="t">Four business models in evaluation</div>
                   <div class="ev-tax">
                      <div class="c"><div class="h">Sell the scoreboard</div><div class="n">Arenas and leaderboards</div>
@@ -1085,6 +1133,54 @@
                <p>
                   把<a href="#zh-anatomy">任务的构成</a>一节的拆解再往前推一步。任务、环境加评分器，只读分数时是评测；把同一个分数作为奖励反馈回去，它就成了 RL 环境。可验证奖励 RL 起步于评分器是单元测试或数学答案的场景，「细则即奖励」的工作把它推广到任何专家能写出二元标准的任务（单元测试不过是只有一条关键标准的细则）。所以实验室买一千道专家评分的法律任务，同一笔钱既得到基准，也得到训练信号；做评测的公司如今也卖训练环境。Mercor、Surge AI 和 Scale AI 两样都做。<a href="https://mechanize.work/" target="_blank" rel="noopener">Mechanize</a> 为实验室构建环境，据报道客户包括 Anthropic。Prime Intellect 开放的 <a href="https://primeintellect.ai/blog/environments" target="_blank" rel="noopener">Environments Hub</a>（2025 年 8 月）用同一种格式打包环境和评测。Preference Model 拿到了 a16z 领投的 1,600 万美元种子轮，开源了它为前沿实验室构建环境所用的框架 Karotte。Epoch AI 的<a href="https://epoch.ai/gradient-updates/state-of-rl-envs" target="_blank" rel="noopener">市场调研</a>显示，典型合同规模是每季度六到七位数美元。
                </p>
+               <figure class="ev-fig">
+                  <div class="k">图 6</div>
+                  <div class="t">同一份产物，卖两次</div>
+                  <div class="scroll"><svg class="mobile-pan" viewBox="0 0 680 240" role="img" aria-label="Mercor、Surge AI、Scale AI、Mechanize、Preference Model、Prime Intellect 等供应方构建同一个任务包（任务、环境、评分器）。读取分数时它是评测，实验室用来选模型，产品团队用来发布产品；把分数作为奖励反馈回去，它就是 RL 环境，前沿实验室用来训练。两者之间有一条隔离线：绝不在训练过的环境上报分。">
+                  <defs><marker id="ev-ar6-zh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fx-mute)"/></marker></defs>
+                  <text class="lab m" x="85" y="16" text-anchor="middle" style="font-size:10.5px">谁来造</text>
+                  <text class="lab m" x="260" y="16" text-anchor="middle" style="font-size:10.5px">同一份产物</text>
+                  <text class="lab m" x="427.5" y="16" text-anchor="middle" style="font-size:10.5px">两种用法</text>
+                  <text class="lab m" x="595" y="16" text-anchor="middle" style="font-size:10.5px">谁来买</text>
+                  <rect x="10" y="30" width="150" height="200" rx="8" style="fill:var(--fx-soft);stroke:var(--fx-accent)"/>
+                  <text x="85" y="52" text-anchor="middle" style="fill:var(--fx-accent);font:700 11px var(--fx-sans);letter-spacing:.08em">供应方</text>
+                  <text class="lab" x="22" y="80" style="font-size:10.5px">Mercor · Surge AI</text>
+                  <text class="lab" x="22" y="102" style="font-size:10.5px">Scale AI</text>
+                  <text class="lab" x="22" y="124" style="font-size:10.5px">Mechanize</text>
+                  <text class="lab" x="22" y="146" style="font-size:10.5px">Preference Model</text>
+                  <text class="lab" x="22" y="168" style="font-size:10.5px">Prime Intellect hub</text>
+                  <text class="lab m" x="22" y="212" style="font-size:10.5px">+ 公司内部团队</text>
+                  <path d="M161,130 L183,130" style="fill:none;stroke:var(--fx-mute);stroke-width:1.5" marker-end="url(#ev-ar6-zh)"/>
+                  <rect x="185" y="75" width="150" height="110" rx="8" style="fill:var(--fx-soft);stroke:var(--fx-accent)"/>
+                  <text x="260" y="97" text-anchor="middle" style="fill:var(--fx-accent);font:700 11px var(--fx-sans);letter-spacing:.08em">任务包</text>
+                  <text class="lab" x="197" y="125" style="font-size:10.5px">任务 + fixtures</text>
+                  <text class="lab" x="197" y="147" style="font-size:10.5px">环境</text>
+                  <text class="lab" x="197" y="169" style="font-size:10.5px">评分器</text>
+                  <path d="M336,112 C350,112 350,70 363,70" style="fill:none;stroke:var(--fx-mute);stroke-width:1.5" marker-end="url(#ev-ar6-zh)"/>
+                  <path d="M336,148 C350,148 350,190 363,190" style="fill:none;stroke:var(--fx-mute);stroke-width:1.5" marker-end="url(#ev-ar6-zh)"/>
+                  <rect x="365" y="30" width="125" height="80" rx="8" style="fill:var(--fx-soft);stroke:var(--fx-accent)"/>
+                  <text x="427.5" y="52" text-anchor="middle" style="fill:var(--fx-accent);font:700 11px var(--fx-sans);letter-spacing:.08em">评测</text>
+                  <text class="lab" x="377" y="78" style="font-size:10.5px">读取分数</text>
+                  <text class="lab" x="377" y="98" style="font-size:10.5px">报告、比较、拦截</text>
+                  <rect x="365" y="150" width="125" height="80" rx="8" style="fill:var(--fx-soft);stroke:var(--fx-accent)"/>
+                  <text x="427.5" y="172" text-anchor="middle" style="fill:var(--fx-accent);font:700 11px var(--fx-sans);letter-spacing:.08em">RL 环境</text>
+                  <text class="lab" x="377" y="198" style="font-size:10.5px">分数 = 奖励</text>
+                  <text class="lab" x="377" y="218" style="font-size:10.5px">更新策略</text>
+                  <path d="M491,70 L518,70" style="fill:none;stroke:var(--fx-mute);stroke-width:1.5" marker-end="url(#ev-ar6-zh)"/>
+                  <path d="M491,190 L518,190" style="fill:none;stroke:var(--fx-mute);stroke-width:1.5" marker-end="url(#ev-ar6-zh)"/>
+                  <rect x="520" y="30" width="150" height="80" rx="8" style="fill:var(--fx-soft);stroke:var(--fx-accent)"/>
+                  <text x="595" y="52" text-anchor="middle" style="fill:var(--fx-accent);font:700 11px var(--fx-sans);letter-spacing:.08em">实验室 + 产品团队</text>
+                  <text class="lab" x="532" y="78" style="font-size:10.5px">实验室选模型</text>
+                  <text class="lab" x="532" y="98" style="font-size:10.5px">团队发布产品</text>
+                  <rect x="520" y="150" width="150" height="80" rx="8" style="fill:var(--fx-soft);stroke:var(--fx-accent)"/>
+                  <text x="595" y="172" text-anchor="middle" style="fill:var(--fx-accent);font:700 11px var(--fx-sans);letter-spacing:.08em">前沿实验室</text>
+                  <text class="lab" x="532" y="198" style="font-size:10.5px">训练下一代模型</text>
+                  <text class="lab" x="532" y="218" style="font-size:10.5px">用大量环境</text>
+                  <line x1="365" y1="124" x2="670" y2="124" style="stroke:var(--fx-accent);stroke-width:1.2;stroke-dasharray:5 4"/>
+                  <text class="lab m" x="517.5" y="141" text-anchor="middle" style="font-size:10.5px">隔离线：绝不在训练过的环境上报分</text>
+                  </svg></div>
+                  <figcaption>同一套任务、环境和评分器，既作为评测卖，也作为 RL 环境卖。实验室两样都买；产品团队主要购买评测工具或自己搭（KiroBench、Hurdle、No Eval）。虚线是让评测保持诚实的那条规矩。</figcaption>
+               </figure>
                <p>
                   问题在于，优化比测量苛刻得多。一个足以用来报分的评审员，一旦有策略针对它训练，就可能被钻空子；而且正如 Preference Model 所说，训练中出现的奖励作弊不是一个不准的基准分数，而是会被强化的行为。由此有三条规矩。拿评分器做训练之前，要比拿它报分时验证得更严（最关键的是 TNR，见<a href="#zh-judges">评审员也要被评</a>）。像 KiroBench 那样扫描轨迹查奖励作弊，而不是只看通过率。绝不在训练过的环境上报分：留一份训练循环永远看不到的评测集，否则评测测到的只是记忆。
                </p>
@@ -1096,7 +1192,7 @@
                </p>
 
                <figure class="ev-fig">
-                  <div class="k">图 6</div>
+                  <div class="k">图 7</div>
                   <div class="t">单次攻击成功率 5%，经过 k 次尝试</div>
                   <svg viewBox="0 0 680 290" role="img" aria-label="两条对称曲线：攻击者成功率 1 减 0.95 的 k 次方，100 次后升到 99.4%；防守方全部拦住的概率 0.95 的 k 次方降到 0.6%。">
                      <line class="grid" x1="70" x2="600" y1="30" y2="30"/><line class="grid" x1="70" x2="600" y1="85" y2="85"/><line class="grid" x1="70" x2="600" y1="140" y2="140"/><line class="grid" x1="70" x2="600" y1="195" y2="195"/><line class="base" x1="70" x2="600" y1="250" y2="250"/>
@@ -1152,7 +1248,7 @@
                </p>
 
                <figure class="ev-fig">
-                  <div class="k">图 7</div>
+                  <div class="k">图 8</div>
                   <div class="t">评测领域的四种商业模式</div>
                   <div class="ev-tax">
                      <div class="c"><div class="h">卖记分牌</div><div class="n">竞技场与排行榜</div>
