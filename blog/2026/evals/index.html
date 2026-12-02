@@ -5,13 +5,13 @@
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <title>The State of AI Evaluation: Models, Agents, Products and Physical AI</title>
       <meta name="author" content="Peng, Andy">
-      <meta name="description" content="A field guide to AI evaluation in 2026: the benchmarks that matter and who builds them, agent metrics like pass@k and pass^k, benchmark validity, product evals, red teaming and physical AI.">
+      <meta name="description" content="A field guide to AI evaluation in 2026: the benchmarks that matter and who builds them, pass@k vs pass^k, benchmark validity, product evals, RL environments, safety evals, physical AI and the eval industry.">
       <link rel="canonical" href="https://pengandy.com/blog/2026/evals">
 
       <meta property="og:type" content="website">
       <meta property="og:url" content="https://pengandy.com/blog/2026/evals">
       <meta property="og:title" content="The State of AI Evaluation: Models, Agents, Products and Physical AI">
-      <meta property="og:description" content="A field guide to AI evaluation in 2026: benchmarks, pass@k vs pass^k, product evals, the eval industry and physical AI.">
+      <meta property="og:description" content="A field guide to AI evaluation in 2026: benchmarks, pass@k vs pass^k, product evals, RL environments, safety, physical AI and the eval industry.">
       <meta property="og:image" content="https://pengandy.com/assets/blog/2026/evals/og-signed-book.jpg">
       <meta property="og:image:width" content="1200">
       <meta property="og:image:height" content="628">
@@ -20,7 +20,7 @@
       <meta name="twitter:site" content="@pymhq">
       <meta name="twitter:creator" content="@pymhq">
       <meta name="twitter:title" content="The State of AI Evaluation: Models, Agents, Products and Physical AI">
-      <meta name="twitter:description" content="A field guide to AI evaluation in 2026: benchmarks, pass@k vs pass^k, product evals, the eval industry and physical AI.">
+      <meta name="twitter:description" content="A field guide to AI evaluation in 2026: benchmarks, pass@k vs pass^k, product evals, RL environments, safety, physical AI and the eval industry.">
       <meta name="twitter:image" content="https://pengandy.com/assets/blog/2026/evals/og-signed-book.jpg">
 
       <link rel="icon" href="/assets/brand/logo-mark.svg" type="image/svg+xml">
@@ -197,7 +197,7 @@
          <div class="post">
             <header class="post-header">
                <h1 class="post-title"><span class="lang-en">The State of AI Evaluation: Models, Agents, Products and Physical AI</span><span class="lang-zh" hidden>AI 评测综述：模型、智能体、产品与物理 AI</span></h1>
-               <p class="post-meta"><span class="lang-en"> Created in Nov 2026<span class="post-readstats"> · 5,663 words · 29 min read</span> </span><span class="lang-zh" hidden> 创建于 2026 年 11 月<span class="post-readstats"> · 约 9,139 字 · 26 分钟阅读</span> </span></p>
+               <p class="post-meta"><span class="lang-en"> Edited in Dec 2026 · Created in Nov 2026<span class="post-readstats"> · 5,779 words · 29 min read</span> </span><span class="lang-zh" hidden> 编辑于 2026 年 12 月 · 创建于 2026 年 11 月<span class="post-readstats"> · 约 9,333 字 · 27 分钟阅读</span> </span></p>
                <p class="post-tags"> <a href="/blog/archive/2026/"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/evals"> <i class="fa-solid fa-hashtag fa-sm"></i> evals</a>   <a href="/blog/tag/llm"> <i class="fa-solid fa-hashtag fa-sm"></i> llm</a>   <a href="/blog/tag/agenticai"> <i class="fa-solid fa-hashtag fa-sm"></i> agentic ai</a>   ·   <a href="/blog/category/research"> <i class="fa-solid fa-tag fa-sm"></i> research</a> </p>
             </header>
             <div class="post-views" style="margin:14px 0 18px 0;">
@@ -216,7 +216,7 @@
                   Every model launch in 2026 arrives with a wall of numbers: Terminal-Bench, SWE-Bench Pro, Humanity's Last Exam, ARC-AGI-2, OSWorld. Every team shipping an agent eventually learns that none of those numbers tells them whether <em>their</em> agent refunds the right order. Both statements are true, and the gap between them is what this post is about.
                </p>
                <p>
-                  This autumn I spent seven weeks in <em>Shreya Shankar</em> and <em>Hamel Husain</em>'s <a href="https://maven.com/parlance-labs/evals" target="_blank" rel="noopener">AI Evals course</a>, went to the launch of their O'Reilly book <em>Evals for AI Engineers</em>, and read through the public benchmark landscape again with fresh eyes. Both authors have taken the method to new homes: <em>Hamel</em> now works on <a href="https://hamel.dev/" target="_blank" rel="noopener">Applied Evals at OpenAI</a>, and <em>Shreya</em> joins <a href="https://www.csd.cs.cmu.edu/people/faculty/shreya-shankar" target="_blank" rel="noopener">Carnegie Mellon's Computer Science Department</a> as a tenure-track assistant professor in 2027 (in the database group, with a courtesy appointment in the HCII). This is the survey I wish I had at the start: who builds the benchmarks that matter, how agent evaluation differs from model evaluation, what companies learn by building their own benchmarks, how to evaluate your own product, and why physical AI is the hardest eval problem of all.
+                  This autumn I spent seven weeks in <em>Shreya Shankar</em> and <em>Hamel Husain</em>'s <a href="https://maven.com/parlance-labs/evals" target="_blank" rel="noopener">AI Evals course</a>, went to the launch of their O'Reilly book <em>Evals for AI Engineers</em>, and read through the public benchmark landscape again with fresh eyes. Both authors have since taken the method to new homes: <em>Hamel</em> now works on <a href="https://hamel.dev/" target="_blank" rel="noopener">Applied Evals at OpenAI</a>, and <em>Shreya</em> joins <a href="https://www.csd.cs.cmu.edu/people/faculty/shreya-shankar" target="_blank" rel="noopener">Carnegie Mellon's Computer Science Department</a> as a tenure-track assistant professor in 2027 (in the database group, with a courtesy appointment in the HCII). This is the survey I wish I had at the start: who builds the benchmarks that matter, how agent evaluation differs from model evaluation, how to evaluate your own product, how an eval becomes an RL environment, how safety evals flip the statistics, what a frontier lab recommends, why physical AI is the hardest eval problem of all, and who makes money from evals.
                </p>
 
                <nav class="fx-toc">
@@ -613,7 +613,7 @@
                   <line x1="365" y1="124" x2="670" y2="124" style="stroke:var(--fx-accent);stroke-width:1.2;stroke-dasharray:5 4"/>
                   <text class="lab m" x="517.5" y="141" text-anchor="middle" style="font-size:10.5px">held-out wall: never report on what you trained on</text>
                   </svg></div>
-                  <figcaption>The same task, environment and verifier are sold as an eval and as an RL environment. Labs buy both; product teams mostly buy eval tooling or build their own (KiroBench, Hurdle, No Eval). The dashed line is the one rule that keeps the eval honest.</figcaption>
+                  <figcaption>The same task, environment and verifier are sold as an eval and as an RL environment. Labs buy both; product teams mostly buy eval tooling or build their own (KiroBench, Hurdle and No Eval, covered in <a href="#industry">The eval industry</a>). The dashed line is the one rule that keeps the eval honest.</figcaption>
                </figure>
                <p>
                   The catch is that optimization is a far harsher user than measurement. A judge good enough to report a score can be gamed once a policy trains against it, and, as Preference Model argues, reward hacking found during training is not a noisy benchmark number but a behavior that gets reinforced. Three rules follow. Validate a verifier more strictly before you train on it than before you report with it (TNR matters most; see <a href="#judges">Judging the judges</a>). Scan trajectories for reward hacking, as KiroBench does, instead of trusting the pass rate. And never report a score on an environment you trained on: keep a held-out eval set the training loop never sees, or the eval measures memorization.
@@ -706,7 +706,7 @@
                <h2 id="industry">The eval industry</h2>
 
                <p>
-                  Evals used to be a section in a paper. In 2026 they are an industry with unicorns, and most of the money is in measuring or teaching models: expert-data companies such as Mercor, Surge AI, Handshake and AfterQuery, and Arena for model rankings. Product companies are joining in too: Sierra (τ-bench) and Together (Hurdle) both shipped widely used eval tools.
+                  Evals used to be a section in a paper. In 2026 they are an industry with unicorns, and most of the money is in measuring or teaching models: expert-data companies such as Mercor, Surge AI, Handshake and AfterQuery, and Arena for model rankings. Product companies are joining in too: Sierra (τ-bench) and Together (Hurdle) have both released open eval tools.
                </p>
 
                <figure class="ev-fig">
@@ -748,7 +748,7 @@
 
                <h3 id="kirobench">In-house benchmarks: KiroBench</h3>
                <p>
-                  Some product companies now publish the benchmark they run on themselves. In November 2026 Amazon's <a href="https://kiro.dev/blog/kirobench/" target="_blank" rel="noopener">KiroBench</a> is a private suite of 300+ tasks sampled from what developers bring to Kiro, with tests for the tests (the starting code must fail, the reference must always pass, trajectories are scanned for reward hacking) and tasks retired once frontier models cluster on them. Its results are the best case I know for reporting effort and cost: reasoning effort moves every model 2 to 26 points, Sonnet 5.5 only matches Opus 5.5 at max effort on about five times the tokens, and the best configuration (Opus 5.5 at max, 73.6%) still fails more than a quarter of its attempts.
+                  Some product companies now publish the benchmark they run on themselves. Amazon's <a href="https://kiro.dev/blog/kirobench/" target="_blank" rel="noopener">KiroBench</a>, published in November 2026, is a private suite of 300+ tasks sampled from what developers bring to Kiro, with tests for the tests (the starting code must fail, the reference must always pass, trajectories are scanned for reward hacking) and tasks retired once frontier models cluster on them. Its results are the best case I know for reporting effort and cost: reasoning effort moves every model 2 to 26 points, Sonnet 5.5 only matches Opus 5.5 at max effort on about five times the tokens, and the best configuration (Opus 5.5 at max, 73.6%) still fails more than a quarter of its attempts.
                </p>
 
                <h3>Platforms: selling the loop to builders</h3>
@@ -798,8 +798,11 @@
                <h2 id="takeaways">Takeaways</h2>
                <ol>
                   <li><strong>Benchmarks choose models; your own evals ship products.</strong> Read every public number with its builder, harness, effort setting and place in the saturation cycle.</li>
-                  <li><strong>Report pass^k next to pass@k</strong> for anything customer-facing. The gap is your reliability debt.</li>
+                  <li><strong>Report pass^k next to pass@k</strong> for anything customer-facing. The gap is your reliability debt. Gate merges on regression tasks, track capability tasks as a trend, and graduate tasks as models improve.</li>
+                  <li><strong>Read traces before you measure.</strong> Your failure modes come from error analysis on your own data, not from generic metrics.</li>
                   <li><strong>Build a private suite from real work, and test the test.</strong> Dataset, simulated user and rubric can each leak, be too kind or drift. Use binary criteria, code checks first, and judges validated by TPR and TNR.</li>
+                  <li><strong>Validate a verifier harder before you train on it.</strong> Training finds holes that reporting never hits. Keep a held-out set, and never report a score on an environment you trained on.</li>
+                  <li><strong>In safety, the attacker gets pass@k.</strong> Report attack success per technique, with over-refusal next to it.</li>
                   <li><strong>Put cost and effort on the same axis as quality.</strong></li>
                   <li><strong>For physical AI, budget for reality:</strong> simulation to iterate, real-robot arenas to decide, pass^k with safety gates to ship.</li>
                </ol>
@@ -817,7 +820,7 @@
                   2026 年的每一次模型发布都附带一整墙分数：Terminal-Bench、SWE-Bench Pro、Humanity's Last Exam、ARC-AGI-2、OSWorld。而每一个在做 agent 的团队迟早会发现，这些分数没有一个能回答「<em>我的</em> agent 有没有给对的订单退款」。两件事都是真的，这篇文章要讲的，就是二者之间的那段距离。
                </p>
                <p>
-                  今年秋天，我上了 <em>Shreya Shankar</em> 和 <em>Hamel Husain</em> 为期七周的 <a href="https://maven.com/parlance-labs/evals" target="_blank" rel="noopener">AI Evals 课程</a>，参加了他们 O'Reilly 新书《Evals for AI Engineers》的发布会，也重新梳理了一遍公开基准的版图。两位作者也把这套方法带到了新的地方：<em>Hamel</em> 现在在 OpenAI 做 <a href="https://hamel.dev/" target="_blank" rel="noopener">Applied Evals</a>；<em>Shreya</em> 将于 2027 年加入<a href="https://www.csd.cs.cmu.edu/people/faculty/shreya-shankar" target="_blank" rel="noopener">卡内基梅隆大学计算机科学系</a>，任终身轨助理教授（隶属数据库组，并兼任人机交互研究所 HCII 的合聘教职）。这是我希望自己一开始就能读到的综述：哪些基准最重要、由谁构建；agent 评测与模型评测有何不同；公司自建基准能带来什么；如何评测自己的产品；以及为什么物理 AI 是最难的评测问题。
+                  今年秋天，我上了 <em>Shreya Shankar</em> 和 <em>Hamel Husain</em> 为期七周的 <a href="https://maven.com/parlance-labs/evals" target="_blank" rel="noopener">AI Evals 课程</a>，参加了他们 O'Reilly 新书《Evals for AI Engineers》的发布会，也重新梳理了一遍公开基准的版图。两位作者后来也把这套方法带到了新的地方：<em>Hamel</em> 现在在 OpenAI 做 <a href="https://hamel.dev/" target="_blank" rel="noopener">Applied Evals</a>；<em>Shreya</em> 将于 2027 年加入<a href="https://www.csd.cs.cmu.edu/people/faculty/shreya-shankar" target="_blank" rel="noopener">卡内基梅隆大学计算机科学系</a>，任终身轨助理教授（隶属数据库组，并兼任人机交互研究所 HCII 的合聘教职）。这是我希望自己一开始就能读到的综述：哪些基准最重要、由谁构建；agent 评测与模型评测有何不同；如何评测自己的产品；评测如何变成 RL 环境；安全评测如何把统计反过来；前沿实验室有什么建议；为什么物理 AI 是最难的评测问题；以及谁在靠评测赚钱。
                </p>
 
                <nav class="fx-toc">
@@ -898,7 +901,7 @@
                         <tr><td><a href="https://epoch.ai/frontiermath" target="_blank" rel="noopener">FrontierMath</a></td><td>Epoch AI（2024）</td><td>研究级数学</td><td class="st">活跃</td></tr>
                         <tr><td><a href="https://matharena.ai/" target="_blank" rel="noopener">MathArena</a></td><td>苏黎世联邦理工 SRI Lab（2025）</td><td>新举行的数学竞赛，赛后即评</td><td class="st">实时</td></tr>
                         <tr><td><a href="https://openai.com/index/introducing-simpleqa/" target="_blank" rel="noopener">SimpleQA</a></td><td>OpenAI（2024）</td><td>简短事实问答，衡量幻觉</td><td class="st">活跃</td></tr>
-                        <tr><td><a href="https://arxiv.org/abs/2311.07911" target="_blank" rel="noopener">IFEval</a></td><td>Google（2023）</td><td>可验证的指令遵循</td><td class="st">接近上限</td></tr>
+                        <tr><td><a href="https://arxiv.org/abs/2311.07911" target="_blank" rel="noopener">IFEval</a></td><td>谷歌（2023）</td><td>可验证的指令遵循</td><td class="st">接近上限</td></tr>
                         <tr class="grp"><td colspan="4">代码与软件 agent</td></tr>
                         <tr><td><a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">HumanEval</a></td><td>OpenAI（<em>Chen 等</em>，2021）</td><td>函数生成；提出了 pass@k</td><td class="st">已饱和</td></tr>
                         <tr><td><a href="https://www.swebench.com/" target="_blank" rel="noopener">SWE-bench Verified</a></td><td>普林斯顿（2023）+ OpenAI 人工校验（2024）</td><td>真实 GitHub issue，隐藏测试</td><td class="st">已饱和</td></tr>
@@ -1081,7 +1084,7 @@
                   基准是软件，软件就有 bug。2026 年 9 月，Epoch AI 推出 <a href="https://epoch.ai/benchmarks/terminal-bench-4/review" target="_blank" rel="noopener">Benchmark Reviews</a>，审计了 15 个被广泛引用的基准：4 个评为「Verified」，9 个「Flawed」，2 个信息不足。Terminal-Bench 4 和 <a href="https://epoch.ai/benchmarks/deepswe/review" target="_blank" rel="noopener">DeepSWE</a> 都被评为 Flawed；DeepSWE 的审阅者在 113 个任务中至少发现 23 个有问题后就停止了计数。Terminal-Bench 的贡献者反驳说，受影响的任务对主分数的影响小于报告的置信区间。双方都有价值：审计让失败模式变得具体，反驳让误差范围变得具体。
                </p>
                <p>
-                  更普遍的教训，正是 <em>Shreya Shankar</em> 的研究自 <a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">《Who Validates the Validators?》</a>以来一直在讲的：每一个评分器，无论是单元测试、评分细则还是 LLM 评审员，本身都是对「什么算对」的一种建模，都需要自己的评测。基准有一个生命周期：发布、被模型攀爬、饱和、被审计、被加难或退役。知道一个基准处在周期的哪个阶段，是读懂它上面任何分数的一部分。
+                  更普遍的教训，正是 <em>Shreya Shankar</em> 的研究自<a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">《Who Validates the Validators?》</a>以来一直在讲的：每一个评分器，无论是单元测试、评分细则还是 LLM 评审员，本身都是对「什么算对」的一种建模，都需要自己的评测。基准有一个生命周期：发布、被模型攀爬、饱和、被审计、被加难或退役。知道一个基准处在周期的哪个阶段，是读懂它上面任何分数的一部分。
                </p>
 
                <h2 id="zh-product-evals">产品评测：闭环</h2>
@@ -1214,7 +1217,7 @@
                   <line x1="365" y1="124" x2="670" y2="124" style="stroke:var(--fx-accent);stroke-width:1.2;stroke-dasharray:5 4"/>
                   <text class="lab m" x="517.5" y="141" text-anchor="middle" style="font-size:10.5px">隔离线：绝不在训练过的环境上报分</text>
                   </svg></div>
-                  <figcaption>同一套任务、环境和评分器，既作为评测卖，也作为 RL 环境卖。实验室两样都买；产品团队主要购买评测工具或自己搭（KiroBench、Hurdle、No Eval）。虚线是让评测保持诚实的那条规矩。</figcaption>
+                  <figcaption>同一套任务、环境和评分器，既作为评测卖，也作为 RL 环境卖。实验室两样都买；产品团队主要购买评测工具或自己搭（KiroBench、Hurdle 和 No Eval，见<a href="#zh-industry">评测产业</a>）。虚线是让评测保持诚实的那条规矩。</figcaption>
                </figure>
                <p>
                   问题在于，优化比测量苛刻得多。一个足以用来报分的评审员，一旦有策略针对它训练，就可能被钻空子；而且正如 Preference Model 所说，训练中出现的奖励作弊不是一个不准的基准分数，而是会被强化的行为。由此有三条规矩。拿评分器做训练之前，要比拿它报分时验证得更严（最关键的是 TNR，见<a href="#zh-judges">评审员也要被评</a>）。像 KiroBench 那样扫描轨迹查奖励作弊，而不是只看通过率。绝不在训练过的环境上报分：留一份训练循环永远看不到的评测集，否则评测测到的只是记忆。
@@ -1307,7 +1310,7 @@
                <h2 id="zh-industry">评测产业</h2>
 
                <p>
-                  评测过去只是论文里的一个小节，到 2026 年它已经是出了独角兽的产业，而大部分钱流向度量或「教」模型的业务：Mercor、Surge AI、Handshake、AfterQuery 这样的专家数据公司，以及做模型排名的 Arena。产品公司也在加入：Sierra（τ-bench）和 Together（Hurdle）都发布了被广泛使用的评测工具。
+                  评测过去只是论文里的一个小节，到 2026 年它已经是出了独角兽的产业，而大部分钱流向度量或「教」模型的业务：Mercor、Surge AI、Handshake、AfterQuery 这样的专家数据公司，以及做模型排名的 Arena。产品公司也在加入：Sierra（τ-bench）和 Together（Hurdle）都发布了开放的评测工具。
                </p>
 
                <figure class="ev-fig">
@@ -1349,7 +1352,7 @@
 
                <h3 id="zh-kirobench">公司自建基准：KiroBench</h3>
                <p>
-                  一些产品公司开始公开自己内部在用的基准。2026 年 11 月，亚马逊的 <a href="https://kiro.dev/blog/kirobench/" target="_blank" rel="noopener">KiroBench</a> 是一个 300 多个任务的私有题集，从开发者交给 Kiro 的真实工作中抽样，并且「给测试写测试」（起始代码必须失败、参考答案必须每次通过、扫描轨迹检测奖励作弊），前沿模型分数扎堆的任务会被退役。它的结果是我见过最能说明「要同时报告推理强度和成本」的例子：推理强度让每个模型相差 2 到 26 个百分点，Sonnet 5.5 只有在 max 强度下、花约五倍 token 才追上 Opus 5.5，而最好的配置（Opus 5.5 max，73.6%）仍有超过四分之一的尝试失败。
+                  一些产品公司开始公开自己内部在用的基准。亚马逊 2026 年 11 月公开的 <a href="https://kiro.dev/blog/kirobench/" target="_blank" rel="noopener">KiroBench</a> 是一个 300 多个任务的私有题集，从开发者交给 Kiro 的真实工作中抽样，并且「给测试写测试」（起始代码必须失败、参考答案必须每次通过、扫描轨迹检测奖励作弊），前沿模型分数扎堆的任务会被退役。它的结果是我见过最能说明「要同时报告推理强度和成本」的例子：推理强度让每个模型相差 2 到 26 个百分点，Sonnet 5.5 只有在 max 强度下、花约五倍 token 才追上 Opus 5.5，而最好的配置（Opus 5.5 max，73.6%）仍有超过四分之一的尝试失败。
                </p>
 
                <h3>平台：把闭环卖给构建者</h3>
@@ -1399,8 +1402,11 @@
                <h2 id="zh-takeaways">要点</h2>
                <ol>
                   <li><strong>基准用来选模型，自己的评测才用来发布产品。</strong>读每个公开分数时，连同构建者、harness、推理强度及其在饱和周期中的位置一起读。</li>
-                  <li><strong>凡是面向客户的东西，pass^k 与 pass@k 并列报告。</strong>两者之差就是你的可靠性欠账。</li>
+                  <li><strong>凡是面向客户的东西，pass^k 与 pass@k 并列报告。</strong>两者之差就是你的可靠性欠账。用回归任务拦截合并，用能力任务看趋势，模型变强后让任务「毕业」。</li>
+                  <li><strong>先读 trace，再度量。</strong>失败模式来自对你自己数据的错误分析，而不是通用指标。</li>
                   <li><strong>用真实工作搭私有题集，并且测试你的测试。</strong>数据集、模拟用户和细则都可能泄漏、太宽松或漂移。用二元标准，先写代码检查，评审员用 TPR 和 TNR 验证。</li>
+                  <li><strong>拿评分器做训练之前，要验证得更严。</strong>训练会找到报分时碰不到的漏洞。留一份训练看不到的评测集，绝不在训练过的环境上报分。</li>
+                  <li><strong>在安全上，攻击者享有 pass@k。</strong>按攻击手法分别报告攻击成功率，并把过度拒答放在旁边一起报。</li>
                   <li><strong>把成本和推理强度与质量放在同一条轴上。</strong></li>
                   <li><strong>做物理 AI，要为现实留预算：</strong>用仿真迭代，用真实机器人竞技场做决策，用 pass^k 加安全关卡来发布。</li>
                </ol>
