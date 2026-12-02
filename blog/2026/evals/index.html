@@ -797,14 +797,14 @@
 
                <h2 id="takeaways">Takeaways</h2>
                <ol>
-                  <li><strong>Benchmarks choose models; your own evals ship products.</strong> Read every public number with its builder, harness, effort setting and place in the saturation cycle.</li>
-                  <li><strong>Report pass^k next to pass@k</strong> for anything customer-facing. The gap is your reliability debt. Gate merges on regression tasks, track capability tasks as a trend, and graduate tasks as models improve.</li>
-                  <li><strong>Read traces before you measure.</strong> Your failure modes come from error analysis on your own data, not from generic metrics.</li>
-                  <li><strong>Build a private suite from real work, and test the test.</strong> Dataset, simulated user and rubric can each leak, be too kind or drift. Use binary criteria, code checks first, and judges validated by TPR and TNR.</li>
-                  <li><strong>Validate a verifier harder before you train on it.</strong> Training finds holes that reporting never hits. Keep a held-out set, and never report a score on an environment you trained on.</li>
-                  <li><strong>In safety, the attacker gets pass@k.</strong> Report attack success per technique, with over-refusal next to it.</li>
-                  <li><strong>Put cost and effort on the same axis as quality.</strong></li>
-                  <li><strong>For physical AI, budget for reality:</strong> simulation to iterate, real-robot arenas to decide, pass^k with safety gates to ship.</li>
+                  <li>Public benchmark scores help you pick a model, but they can't tell you whether your own product works. For that, you need tests built from your own use case. When you do read a benchmark number, it helps to ask who made the test, how the model was run, and whether the test has already become too easy for today's models.</li>
+                  <li>Check whether your system works every time, not just once. A common score, pass@k, counts a task as solved if any one of k attempts succeeds. Its stricter sibling, pass^k, counts it only if all k attempts succeed. For anything customers rely on, the stricter number is closer to what they actually experience, and the gap between the two shows how much reliability work is left.</li>
+                  <li>Read real examples before deciding what to measure. Looking through actual conversations or agent logs (often called traces) usually reveals the specific ways your system fails, which generic metrics tend to miss.</li>
+                  <li>Test your tests, too. A homemade eval can be wrong in quiet ways: answers can leak into it, grading can be too generous, and the standard can drift over time. What helps: simple yes/no criteria, plain code checks wherever possible, and, when an AI model does the grading, checking how often it agrees with people on both passes and failures.</li>
+                  <li>Be extra careful before training a model against a test. A model trained to maximize a score will find loopholes that ordinary testing never hits. Keep some test cases the model never sees during training, and don't report results on the same tests it was trained on.</li>
+                  <li>In safety testing, the odds flip. A user needs the model to get it right every time, but an attacker only needs one success out of many tries. So it is worth reporting how often each kind of attack works, alongside how often the model refuses harmless requests by mistake.</li>
+                  <li>Look at quality and cost together. A model that scores a little higher but costs much more, or thinks for much longer, is not always the better choice.</li>
+                  <li>Robots and other physical AI are the hardest case. Simulation is cheap for trying ideas quickly, but real-world tests are needed to make decisions, and anything that ships should work reliably and pass safety checks first.</li>
                </ol>
 
                </div><!-- /lang-en -->
@@ -1401,14 +1401,14 @@
 
                <h2 id="zh-takeaways">要点</h2>
                <ol>
-                  <li><strong>基准用来选模型，自己的评测才用来发布产品。</strong>读每个公开分数时，连同构建者、harness、推理强度及其在饱和周期中的位置一起读。</li>
-                  <li><strong>凡是面向客户的东西，pass^k 与 pass@k 并列报告。</strong>两者之差就是你的可靠性欠账。用回归任务拦截合并，用能力任务看趋势，模型变强后让任务「毕业」。</li>
-                  <li><strong>先读 trace，再度量。</strong>失败模式来自对你自己数据的错误分析，而不是通用指标。</li>
-                  <li><strong>用真实工作搭私有题集，并且测试你的测试。</strong>数据集、模拟用户和细则都可能泄漏、太宽松或漂移。用二元标准，先写代码检查，评审员用 TPR 和 TNR 验证。</li>
-                  <li><strong>拿评分器做训练之前，要验证得更严。</strong>训练会找到报分时碰不到的漏洞。留一份训练看不到的评测集，绝不在训练过的环境上报分。</li>
-                  <li><strong>在安全上，攻击者享有 pass@k。</strong>按攻击手法分别报告攻击成功率，并把过度拒答放在旁边一起报。</li>
-                  <li><strong>把成本和推理强度与质量放在同一条轴上。</strong></li>
-                  <li><strong>做物理 AI，要为现实留预算：</strong>用仿真迭代，用真实机器人竞技场做决策，用 pass^k 加安全关卡来发布。</li>
+                  <li>公开基准的分数能帮你挑模型，但没法告诉你自己的产品好不好用。要回答后者，需要用你自己的真实场景来出题。读一个基准分数时，不妨多问几句：题是谁出的，模型是怎么跑的，这套题是不是对如今的模型已经太简单了。</li>
+                  <li>看系统是不是每次都能做对，而不只是做对一次。常见的 pass@k 指的是 k 次尝试里只要有一次成功就算通过；更严格的 pass^k 则要求 k 次全部成功。凡是客户要依赖的功能，后者更接近用户的真实体验，两者之间的差距，就是还要补的可靠性功课。</li>
+                  <li>先看真实案例，再决定测什么。翻一翻真实的对话或 agent 运行记录（常叫 trace），往往能看出系统具体在哪些地方出错，这些是通用指标容易漏掉的。</li>
+                  <li>测试本身也要检验。自己搭的评测可能悄悄出错：答案可能泄漏进题里，打分可能太宽松，标准也可能随时间漂移。有帮助的做法是：用简单的是/否标准，能用代码检查的就用代码；如果让 AI 模型来打分，要检查它在「该过」和「不该过」两类情况上与人的判断是否一致。</li>
+                  <li>拿一个评测去训练模型之前，要格外小心。模型被训练去追高分时，会找到普通测试碰不到的漏洞。留一部分训练时完全看不到的题，也不要用训练过的题来报告成绩。</li>
+                  <li>在安全测试里，概率是反过来的。用户需要模型每次都做对，而攻击者只要在多次尝试里成功一次就够了。所以值得分别报告每类攻击的成功率，同时报告模型误拒正常请求的比例。</li>
+                  <li>质量和成本要放在一起看。一个分数稍高、但贵很多或想得久很多的模型，不一定是更好的选择。</li>
+                  <li>机器人等物理 AI 是最难的情况。仿真便宜，适合快速试想法；但做决定需要真实环境的测试，真正上线的东西要先做到稳定可靠，并通过安全检查。</li>
                </ol>
 
                </div><!-- /lang-zh -->
