@@ -46,7 +46,8 @@ SKIP_DIRS = ('assets', 'components', 'backup', 'libs', 'src', 'css', 'js',
 # markdown-like style. They are unlisted in navigation and exempt from the
 # shell checks below.
 LEGACY = ('studio.html', 'cv/amzn/index.html', 'notes/papers/index.html',
-          'notes/LP/index.html', 'afterhours/races/index.html')
+          'notes/LP/index.html', 'notes/alaska/index.html',
+          'afterhours/races/index.html')
 
 # Pages that carry no shell by design, rather than by age. /photos/coffee/ is a
 # single full-bleed wall: it loads no shell.css, mounts no nav and no footer, and
@@ -57,6 +58,11 @@ LEGACY = ('studio.html', 'cv/amzn/index.html', 'notes/papers/index.html',
 # ACCEPTED table below exists to avoid: a real regression should not have to
 # compete with known noise.
 IMMERSIVE = ('photos/coffee/index.html',)
+
+# Pages that load the shell but deliberately mount no nav and no footer.
+# /fact/ dropped both on 2026-11-04 (99a877b) for a simpler, unlisted page.
+# Every other shell check still applies to them.
+CHROMELESS = ('fact/index.html',)
 
 # Assets fetched from a CDN by the old build; not content.
 SKIP_HOSTS = ('googletagmanager', 'jsdelivr', 'fonts.googleapis', 'fonts.gstatic',
@@ -192,10 +198,10 @@ def check_structure() -> None:
         if '{{' in s:
             fails.append(f'{rel}: unreplaced template token')
             bad += 1
-        if 'data-shell-nav' not in s:
+        if 'data-shell-nav' not in s and rel not in CHROMELESS:
             fails.append(f'{rel}: no nav mount')
             bad += 1
-        if 'data-shell-footer' not in s:
+        if 'data-shell-footer' not in s and rel not in CHROMELESS:
             fails.append(f'{rel}: no footer mount')
             bad += 1
     checked = len([f for f in site_pages()

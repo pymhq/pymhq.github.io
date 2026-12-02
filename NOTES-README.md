@@ -7,6 +7,7 @@ static, markdown-README-styled pages, matching the look of `studio.html`.
 
 - `/notes/papers` → `notes/papers/index.html` — notable papers (formerly `papermemo.html`)
 - `/notes/LP` → `notes/LP/index.html` — leadership insights (formerly `LPmemo.html`)
+- `/notes/alaska` → `notes/alaska/index.html`: Alaska Airlines international routes from Seattle, edited by hand
 
 The old `papermemo.html` and `LPmemo.html` files have been deleted. Any
 existing external links/bookmarks to `/papermemo` or `/LPmemo` will now 404.

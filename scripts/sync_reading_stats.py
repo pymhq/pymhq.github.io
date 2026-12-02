@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync word count / read time on blog/index.html from each post page.
+"""Sync word count / read time on every blog listing page from each post page.
 
 Source of truth is what the post itself displays, so run
 recompute_reading_stats.py --fix first, then this.
@@ -20,6 +20,13 @@ Note the two dialects, which are deliberate and preserved here:
 The listing appends the post's categories and drops 阅读, so this rewrites only
 the stats clause and carries the remainder through untouched.
 
+Listings covered: blog/index.html plus every archive, category and tag page
+under blog/. Until 2026-12 only blog/index.html was synced, so the other 60
+listings kept the counts each post had on the day it was first listed (the
+LLM review showed 1,727 words there against 4,659 on the post). Archive, category
+and tag pages keep 阅读 in the Chinese clause ("27 分钟阅读"); that is preserved
+per entry.
+
 Usage:
     python3 scripts/sync_reading_stats.py            # write
     python3 scripts/sync_reading_stats.py --dry-run  # report only
@@ -32,7 +39,13 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-LIST = REPO_ROOT / "blog" / "index.html"
+BLOG = REPO_ROOT / "blog"
+
+
+def listing_pages():
+    yield BLOG / "index.html"
+    for sub in ("archive", "category", "tag"):
+        yield from sorted((BLOG / sub).glob("*/index.html"))
 SEP = " \u00b7 "
 
 POST_HREF = re.compile(r'href="(/blog/\d{4}/[^"]+/)"')
@@ -76,8 +89,7 @@ def page_stats(path: Path):
     return EN_STATS.search(meta), ZH_STATS.search(meta)
 
 
-def main() -> int:
-    dry = "--dry-run" in sys.argv
+def sync_file(LIST: Path, dry: bool) -> int:
     src = LIST.read_text(encoding="utf-8")
     out, cursor, changed, skipped = [], 0, [], []
 
@@ -100,7 +112,11 @@ def main() -> int:
         en_old = re.search(r'<span class="lang-en">(.*?)</span>', inner, re.S)
         zh_old = re.search(r'<span class="lang-zh"[^>]*>(.*?)</span>', inner, re.S)
         en_rest = EN_NOTE.sub("", norm(en_old.group(1))) if en_old else ""
-        zh_rest = ZH_NOTE.sub("", norm(zh_old.group(1))) if zh_old else en_rest
+        zh_old_txt = norm(zh_old.group(1)) if zh_old else ""
+        zh_yuedu = "\u5206\u949f\u9605\u8bfb" in zh_old_txt  # 分钟阅读 dialect
+        zh_rest = ZH_NOTE.sub("", zh_old_txt) if zh_old else en_rest
+        if zh_yuedu and zh_rest.startswith("\u9605\u8bfb"):
+            zh_rest = zh_rest[2:].lstrip(" \u00b7")
 
         en_txt = f"{en.group(1)} words{SEP}{en.group(2)} min read"
         if en_rest:
@@ -109,6 +125,8 @@ def main() -> int:
         if zh:
             yue = "\u7ea6 " if zh.group(1) else ""
             zh_txt = f"{yue}{zh.group(2)} \u5b57{SEP}{zh.group(3)} \u5206\u949f"
+            if zh_yuedu:
+                zh_txt += "\u9605\u8bfb"
             if zh_rest:
                 zh_txt += SEP + zh_rest
             new_inner = (f'<span class="lang-en">{en_txt}</span>'
@@ -129,19 +147,26 @@ def main() -> int:
     out.append(src[cursor:])
     new_src = "".join(out)
 
-    print(f"{len(changed)} listing entr{'y' if len(changed) == 1 else 'ies'} out of sync")
+    rel = LIST.relative_to(REPO_ROOT)
+    if not changed:
+        return 0
+    print(f"{rel}: {len(changed)} entr{'y' if len(changed) == 1 else 'ies'} out of sync")
     for href, before, after in changed:
         print(f"  {href}\n    was: {before}\n    now: {after}")
     if skipped:
         print(f"no stats on page, left alone: {', '.join(skipped)}")
 
-    if dry:
-        print("\ndry run, nothing written")
-    elif changed:
+    if not dry:
         LIST.write_text(new_src, encoding="utf-8")
-        print("\nblog/index.html updated")
-    else:
-        print("\nalready in sync")
+    return len(changed)
+
+
+def main() -> int:
+    dry = "--dry-run" in sys.argv
+    pages = list(listing_pages())
+    total = sum(sync_file(p, dry) for p in pages)
+    print(f"\n{len(pages)} listing pages, {total} entr{'y' if total == 1 else 'ies'} "
+          + ("would change (dry run)" if dry else "updated" if total else "already in sync"))
     return 0
 
 
