@@ -197,7 +197,7 @@
          <div class="post">
             <header class="post-header">
                <h1 class="post-title"><span class="lang-en">The State of AI Evaluation: Models, Agents, Products and Physical AI</span><span class="lang-zh" hidden>AI 评测综述：模型、智能体、产品与物理 AI</span></h1>
-               <p class="post-meta"><span class="lang-en"> Created in Nov 2026<span class="post-readstats"> · 5,771 words · 29 min read</span> </span><span class="lang-zh" hidden> 创建于 2026 年 11 月<span class="post-readstats"> · 约 9,312 字 · 27 分钟阅读</span> </span></p>
+               <p class="post-meta"><span class="lang-en"> Created in Nov 2026<span class="post-readstats"> · 5,663 words · 29 min read</span> </span><span class="lang-zh" hidden> 创建于 2026 年 11 月<span class="post-readstats"> · 约 9,139 字 · 26 分钟阅读</span> </span></p>
                <p class="post-tags"> <a href="/blog/archive/2026/"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/evals"> <i class="fa-solid fa-hashtag fa-sm"></i> evals</a>   <a href="/blog/tag/llm"> <i class="fa-solid fa-hashtag fa-sm"></i> llm</a>   <a href="/blog/tag/agenticai"> <i class="fa-solid fa-hashtag fa-sm"></i> agentic ai</a>   ·   <a href="/blog/category/research"> <i class="fa-solid fa-tag fa-sm"></i> research</a> </p>
             </header>
             <div class="post-views" style="margin:14px 0 18px 0;">
@@ -208,7 +208,8 @@
                <div class="lang-en">
 
                <div class="ev-quote">
-                  <p class="q">"Benchmarks tell you about the model. Evals tell you about your product."</p>
+                  <p class="q">Evals are surprisingly often all you need.</p>
+                  <p class="a"><a href="https://x.com/gdb/status/1733553161884127435" target="_blank" rel="noopener">Greg Brockman</a>, co-founder and President of OpenAI, December 2023</p>
                </div>
 
                <p>
@@ -229,9 +230,9 @@
                      <li><a href="#validity">Who validates the benchmarks?</a></li>
                      <li><a href="#product-evals">Product evals: the loop</a></li>
                      <li><a href="#judges">Judging the judges</a></li>
-                     <li><a href="#anthropic">How Anthropic builds evals</a></li>
                      <li><a href="#rl-envs">From eval to environment</a></li>
                      <li><a href="#adversarial">Adversarial evals</a></li>
+                     <li><a href="#anthropic">How Anthropic builds evals</a></li>
                      <li><a href="#physical-ai">Physical AI evals</a></li>
                      <li><a href="#industry">The eval industry</a></li>
                      <li><a href="#papers">Papers worth reading</a></li>
@@ -390,9 +391,6 @@
                   <li><strong>Split your task set.</strong> At least ~30 tasks, about five per failure mode. <em>Regression</em> tasks (the agent already passes) gate merges and should sit near pass^k = 100%. <em>Capability</em> tasks (it sometimes passes) are tracked as a trend with pass@k, never as a gate.</li>
                   <li><strong>pass^k starts low and climbs slowly.</strong> 0% means broken, 100% is hard. That is the point: it is the metric that tells you whether you can put the agent in front of customers.</li>
                </ul>
-               <p>
-                  Anthropic reaches the same rule in its own guidance on agent evals, and adds a lifecycle for moving tasks from one set to the other (see <a href="#anthropic">How Anthropic builds evals</a>).
-               </p>
 
                <h2 id="anatomy">Anatomy of a task: dataset, user, rubric</h2>
 
@@ -564,34 +562,6 @@
                   If the judge is a small <a href="https://hamel.dev/blog/posts/decision-model-evals/" target="_blank" rel="noopener">decision model</a> that returns a failure probability, do not ship the default 0.5 threshold: sweep it on labeled traces, fix the precision and recall bar before comparing models, and check calibration before reading scores as confidence. In <em>Hamel</em> and <em>Antaripa Saha</em>'s comparison, tuning let a model 4.5× cheaper reach F1 0.79 against 0.87 for the most expensive. Re-tune whenever the prompt changes.
                </p>
 
-               <h2 id="anthropic">How Anthropic builds evals</h2>
-
-               <p>
-                  Three pieces from Anthropic this year read as one playbook: an engineering post on agent evals, a guide to safety evals, and a talk to founders. Most of it lines up with the loop above, which I find reassuring. A frontier lab and practitioners building products ended up with the same habits. (For how I came to follow Anthropic's work closely, see <a href="/blog/2026/ant/">My Story with Anthropic</a>.)
-               </p>
-
-               <h3>Demystifying evals for AI agents</h3>
-               <p>
-                  <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a> (January 2026) lands on the rule from <a href="#passk">pass@k vs pass^k</a> in one line, "pass@k for tools where one success matters, pass^k for agents where consistency is essential", and adds a lifecycle: a capability task that the agent passes reliably graduates into the regression suite. Its other advice, from starting with 20 to 50 tasks drawn from real failures to treating a 0% pass rate as a likely broken task or grader, reads like a summary of the product-eval loop.
-               </p>
-
-               <h3>Building strong safety evaluations</h3>
-               <p>
-                  <a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener">Building strong safety evaluations</a> (November 2026) is the best practical guide I know for the second half of safety: whether the model does the right thing on a hard but legitimate request. Its core point is construct validity. A refusal-rate eval rewards a model that refuses everything, so it scores an appropriate response rate against a domain rubric instead, fails a whole multi-turn conversation on one bad turn (pass^k again), and pairs each harmful prompt with a matched benign one to catch over-refusal. Its three must-dos generalize to any eval: write down the construct before collecting data, validate the grader against human judgment, and report uncertainty.
-               </p>
-
-               <h3>Five takeaways from a talk to founders</h3>
-               <p>
-                  <em>Anmol Tukrel</em>, an engineer at Anthropic, gave a talk to 1,000 founders on Anthropic's best practices for building evals and <a href="https://x.com/anmoltukrel/status/2127533657036366246" target="_blank" rel="noopener">shared his top five takeaways</a> (November 30, 2026; <a href="https://anthropic.ondemand.goldcast.io/on-demand/097d2ea4-05cc-4e8b-b41d-5041a744307f" target="_blank" rel="noopener">full talk</a>):
-               </p>
-               <ol>
-                  <li>Start in Claude Code. <code>/claude-api build-eval</code> interviews you and builds an eval in your codebase; <code>/claude-api hillclimb</code> then improves your agent one change at a time.</li>
-                  <li>Judge both the text response and the outcome. Agents sometimes say they did something when they didn't, so look at the database or file they were meant to touch (the end state from <a href="#agent-evals">Agent evals</a>).</li>
-                  <li>Use deterministic code checks where you can. Where you can't, use an LLM judge with a very clear rubric so it aligns with your definition of "good" (and judge the judge, as in <a href="#judges">Judging the judges</a>).</li>
-                  <li>Keep two sets of evals. Capability evals are hard tests you mostly fail, so they show progress as models improve; regression evals should almost always pass. When a new model reliably solves a capability eval, move it to regression and add a new one.</li>
-                  <li>Eval cost and latency as well as quality. Real model decisions depend on all three.</li>
-               </ol>
-
                <h2 id="rl-envs">From eval to environment</h2>
 
                <p>
@@ -678,11 +648,36 @@
                </figure>
 
                <p>
-                  Attack success is half of safety; the other half is whether the model does the right thing on a hard but legitimate request. Anthropic's guide to safety evaluations covers that half (see <a href="#anthropic">How Anthropic builds evals</a>).
-               </p>
-               <p>
                   In practice: red-team with <a href="https://www.promptfoo.dev/" target="_blank" rel="noopener">Promptfoo</a>, <a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">garak</a> or Microsoft's <a href="https://github.com/Azure/PyRIT" target="_blank" rel="noopener">PyRIT</a> (pick one as your main tool, they overlap), use public suites such as <a href="https://agentdojo.spylab.ai/" target="_blank" rel="noopener">AgentDojo</a> (ETH Zurich) for prompt injection against tool-using agents and HarmBench (CAIS) for jailbreaks, and turn every successful attack into a regression task.
                </p>
+
+               <h2 id="anthropic">How Anthropic builds evals</h2>
+
+               <p>
+                  Three pieces from Anthropic this year read as one playbook: an engineering post on agent evals, a guide to safety evals, and a talk to founders. Much of it matches the rules above, which I find reassuring: a frontier lab and product teams arrived at the same habits. (For how I came to follow Anthropic's work closely, see <a href="/blog/2026/ant/">My Story with Anthropic</a>.)
+               </p>
+
+               <h3>Demystifying evals for AI agents</h3>
+               <p>
+                  <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a> (January 2026) puts the rule from <a href="#passk">pass@k vs pass^k</a> in one line, "pass@k for tools where one success matters, pass^k for agents where consistency is essential", and adds a lifecycle: a capability task that the agent passes reliably graduates into the regression suite. It also suggests starting with 20 to 50 tasks drawn from real failures, and reading a 0% pass rate as a sign that the task or grader is broken before blaming the model.
+               </p>
+
+               <h3>Building strong safety evaluations</h3>
+               <p>
+                  Attack success is half of safety. The other half is whether the model does the right thing on a hard but legitimate request, and <a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener">Building strong safety evaluations</a> (November 2026) is the best practical guide I know for it. Its core point is construct validity. A refusal-rate eval rewards a model that refuses everything, so it scores an appropriate response rate against a domain rubric instead, fails a whole multi-turn conversation on one bad turn (pass^k again), and pairs each harmful prompt with a matched benign one to catch over-refusal. Its three must-dos generalize to any eval: write down the construct before collecting data, validate the grader against human judgment, and report uncertainty.
+               </p>
+
+               <h3>Five takeaways from a talk to founders</h3>
+               <p>
+                  <em>Anmol Tukrel</em>, an engineer at Anthropic, gave a talk to 1,000 founders on Anthropic's best practices for building evals and <a href="https://x.com/anmoltukrel/status/2127533657036366246" target="_blank" rel="noopener">shared his top five takeaways</a> (November 30, 2026; <a href="https://anthropic.ondemand.goldcast.io/on-demand/097d2ea4-05cc-4e8b-b41d-5041a744307f" target="_blank" rel="noopener">full talk</a>). The first is the most practical; the other four confirm rules from earlier in this post.
+               </p>
+               <ol>
+                  <li>Start in Claude Code. <code>/claude-api build-eval</code> interviews you and builds an eval in your codebase; <code>/claude-api hillclimb</code> then improves your agent one change at a time.</li>
+                  <li>Judge the outcome, not just the text. Agents sometimes claim actions they never took, so check the database or file (<a href="#agent-evals">Agent evals</a>).</li>
+                  <li>Code checks first; where code can't decide, an LLM judge with a very clear rubric (<a href="#judges">Judging the judges</a>).</li>
+                  <li>Keep capability and regression evals apart, and graduate tasks as models improve (the lifecycle above).</li>
+                  <li>Eval cost and latency alongside quality before choosing a model.</li>
+               </ol>
 
                <h2 id="physical-ai">Physical AI evals</h2>
 
@@ -748,7 +743,7 @@
                   Mercor's CEO <em>Brendan Foody</em> told <em>Lenny</em>'s podcast in September 2025 that Mercor works with six of the "Magnificent 7" and all top five AI labs, hiring experts to "create evaluations and training data"; the episode billed it as the fastest company in history from $1M to $500M in revenue, in 17 months. Forbes reported in July 2026 that it was in talks to raise at a $20B valuation. Mercor also publishes its own benchmarks, the <a href="https://www.mercor.com/apex/" target="_blank" rel="noopener">APEX family</a>, built exactly as described in <a href="#anatomy">Anatomy of a task</a>: professional tasks written by bankers, consultants, lawyers and doctors, graded criterion by criterion.
                </p>
                <p>
-                  Because an expert rubric is both an eval and a reward signal (see <a href="#rl-envs">From eval to environment</a>), the largest "eval" businesses by revenue are really expert-data businesses (Mercor, Surge AI, Scale AI, Handshake, AfterQuery), and they compete on recruiting PhDs, lawyers and physicians rather than on software.
+                  Because an expert rubric is both an eval and a reward signal (see <a href="#rl-envs">From eval to environment</a>), the largest "eval" businesses by revenue are really expert-data businesses, and they compete on recruiting PhDs, lawyers and physicians rather than on software.
                </p>
 
                <h3 id="kirobench">In-house benchmarks: KiroBench</h3>
@@ -814,7 +809,8 @@
                <div class="lang-zh" hidden>
 
                <div class="ev-quote">
-                  <p class="q">「Benchmark 告诉你模型怎么样，Eval 告诉你产品怎么样。」</p>
+                  <p class="q">Evals are surprisingly often all you need.</p>
+                  <p class="a"><a href="https://x.com/gdb/status/1733553161884127435" target="_blank" rel="noopener">Greg Brockman</a>，OpenAI 联合创始人兼总裁，2023 年 12 月</p>
                </div>
 
                <p>
@@ -835,9 +831,9 @@
                      <li><a href="#zh-validity">谁来验证基准？</a></li>
                      <li><a href="#zh-product-evals">产品评测：闭环</a></li>
                      <li><a href="#zh-judges">评审员也要被评</a></li>
-                     <li><a href="#zh-anthropic">Anthropic 怎么做评测</a></li>
                      <li><a href="#zh-rl-envs">从评测到训练环境</a></li>
                      <li><a href="#zh-adversarial">对抗评测</a></li>
+                     <li><a href="#zh-anthropic">Anthropic 怎么做评测</a></li>
                      <li><a href="#zh-physical-ai">物理 AI 评测</a></li>
                      <li><a href="#zh-industry">评测产业</a></li>
                      <li><a href="#zh-papers">值得一读的论文</a></li>
@@ -996,9 +992,6 @@
                   <li><strong>任务集要分两类。</strong>至少约 30 个任务，每个失败模式约 5 个。<em>回归</em>任务（agent 已经能过）用来拦截合并，应接近 pass^k = 100%。<em>能力</em>任务（有时能过）用 pass@k 看趋势，绝不拿来拦截。</li>
                   <li><strong>pass^k 起点低、爬得慢。</strong>0% 说明坏了，100% 很难。这正是它的意义：它告诉你能不能把 agent 放到客户面前。</li>
                </ul>
-               <p>
-                  Anthropic 在自己关于 agent 评测的指南里也得出了同样的规则，并补上了任务在两类之间流转的生命周期（见 <a href="#zh-anthropic">Anthropic 怎么做评测</a>）。
-               </p>
 
                <h2 id="zh-anatomy">任务的构成：数据集、用户、细则</h2>
 
@@ -1170,34 +1163,6 @@
                   如果评审员是输出失败概率的小型<a href="https://hamel.dev/blog/posts/decision-model-evals/" target="_blank" rel="noopener">决策模型</a>，不要直接用默认的 0.5 阈值：在已标注的 trace 上扫阈值，比较模型前先定好精确率和召回率的门槛，把分数当置信度前先查校准。在 <em>Hamel</em> 与 <em>Antaripa Saha</em> 的比较中，调好阈值后，一个便宜 4.5 倍的模型 F1 达到 0.79，最贵的是 0.87。改了 prompt 就要重新调。
                </p>
 
-               <h2 id="zh-anthropic">Anthropic 怎么做评测</h2>
-
-               <p>
-                  Anthropic 今年的三份材料可以当成一套方法来读：一篇关于 agent 评测的工程博客，一份安全评测指南，以及一场面向创业者的演讲。大部分内容和上面的闭环一致，这让我挺安心：前沿实验室和做产品的实践者，最后养成了同样的习惯。（我为什么会这样关注 Anthropic 的工作，见<a href="/blog/2026/ant/">我与 Anthropic 的故事</a>。）
-               </p>
-
-               <h3>Demystifying evals for AI agents</h3>
-               <p>
-                  <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a>（2026 年 1 月）用一句话得出了 <a href="#zh-passk">pass@k 与 pass^k</a> 一节的规则：「pass@k 用于一次成功就够的工具，pass^k 用于需要稳定性的 agent」，还补上了生命周期：agent 能稳定通过的能力任务，会「毕业」进入回归套件。它的其他建议，从先用 20 到 50 个来自真实失败的任务起步，到把 0% 通过率首先当作任务或评分器坏了的信号，读起来就像产品评测闭环的摘要。
-               </p>
-
-               <h3>Building strong safety evaluations</h3>
-               <p>
-                  <a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener">Building strong safety evaluations</a>（2026 年 11 月）是我读过关于安全另一半最实用的指南：模型面对困难但正当的请求时，能不能做对。核心是构念效度（construct validity）：拒答率评测会奖励一律拒答的模型，所以它改用领域细则来评「恰当回应率」，多轮对话中只要有一轮出错整段就判失败（又是 pass^k），并给每条有害提示配一条相匹配的正常提示，用来发现过度拒答。它的三条必做之事适用于任何评测：收集数据前先写下要测的构念，用人工判断验证评分器，并报告不确定性。
-               </p>
-
-               <h3>一场面向创业者的演讲：五条要点</h3>
-               <p>
-                  Anthropic 工程师 <em>Anmol Tukrel</em> 给 1,000 位创业者讲了 Anthropic 构建评测的最佳实践，并<a href="https://x.com/anmoltukrel/status/2127533657036366246" target="_blank" rel="noopener">总结了五条要点</a>（2026 年 11 月 30 日；<a href="https://anthropic.ondemand.goldcast.io/on-demand/097d2ea4-05cc-4e8b-b41d-5041a744307f" target="_blank" rel="noopener">完整演讲</a>）：
-               </p>
-               <ol>
-                  <li>从 Claude Code 开始。<code>/claude-api build-eval</code> 会先问你一些问题，然后在你的代码库里建好评测；<code>/claude-api hillclimb</code> 再一次改一处，逐步改进你的 agent。</li>
-                  <li>既评文字回复，也评结果。agent 有时会说自己做了某件事，其实没做，所以要去看它本该改动的数据库或文件（即 <a href="#zh-agent-evals">Agent 评测</a>一节说的终态）。</li>
-                  <li>能用确定性的代码检查就用代码检查。用不了时，再用 LLM 评审员，并给它一份非常清楚的细则，让它对「好」的理解和你一致（评审员本身也要被评，见<a href="#zh-judges">评审员也要被评</a>）。</li>
-                  <li>保留两套评测。能力评测是大多会失败的难题，能随着模型变强显示进步；回归评测应该几乎总能通过。新模型稳定解决某个能力评测后，把它挪进回归评测，再补一个新的。</li>
-                  <li>除了质量，也要评成本和延迟。真实的模型选型取决于这三者。</li>
-               </ol>
-
                <h2 id="zh-rl-envs">从评测到训练环境</h2>
 
                <p>
@@ -1284,11 +1249,36 @@
                </figure>
 
                <p>
-                  攻击成功率只是安全的一半；另一半是模型面对困难但正当的请求时，能不能做对。Anthropic 的安全评测指南讲的正是这一半（见 <a href="#zh-anthropic">Anthropic 怎么做评测</a>）。
-               </p>
-               <p>
                   实践上：用 <a href="https://www.promptfoo.dev/" target="_blank" rel="noopener">Promptfoo</a>、<a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">garak</a> 或微软的 <a href="https://github.com/Azure/PyRIT" target="_blank" rel="noopener">PyRIT</a> 做红队（三者功能重叠，选一个当主力），用 <a href="https://agentdojo.spylab.ai/" target="_blank" rel="noopener">AgentDojo</a>（苏黎世联邦理工）测工具型 agent 的提示注入、用 HarmBench（CAIS）测越狱，并把每一次成功的攻击都变成回归任务。
                </p>
+
+               <h2 id="zh-anthropic">Anthropic 怎么做评测</h2>
+
+               <p>
+                  Anthropic 今年的三份材料可以当成一套方法来读：一篇关于 agent 评测的工程博客，一份安全评测指南，以及一场面向创业者的演讲。其中很多和前文的规则一致，这让我挺安心：前沿实验室和产品团队，最后养成了同样的习惯。（我为什么会这样关注 Anthropic 的工作，见<a href="/blog/2026/ant/">我与 Anthropic 的故事</a>。）
+               </p>
+
+               <h3>Demystifying evals for AI agents</h3>
+               <p>
+                  <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a>（2026 年 1 月）用一句话说出了 <a href="#zh-passk">pass@k 与 pass^k</a> 一节的规则：「pass@k 用于一次成功就够的工具，pass^k 用于需要稳定性的 agent」，还补上了生命周期：agent 能稳定通过的能力任务，会「毕业」进入回归套件。它还建议先用 20 到 50 个来自真实失败的任务起步，并且在怪模型之前，先把 0% 通过率当作任务或评分器坏了的信号。
+               </p>
+
+               <h3>Building strong safety evaluations</h3>
+               <p>
+                  攻击成功率只是安全的一半；另一半是模型面对困难但正当的请求时，能不能做对。<a href="https://www.anthropic.com/research/building-strong-safety-evaluations" target="_blank" rel="noopener">Building strong safety evaluations</a>（2026 年 11 月）是我读过关于这一半最实用的指南。核心是构念效度（construct validity）：拒答率评测会奖励一律拒答的模型，所以它改用领域细则来评「恰当回应率」，多轮对话中只要有一轮出错整段就判失败（又是 pass^k），并给每条有害提示配一条相匹配的正常提示，用来发现过度拒答。它的三条必做之事适用于任何评测：收集数据前先写下要测的构念，用人工判断验证评分器，并报告不确定性。
+               </p>
+
+               <h3>一场面向创业者的演讲：五条要点</h3>
+               <p>
+                  Anthropic 工程师 <em>Anmol Tukrel</em> 给 1,000 位创业者讲了 Anthropic 构建评测的最佳实践，并<a href="https://x.com/anmoltukrel/status/2127533657036366246" target="_blank" rel="noopener">总结了五条要点</a>（2026 年 11 月 30 日；<a href="https://anthropic.ondemand.goldcast.io/on-demand/097d2ea4-05cc-4e8b-b41d-5041a744307f" target="_blank" rel="noopener">完整演讲</a>）。第一条最实用，其余四条印证了前文的规则。
+               </p>
+               <ol>
+                  <li>从 Claude Code 开始。<code>/claude-api build-eval</code> 会先问你一些问题，然后在你的代码库里建好评测；<code>/claude-api hillclimb</code> 再一次改一处，逐步改进你的 agent。</li>
+                  <li>评结果，不只评文字。agent 有时会声称做了其实没做的事，所以要去查数据库或文件（<a href="#zh-agent-evals">Agent 评测</a>）。</li>
+                  <li>先用代码检查；代码判断不了时，再用带非常清楚细则的 LLM 评审员（<a href="#zh-judges">评审员也要被评</a>）。</li>
+                  <li>能力评测和回归评测分开，模型变强后让任务「毕业」（即上面的生命周期）。</li>
+                  <li>选模型前，除了质量，也评成本和延迟。</li>
+               </ol>
 
                <h2 id="zh-physical-ai">物理 AI 评测</h2>
 
@@ -1354,7 +1344,7 @@
                   Mercor CEO <em>Brendan Foody</em> 在 2025 年 9 月的 <em>Lenny</em> 播客中说，Mercor 与「七巨头」中的六家以及排名前五的 AI 实验室全部合作，招募专家来「创建评测和训练数据」；那一期节目称它是史上从 100 万美元做到 5 亿美元收入最快的公司，用时 17 个月。福布斯 2026 年 7 月报道，它正在洽谈以 200 亿美元估值融资。Mercor 也发布自己的基准，即 <a href="https://www.mercor.com/apex/" target="_blank" rel="noopener">APEX 系列</a>，构建方式和<a href="#zh-anatomy">任务的构成</a>一节描述的完全一样：由银行家、咨询顾问、律师和医生撰写职业任务，逐条标准打分。
                </p>
                <p>
-                  因为一份专家细则既是评测也是奖励信号（见<a href="#zh-rl-envs">从评测到训练环境</a>），按收入算最大的「评测」业务，其实是专家数据业务（Mercor、Surge AI、Scale AI、Handshake、AfterQuery），它们比拼的是招募博士、律师和医生，而不是软件。
+                  因为一份专家细则既是评测也是奖励信号（见<a href="#zh-rl-envs">从评测到训练环境</a>），按收入算最大的「评测」业务，其实是专家数据业务，它们比拼的是招募博士、律师和医生，而不是软件。
                </p>
 
                <h3 id="zh-kirobench">公司自建基准：KiroBench</h3>
