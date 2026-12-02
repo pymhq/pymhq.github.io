@@ -804,7 +804,7 @@
                   <li>Be extra careful before training a model against a test. A model trained to maximize a score will find loopholes that ordinary testing never hits. Keep some test cases the model never sees during training, and don't report results on the same tests it was trained on.</li>
                   <li>In safety testing, the odds flip. A user needs the model to get it right every time, but an attacker only needs one success out of many tries. So it is worth reporting how often each kind of attack works, alongside how often the model refuses harmless requests by mistake.</li>
                   <li>Look at quality and cost together. A model that scores a little higher but costs much more, or thinks for much longer, is not always the better choice.</li>
-                  <li>Robots and other physical AI are the hardest case. Simulation is cheap for trying ideas quickly, but real-world tests are needed to make decisions, and anything that ships should work reliably and pass safety checks first.</li>
+                  <li>Physical AI is the hardest case. High-quality real-world data is essential and also scarce, which makes good evals harder to build. Simulation is cheap for trying ideas quickly, but real-world tests are needed to make decisions, and anything that ships should work reliably and pass safety checks first.</li>
                </ol>
 
                </div><!-- /lang-en -->
@@ -1408,7 +1408,7 @@
                   <li>拿一个评测去训练模型之前，要格外小心。模型被训练去追高分时，会找到普通测试碰不到的漏洞。留一部分训练时完全看不到的题，也不要用训练过的题来报告成绩。</li>
                   <li>在安全测试里，概率是反过来的。用户需要模型每次都做对，而攻击者只要在多次尝试里成功一次就够了。所以值得分别报告每类攻击的成功率，同时报告模型误拒正常请求的比例。</li>
                   <li>质量和成本要放在一起看。一个分数稍高、但贵很多或想得久很多的模型，不一定是更好的选择。</li>
-                  <li>机器人等物理 AI 是最难的情况。仿真便宜，适合快速试想法；但做决定需要真实环境的测试，真正上线的东西要先做到稳定可靠，并通过安全检查。</li>
+                  <li>物理 AI 是最难的情况。高质量的真实世界数据非常关键，也非常稀缺，这让好的评测更难搭建。仿真便宜，适合快速试想法；但做决定需要真实环境的测试，真正上线的东西要先做到稳定可靠，并通过安全检查。</li>
                </ol>
 
                </div><!-- /lang-zh -->
