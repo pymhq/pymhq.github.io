@@ -251,17 +251,18 @@ EVENTS = [
                ' · Ajit Banerjee 撰写的<a href="https://sageox.ai/blog/the-mexican-wave" target="_blank" rel="noopener">博客</a>'),
               "Ajit Banerjee interviewing Andy Peng at a cocktail table, both holding lapel microphones, with paintings on the gallery wall behind them"),
              ("2026-ai-fest-tsunami-surfers-b",
-              ("With Ryan Snodgrass (Founder and CTO, SageOx; ex-Sr. Principal Engineer and "
-               "Director, Amazon) and Steve Yegge (co-author of the book Vibe Coding; creator "
-               "of the open source project Gas Town; ex-Senior Staff Software Engineer, Google; "
-               "ex-Senior Manager, Amazon) · his "
+              ("With Steve Yegge (co-author of the book Vibe Coding; creator of the open "
+               "source project Gas Town; ex-Senior Staff Software Engineer, Google; "
+               "ex-Senior Manager, Amazon; his "
                '<a href="https://ai.engineer/talks/2026-the-year-the-ide-died" target="_blank" rel="noopener">talk at AIE</a> and '
-               '<a href="https://softwareengineeringdaily.com/2026/02/12/gas-town-beads-and-the-rise-of-agentic-development-with-steve-yegge/" target="_blank" rel="noopener">sharing on Software Engineering Daily</a>',
-               "与 Ryan Snodgrass（SageOx 联合创始人兼 CTO；前亚马逊高级首席工程师、总监）、"
-               "Steve Yegge（《Vibe Coding》合著者；开源项目 Gas Town 作者；前 Google "
-               "高级主任软件工程师；前亚马逊高级经理）· 他在 "
+               '<a href="https://softwareengineeringdaily.com/2026/02/12/gas-town-beads-and-the-rise-of-agentic-development-with-steve-yegge/" target="_blank" rel="noopener">sharing on Software Engineering Daily</a>) '
+               "and Ryan Snodgrass (Founder and CTO, SageOx; ex-Sr. Principal Engineer "
+               "and Director, Amazon)",
+               "与 Steve Yegge（《Vibe Coding》合著者；开源项目 Gas Town 作者；前 Google "
+               "高级主任软件工程师；前亚马逊高级经理；他在 "
                '<a href="https://ai.engineer/talks/2026-the-year-the-ide-died" target="_blank" rel="noopener">AIE 的演讲</a>与 '
-               '<a href="https://softwareengineeringdaily.com/2026/02/12/gas-town-beads-and-the-rise-of-agentic-development-with-steve-yegge/" target="_blank" rel="noopener">Software Engineering Daily 上的分享</a>'),
+               '<a href="https://softwareengineeringdaily.com/2026/02/12/gas-town-beads-and-the-rise-of-agentic-development-with-steve-yegge/" target="_blank" rel="noopener">Software Engineering Daily 上的分享</a>）、'
+               "Ryan Snodgrass（SageOx 联合创始人兼 CTO；前亚马逊高级首席工程师、总监）"),
               "Three people talking over drinks in a brick and timber loft under ring pendant lights, one wearing a name tag that reads Ryan")]),
    dict(
      venue_en="Intuit · Mountain View", venue_zh="Intuit · 山景城",
