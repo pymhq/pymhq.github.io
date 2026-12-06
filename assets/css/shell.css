@@ -379,45 +379,15 @@ figure > img,
   margin: 0 0 clamp(26px, 3vw, 40px);
 }
 
-.hero-sub b {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-/* Current / Past: a two-column label grid. Small-caps labels
-   in --ink-3 sit in a fixed column so the three value lines align and
-   read as one scannable block. */
+/* Focus block: one plain paragraph, areas then interests, old and new
+   work together. No rule or indent, so the block shares
+   the hero's left edge with the tagline and meta line. */
 .hero-focus {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 6px 18px;
-  margin: 0;
-  padding-left: 14px;
-  border-left: 2px solid var(--rule-2);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-.hero-focus dt {
-  font-size: var(--t-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  padding-top: 0.2em;
-}
-
-.hero-focus dd {
   margin: 0;
 }
 
-/* Secondary interests ride under Current as a quieter footnote line:
-   smaller and lighter, so the main line keeps the scan. */
-.hero-focus-more {
-  display: block;
-  margin-top: 2px;
-  font-size: var(--t-small);
-  color: var(--ink-3);
+.hero-focus p {
+  margin: 0;
 }
 
 .hero-meta {
