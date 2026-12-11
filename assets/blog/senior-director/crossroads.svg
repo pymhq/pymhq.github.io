@@ -1,0 +1,315 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
+  <title id="t">At the crossroads</title>
+  <desc id="d">A figure stands at a fork. To the left, a broad sunlit avenue leads to a city crowned by a golden pyramid. To the right, a narrow dirt trail crosses a creek below Nooksack Falls and disappears into a dark forest and fog, under Mount Baker, the Twin Sisters and Mount Shuksan.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd3f5"/>
+      <stop offset="0.65" stop-color="#d9efff"/>
+      <stop offset="1" stop-color="#fff3dc"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6c8" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#fff6c8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe9a0"/>
+      <stop offset="1" stop-color="#9ccc65"/>
+    </linearGradient>
+    <linearGradient id="wild" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f8f5a"/>
+      <stop offset="1" stop-color="#3f6b3f"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#7d8597"/>
+      <stop offset="1" stop-color="#b8bfcc"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fd1f2"/>
+      <stop offset="1" stop-color="#3a9bd9"/>
+    </linearGradient>
+    <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f8ff"/>
+      <stop offset="1" stop-color="#8fd3f4"/>
+    </linearGradient>
+    <radialGradient id="fog" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7d774"/>
+      <stop offset="1" stop-color="#e0a93b"/>
+    </linearGradient>
+    <g id="pine">
+      <polygon points="0,-60 -22,-18 -12,-18 -30,14 -16,14 -36,46 36,46 16,14 30,14 12,-18 22,-18"/>
+      <rect x="-4" y="46" width="8" height="12" fill="#4a3426"/>
+    </g>
+    <g id="pineSnow">
+      <polygon points="0,-60 -10,-41 10,-41" fill="#ffffff"/>
+    </g>
+    <g id="lamp">
+      <rect x="-1.5" y="-38" width="3" height="38" fill="#4b5563"/>
+      <circle cx="0" cy="-40" r="5" fill="#ffe08a"/>
+    </g>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1200" height="700" fill="url(#sky)"/>
+
+  <!-- sun over the avenue side -->
+  <circle cx="250" cy="130" r="120" fill="url(#sunGlow)"/>
+  <circle cx="250" cy="130" r="48" fill="#ffd166"/>
+
+  <!-- soft clouds left -->
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="460" cy="90" rx="62" ry="20"/>
+    <ellipse cx="500" cy="78" rx="40" ry="20"/>
+    <ellipse cx="110" cy="210" rx="50" ry="15"/>
+  </g>
+
+  <!-- birds -->
+  <g fill="none" stroke="#3d4a5c" stroke-width="2.5" stroke-linecap="round">
+    <path d="M560 150 q8 -8 16 0 q8 -8 16 0"/>
+    <path d="M600 120 q6 -6 12 0 q6 -6 12 0"/>
+  </g>
+
+  <!-- mountains, right: Mount Shuksan (far, right), Mount Baker (centre), Twin Sisters (front, left) -->
+  <defs>
+    <linearGradient id="bakerSnow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef3fa"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Mount Shuksan, distant and hazy: broad glaciated massif, jagged ridges, steep summit pyramid -->
+  <polygon points="1028,340 1042,300 1054,306 1064,276 1072,284 1080,258 1088,266 1098,244 1116,238 1128,204 1140,168 1152,200 1162,232 1176,236 1184,224 1192,238 1200,244 1200,340" fill="#8fa0bf"/>
+  <!-- summit pyramid, darker rock -->
+  <polygon points="1116,238 1128,204 1140,168 1152,200 1162,232 1140,236" fill="#7486a7"/>
+  <polygon points="1140,168 1136,186 1141,206 1145,186" fill="#eef3fa" opacity="0.85"/>
+  <!-- upper glaciers on the shoulder below the pyramid, and a hanging glacier lower down -->
+  <g fill="#f4f7fb" opacity="0.92">
+    <polygon points="1096,262 1116,242 1140,240 1164,238 1182,246 1176,262 1152,270 1126,268"/>
+    <polygon points="1058,304 1074,290 1090,296 1084,312 1066,316"/>
+    <polygon points="1150,290 1170,280 1190,288 1180,302 1160,304"/>
+  </g>
+
+  <!-- Mount Baker: broad glaciated volcano; snow and ice on the upper mountain, dark rock and forest below -->
+  <defs>
+    <clipPath id="bakerClip"><path d="M600 340 C 660 300, 730 250, 790 196 C 820 170, 845 146, 862 134 Q 880 126 900 126 Q 922 127 940 136 C 952 142, 962 146, 970 144 C 978 142, 986 147, 994 155 C 1040 200, 1100 270, 1180 340 Z"/></clipPath>
+    <linearGradient id="bakerRock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d8696"/>
+      <stop offset="0.6" stop-color="#5d6672"/>
+      <stop offset="1" stop-color="#46544d"/>
+    </linearGradient>
+  </defs>
+  <path d="M600 340 C 660 300, 730 250, 790 196 C 820 170, 845 146, 862 134 Q 880 126 900 126 Q 922 127 940 136 C 952 142, 962 146, 970 144 C 978 142, 986 147, 994 155 C 1040 200, 1100 270, 1180 340 Z" fill="url(#bakerRock)"/>
+  <g clip-path="url(#bakerClip)">
+    <!-- snow and glaciers, with tongues reaching down the ridges -->
+    <path d="M600 100 L1200 100 L1200 250 L1130 256 C1112 262, 1104 300, 1094 304 C1086 306, 1084 272, 1070 266 C1056 262, 1050 270, 1042 268 C1030 266, 1028 248, 1012 252 C996 258, 990 316, 978 318 C968 320, 968 280, 956 272 C944 266, 936 262, 926 266 C916 270, 914 288, 904 288 C894 288, 892 258, 878 256 C862 254, 860 300, 850 302 C842 304, 838 270, 826 266 C812 262, 806 274, 796 272 C784 270, 780 252, 766 254 C752 256, 748 270, 736 268 L600 262 Z" fill="#f7f9fc"/>
+    <!-- rock ridges breaking through the ice -->
+    <!-- shadowed east face -->
+    <path d="M900 120 L 1200 120 L 1200 340 L 975 340 C 955 262, 925 180, 900 120 Z" fill="#1e2a40" opacity="0.13"/>
+    <!-- faint crevasses -->
+    <g fill="none" stroke="#dde5f0" stroke-width="1.3" stroke-linecap="round" opacity="0.9">
+      <path d="M850 190 q 14 -4 26 0"/>
+      <path d="M890 166 q 14 -4 28 0"/>
+      <path d="M1000 210 q 14 -4 26 2"/>
+    </g>
+  </g>
+  <!-- Black Buttes: dark crags rising from the west flank, poking above the glaciers -->
+  <polygon points="688,340 704,290 716,296 728,250 740,262 752,222 764,244 776,230 790,268 802,300 818,340" fill="#363b46"/>
+  <g fill="#ffffff" opacity="0.9">
+    <polygon points="752,222 746,238 758,236"/>
+    <polygon points="728,250 723,264 734,262"/>
+    <polygon points="776,230 772,244 782,242"/>
+  </g>
+
+  <!-- Twin Sisters: lower reddish-brown ridge in front, left -->
+  <polygon points="596,340 620,296 634,304 650,266 662,282 676,252 690,276 702,262 718,300 738,340" fill="#8c5e4e"/>
+  <g fill="#ffffff" opacity="0.85">
+    <polygon points="676,252 671,264 681,263"/>
+    <polygon points="650,266 646,276 655,275"/>
+  </g>
+
+  <!-- city at the end of the avenue, crowned by a golden pyramid -->
+  <g>
+    <rect x="150" y="262" width="34" height="76" fill="#a9b7d0"/>
+    <rect x="190" y="240" width="26" height="98" fill="#93a5c4"/>
+    <rect x="395" y="250" width="30" height="88" fill="#93a5c4"/>
+    <rect x="430" y="276" width="36" height="62" fill="#a9b7d0"/>
+    <polygon points="220,338 300,212 380,338" fill="url(#gold)"/>
+    <g stroke="#c98d2c" stroke-width="2" opacity="0.7">
+      <line x1="246" y1="296" x2="354" y2="296"/>
+      <line x1="266" y1="264" x2="334" y2="264"/>
+      <line x1="284" y1="236" x2="316" y2="236"/>
+    </g>
+    <circle cx="300" cy="206" r="5" fill="#fff3b0"/>
+  </g>
+
+  <!-- ground: sunny meadow left, wild green right -->
+  <path d="M0 336 L700 336 L700 700 L0 700 Z" fill="url(#meadow)"/>
+  <path d="M600 336 Q900 326 1200 336 L1200 700 L690 700 C 700 640, 660 520, 640 440 C 630 400, 615 365, 600 336 Z" fill="url(#wild)"/>
+
+  <!-- the broad avenue -->
+  <polygon points="330,700 640,700 318,338 290,338" fill="url(#road)"/>
+  <polygon points="330,700 352,700 292,338 290,338" fill="#e5e7eb"/>
+  <polygon points="618,700 640,700 318,338 316,338" fill="#e5e7eb"/>
+  <line x1="485" y1="700" x2="304" y2="338" stroke="#ffd166" stroke-width="5" stroke-dasharray="26 22"/>
+
+  <!-- lamps along the avenue -->
+  <use href="#lamp" transform="translate(318,600) scale(1.25)"/>
+  <use href="#lamp" transform="translate(300,500) scale(0.95)"/>
+  <use href="#lamp" transform="translate(290,420) scale(0.7)"/>
+  <use href="#lamp" transform="translate(608,640) scale(1.25)"/>
+  <use href="#lamp" transform="translate(500,500) scale(0.95)"/>
+  <use href="#lamp" transform="translate(400,420) scale(0.7)"/>
+
+  <!-- tidy hedges and flowers on the meadow -->
+  <g fill="#7cb342">
+    <ellipse cx="170" cy="520" rx="60" ry="22"/>
+    <ellipse cx="90" cy="610" rx="70" ry="26"/>
+    <ellipse cx="220" cy="420" rx="40" ry="14"/>
+  </g>
+  <g>
+    <circle cx="130" cy="660" r="6" fill="#ff8fab"/>
+    <circle cx="200" cy="640" r="6" fill="#ffd166"/>
+    <circle cx="250" cy="680" r="6" fill="#ff8fab"/>
+    <circle cx="60" cy="540" r="5" fill="#ffffff"/>
+    <circle cx="240" cy="560" r="5" fill="#ffd166"/>
+  </g>
+
+  <!-- Nooksack Falls: dark basalt gorge, the river splitting into two plunges around a rock rib -->
+  <polygon points="996,252 1112,238 1132,440 978,450" fill="#4b4f58"/>
+  <!-- columnar basalt facets -->
+  <g fill="#5a5f69">
+    <polygon points="996,252 1022,249 1018,446 984,449"/>
+    <polygon points="1088,241 1112,238 1130,440 1100,442"/>
+  </g>
+  <g stroke="#3b3f47" stroke-width="2" opacity="0.8">
+    <line x1="1008" y1="252" x2="1002" y2="446"/>
+    <line x1="1098" y1="242" x2="1112" y2="440"/>
+    <line x1="1106" y1="242" x2="1120" y2="440"/>
+  </g>
+  <!-- moss and ferns along the rim -->
+  <g fill="#4f7a3a">
+    <polygon points="992,256 1012,246 1030,252 1050,246 1070,250 1090,242 1114,240 1116,252 1092,256 1060,260 1030,262 1000,264"/>
+    <polygon points="980,446 990,420 1000,446"/>
+    <polygon points="1110,440 1120,412 1128,440"/>
+  </g>
+  <!-- left plunge -->
+  <polygon points="1028,258 1046,256 1050,436 1024,438" fill="url(#fall)"/>
+  <!-- rock rib between the two plunges -->
+  <polygon points="1046,256 1060,256 1058,300 1056,436 1050,436" fill="#3b3f47"/>
+  <!-- right plunge, slightly wider -->
+  <polygon points="1060,256 1084,254 1090,434 1056,436" fill="url(#fall)"/>
+  <g stroke="#ffffff" stroke-width="2.5" opacity="0.8" stroke-linecap="round">
+    <line x1="1034" y1="266" x2="1036" y2="426"/>
+    <line x1="1042" y1="276" x2="1044" y2="420"/>
+    <line x1="1068" y1="264" x2="1070" y2="428"/>
+    <line x1="1078" y1="272" x2="1082" y2="420"/>
+  </g>
+  <!-- spray and plunge pool -->
+  <ellipse cx="1056" cy="440" rx="62" ry="14" fill="#e9f8ff"/>
+  <ellipse cx="1056" cy="432" rx="40" ry="10" fill="#ffffff" opacity="0.7"/>
+
+  <!-- dark forest -->
+  <g fill="#1f4d3a">
+    <use href="#pine" transform="translate(720,330) scale(0.9)"/>
+    <use href="#pine" transform="translate(770,318) scale(1.05)"/>
+    <use href="#pine" transform="translate(830,330) scale(0.95)"/>
+    <use href="#pine" transform="translate(930,320) scale(1.1)"/>
+    <use href="#pine" transform="translate(980,345) scale(0.85)"/>
+    <use href="#pine" transform="translate(1150,330) scale(1.1)"/>
+  </g>
+  <g fill="#173d2e">
+    <use href="#pine" transform="translate(690,392) scale(1.1)"/>
+    <use href="#pine" transform="translate(760,400) scale(1.25)"/>
+    <use href="#pine" transform="translate(955,410) scale(1.2)"/>
+    <use href="#pine" transform="translate(1170,420) scale(1.3)"/>
+  </g>
+  <g>
+    <use href="#pineSnow" transform="translate(770,318) scale(1.05)"/>
+    <use href="#pineSnow" transform="translate(930,320) scale(1.1)"/>
+    <use href="#pineSnow" transform="translate(1150,330) scale(1.1)"/>
+  </g>
+
+
+  <!-- the creek, from the waterfall down across the trail -->
+  <path d="M1000 446 C 930 470, 880 470, 840 500 C 800 530, 860 560, 900 590 C 950 630, 1000 660, 1060 700 L 1140 700 C 1080 655, 1010 620, 960 585 C 920 555, 880 535, 905 512 C 940 488, 1000 478, 1070 452 Z" fill="url(#water)"/>
+  <g stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.7" stroke-linecap="round">
+    <path d="M930 600 q14 -6 28 0"/>
+    <path d="M1010 650 q14 -6 28 0"/>
+  </g>
+
+
+
+
+  <!-- one salmon swimming upstream, seen from above (dorsal view) to match the elevated viewpoint -->
+  <g transform="translate(972,626) rotate(214) scale(0.64)">
+    <!-- tail fin, forked, body flexing mid-stroke -->
+    <polygon points="-20,1.5 -30,-4.5 -26.5,2 -29,8.5" fill="#9e2230"/>
+    <!-- pectoral fins -->
+    <polygon points="10,-4.2 5,-9 4,-4" fill="#9e2230"/>
+    <polygon points="10,4.4 5,9.2 4,4.2" fill="#9e2230"/>
+    <!-- spindle body, slight S-bend -->
+    <path d="M22 0 C 20 -3.6, 12 -5.2, 2 -4.6 C -8 -4, -15 -1, -21 1.6 C -15 3.2, -8 4.8, 2 4.8 C 12 5.2, 20 3.6, 22 0 Z" fill="#cf2c3a"/>
+    <!-- green head -->
+    <path d="M22 0 C 20 -3.6, 15.5 -4.9, 12 -4.9 C 13 -1.6, 13 1.6, 12 5 C 15.5 5, 20 3.6, 22 0 Z" fill="#2f7d4f"/>
+    <!-- darker spine line -->
+    <path d="M11 0 C 4 0.2, -6 0.6, -17 1.6" fill="none" stroke="#8f1d27" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- tail half under the water -->
+    <ellipse cx="-16" cy="1.8" rx="14" ry="6.5" fill="#4aa8e0" opacity="0.5"/>
+  </g>
+
+  <!-- the narrow dirt trail into the forest -->
+  <path d="M660 700 C 700 640, 780 620, 820 570 C 860 525, 840 490, 880 455 C 905 432, 880 408, 860 385" fill="none" stroke="#b9895a" stroke-width="30" stroke-linecap="round"/>
+  <path d="M660 700 C 700 640, 780 620, 820 570 C 860 525, 840 490, 880 455 C 905 432, 880 408, 860 385" fill="none" stroke="#d3a573" stroke-width="12" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- stepping stones where the trail meets the creek -->
+  <g fill="#c9ced6" stroke="#8a919c" stroke-width="2">
+    <ellipse cx="846" cy="512" rx="16" ry="8"/>
+    <ellipse cx="872" cy="526" rx="14" ry="7"/>
+    <ellipse cx="856" cy="540" rx="15" ry="7"/>
+  </g>
+
+  <!-- foreground pines framing the right edge -->
+  <g fill="#173d2e">
+    <use href="#pine" transform="translate(1110,560) scale(1.6)"/>
+    <use href="#pine" transform="translate(1180,620) scale(1.8)"/>
+  </g>
+
+  <!-- fog swallowing the trail ahead -->
+  <ellipse cx="860" cy="380" rx="140" ry="45" fill="url(#fog)"/>
+  <ellipse cx="930" cy="400" rx="110" ry="30" fill="url(#fog)"/>
+  <ellipse cx="800" cy="410" rx="90" ry="24" fill="url(#fog)" opacity="0.8"/>
+
+  <!-- the fork: a patch of bare soil -->
+  <ellipse cx="610" cy="680" rx="190" ry="44" fill="#a97c50"/>
+  <ellipse cx="610" cy="676" rx="160" ry="32" fill="#c0915f"/>
+  <g fill="#8b6340">
+    <circle cx="520" cy="690" r="4"/>
+    <circle cx="700" cy="684" r="3"/>
+    <circle cx="660" cy="696" r="3"/>
+  </g>
+
+  <!-- signpost -->
+  <g>
+    <rect x="537" y="520" width="8" height="162" fill="#6b4a32"/>
+    <polygon points="452,572 532,566 532,592 452,598 436,586" fill="#f4c95d" stroke="#9a6b2b" stroke-width="2"/>
+    <polygon points="470,594 482,578 494,594" fill="#c98d2c"/>
+    <polygon points="545,532 626,526 646,540 626,556 545,560" fill="#6fae74" stroke="#2f5d35" stroke-width="2"/>
+    <text x="592" y="550" font-family="Georgia, serif" font-size="22" font-weight="700" text-anchor="middle" fill="#1f3d24">?</text>
+  </g>
+
+  <!-- the traveller, seen from behind -->
+  <g>
+    <ellipse cx="610" cy="690" rx="30" ry="6" fill="#000000" opacity="0.18"/>
+    <rect x="598" y="650" width="10" height="38" rx="4" fill="#2b2d42"/>
+    <rect x="612" y="650" width="10" height="38" rx="4" fill="#2b2d42"/>
+    <rect x="592" y="604" width="36" height="52" rx="12" fill="#e63946"/>
+    <rect x="596" y="610" width="28" height="34" rx="8" fill="#457b9d"/>
+    <rect x="600" y="606" width="4" height="10" fill="#1d3557"/>
+    <rect x="616" y="606" width="4" height="10" fill="#1d3557"/>
+    <circle cx="610" cy="590" r="15" fill="#2b2d42"/>
+    <path d="M596 586 q14 -16 28 0" fill="#3b3e57"/>
+  </g>
+</svg>
