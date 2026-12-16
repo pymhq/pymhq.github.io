@@ -234,13 +234,13 @@
                <div class="lbl">Contents</div>
                <ol>
                   <li><a href="#foundation-model">Foundation Model: Open vs Closed</a></li>
-                  <li><a href="#rsi">Recursive Self-Improvement (RSI)<span class="t26">2026</span></a></li>
-                  <li><a href="#trust-safety">Evaluation, Alignment, Interpretability, Trust &amp; Safety</a></li>
-                  <li><a href="#ai-math">AI for Math &amp; Cryptography<span class="t26">2026</span></a></li>
-                  <li><a href="#physical-ai">Physical AI<span class="t26">2026</span></a></li>
+                  <li><a href="#trust-safety">Alignment, Trust &amp; Safety, Interpretability, Evaluation &amp; Benchmark</a></li>
+                  <li><a href="#post-training-rl">Post-Training RL<span class="t26">2026</span></a></li>
                   <li><a href="#academia-industry">Academia vs Industry Fusion</a></li>
                   <li><a href="#neo-labs">Neo Labs<span class="t26">2026</span></a></li>
-                  <li><a href="#post-training-rl">Post-Training RL<span class="t26">2026</span></a></li>
+                  <li><a href="#rsi">Recursive Self-Improvement (RSI)<span class="t26">2026</span></a></li>
+                  <li><a href="#ai-math">AI for Math &amp; Cryptography<span class="t26">2026</span></a></li>
+                  <li><a href="#physical-ai">Physical AI<span class="t26">2026</span></a></li>
                   <li><a href="#agentic-ai">Agentic AI: Moving Fast</a></li>
                   <li><a href="#llm-native">LLM Native: Open Source Ecosystem in Place</a></li>
                   <li><a href="#partnerships">Expanded Cross-Company Partnerships</a></li>
@@ -487,30 +487,12 @@
             </div>
             <br>
 
-            <h2 id="rsi" class="h2-2026">Recursive Self-Improvement (RSI)<span class="yr-chip">New · 2026</span></h2>
-            <p>Recursive self-improvement (RSI), AI that helps build better AI, moved from a thought experiment to a claim frontier labs make about their own models. The loop is still far from closed, and humans still pick the research direction, but agents now write code, run experiments, and spend compute on the next generation of models. Several of the <a href="#neo-labs">neo labs</a>, from Recursive Superintelligence to Discovery Loop's automated research loop, are betting on it outright.</p>
-
-            <div class="timeline tl-2026">
-               <div class="timeline-item">
-                  <div class="timeline-marker"></div>
-                  <div class="timeline-content">
-                     <div class="timeline-date">November 2026</div>
-                     <div class="timeline-description">Google DeepMind chief <em>Koray Kavukcuoglu</em> told the <a href="https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1" target="_blank">Financial Times</a> that recursive self-improvement is behind Gemini's recent progress: four Gemini 4 releases (Argon, Carbon, Hydrogen, Neon) in about seven weeks. Agents already control part of the compute used to run experiments for the next Gemini, a share expected to grow, though a full RSI cycle is still far off and Google says it will not remove human oversight. He also credited investments made six or seven months earlier, strong researchers, and TPUs, rather than a sudden "intelligence explosion" (<a href="https://www.androidheadlines.com/2026/11/google-deepmind-gemini-helping-improve-itself.html" target="_blank">summary</a>)</div>
-                  </div>
-               </div>
-               <div class="timeline-item">
-                  <div class="timeline-marker"></div>
-                  <div class="timeline-content">
-                     <div class="timeline-date">November 2026</div>
-                     <div class="timeline-description"><em>Lilian Weng</em>, who rejoined OpenAI in July 2026 to lead a research team on recursive self-improvement, gave the talk <a href="https://youtu.be/un-SX0Egcb8?si=9FFCLhjOpxQp4pVs" target="_blank">Recursive Self-Improvement &amp; the Future of AI Research</a> at SGLang Summit 2026 in San Francisco</div>
-                  </div>
-               </div>
-            </div>
-            <br>
-
-            <h2 id="trust-safety">Evaluation, Alignment, Interpretability, Trust & Safety</h2>
+            <h2 id="trust-safety">Alignment, Trust & Safety, Interpretability, Evaluation & Benchmark</h2>
             <div class="comment-note-2026">
                <span class="note-date">Related post ·</span> I wrote a dedicated deep dive on evaluation: <a href="/blog/2026/evals/">The State of AI Evaluation: Models, Agents, Products and Physical AI</a>.
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">Dec 14, 2026 ·</span> OpenAI Head of Alignment <em>Kai Chen</em> published <a href="https://openai.com/index/preserving-human-understanding/" target="_blank">"Preserving human understanding in the age of superintelligence"</a>, warning that delegating decisions to ever more capable AI can slide into a dependence that erodes human judgment and control. OpenAI makes human understanding an explicit goal alongside progress, even at the cost of slower, less efficient systems, through three commitments: research that keeps model outputs legible and oversight effective, incentives that keep humans accountable for consequential outputs (such as owner attestations on safety cases), and not pursuing full recursive self-improvement, keeping AI-assisted research under human direction. Its "RSI" team is renamed "Research Intelligence".
             </div>
             <div class="comment-note-2026">
                <span class="note-date">Dec 9, 2026 ·</span> Anthropic researchers (<em>Jacob Goldman-Wetzler</em>, <em>Eric Easley</em> et al.) published <a href="https://alignment.anthropic.com/2026/pretraining-misalignment/" target="_blank">"Pretraining Data Can Play a Large Role in Misalignment"</a>. They find that "spontaneous misalignment" (rare harmful outputs that follow a low-probability token and that standard safety training does not always remove) drops when pretraining data is filtered, and recommend pretraining data filtering as a partial mitigation.
@@ -540,6 +522,97 @@
             <p>Besides, <a href="https://www.darioamodei.com/post/the-urgency-of-interpretability">"The Urgency of Interpretability"</a> is clear, opening the black box is necessary.</p>
             <div class="comment-note-2026">
                <span class="note-date">Jul 2026 ·</span> Anthropic Research: <a href="https://www.anthropic.com/research/global-workspace" target="_blank">A Global Workspace in Language Models</a>.
+            </div>
+            <br>
+
+            <h2 id="post-training-rl" class="h2-2026">Post-Training RL<span class="yr-chip">New · 2026</span></h2>
+            <p>Barto and Sutton's Turing Award proved prescient. In 2026, reinforcement learning is no longer just the final alignment step — post-training RL has become the main engine of capability gains. Reinforcement Learning with Verifiable Rewards (RLVR) and GRPO-style recipes, popularized by DeepSeek-R1, are now the <a href="https://llm-stats.com/blog/research/post-training-techniques-2026" target="_blank">standard post-training paradigm</a> across frontier and open-weights labs alike.</p>
+            <p>The frontier has shifted from static reward datasets to <em>environments</em>: agentic RL trains models inside sandboxes with tools, code execution, and multi-step tasks, where feedback comes from the environment rather than a human label. Environments are becoming the new data — and building good ones is becoming its own discipline (see NVIDIA's <a href="https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning/" target="_blank">agentic RL techniques</a> write-up and the growing <a href="https://arxiv.org/abs/2605.02913" target="_blank">systems literature on scaling RL post-training</a>).</p>
+            <p>The product argument runs alongside the technical one: at Sequoia Capital's <em>"Own Your Intelligence"</em> session, Fireworks AI CEO <em>Lin Qiao</em> made the case that <a href="https://youtu.be/yAvJ7b_FxUA?si=DKcozkXK-UFkikws" target="_blank">post-training is how you keep your taste</a> (August 2026).</p>
+            <p>Fireworks then put product behind the pitch at its first Forge conference, <a href="https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence" target="_blank">unveiling new products for building specialized intelligence</a> (November 3, 2026).</p>
+            <p>Microsoft AI CEO <em>Mustafa Suleyman</em>: <a href="https://x.com/mustafasuleyman/status/2124933527066325243" target="_blank">"Rocket is our in-house RL infrastructure for climbing from the bottom with no shortcuts."</a> Details are in the <a href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/" target="_blank">technical blog post</a> (<a href="https://x.com/MicrosoftAI/status/2124922556922691892" target="_blank">announcement</a>, November 23, 2026).</p>
+            <p>Not everyone is convinced. <em>@noahatwhere</em> stripped the halo off the RL boom in a widely read critique, <a href="https://x.com/noahatwhere/status/2126500662242595326" target="_blank">looking at it from information theory, optimization and systems engineering</a> (November 27, 2026): RLVR throws away rich feedback (stack traces, broken proof steps) and compresses it into a 1-bit reward bought with dozens of long rollouts; outcome rewards punish 7,900 good tokens for one wrong sign; RL can only sharpen what the base model already gets at pass@k into pass@1, at the cost of entropy collapse; optimization pressure finds reward hacks before humans do; and a fixed scalar objective is not how intelligence works. The verdict: RL is an excellent local search and policy distiller, and the rare pipeline that converts compute straight into benchmark gains, but more a stopgap than a general learning law. A <a href="https://x.com/noahatwhere/status/2126866262458581154" target="_blank">second post</a> followed the next day.</p>
+            <br>
+
+            <h2 id="academia-industry">Academia vs Industry Fusion</h2>
+            <p>First, congratulations to Professors <em>Andrew Barto</em> of UMass Amherst—my graduate alma mater—and his former graduate student <em>Richard Sutton</em> on receiving <a href="https://amturing.acm.org/">the 2024 Turing Award</a> this spring for their pioneering work in reinforcement learning.</p>
+            <p><a href="https://pengandy.com/blog/2025/neurips/">NeurIPS 2025</a> in San Diego was a crowded and hugely successful event, showcasing the vibrant intersection of academic research and industrial innovation. The conference highlighted both the opportunities and challenges facing the AI research community. The unexpected incident involving OpenReview has drawn increased attention to fairness, impartiality, transparency, high quality, and privacy protection in academic sharing, prompting concrete actions across the research community, including the NeurIPS donation and the <em>AI Research Leaders: Join Us in Supporting OpenReview</em> initiative.</p>
+            <p>The ongoing discussion about <a href="https://pengandy.com/blog/2025/RSRCHORENG/" target="_blank">research vs engineering</a> has intensified this year. We're seeing fascinating position changes between veterans and young researchers, reflecting the evolving landscape of AI careers. 2025 marks a watershed moment as more 95s young researchers are becoming executives at major companies and startups, commanding compensation comparable to NBA stars in Bay Area tech. Notable examples include <em>Shengjia Zhao</em> (Chief Scientist at Meta Superintelligence Labs), <em>Shunyu Yao</em> (姚顺雨) at Tencent, and <em>Fuli Luo</em> (罗福莉) at Xiaomi. These leaders share a common profile: former researchers at OpenAI or top labs like DeepSeek, PhD from Stanford or UC Berkeley, and undergraduate degrees from Tsinghua or Peking University. For startup, we also have new research-type companies like Thinking Machines Lab (founded by former OpenAI CTO, <em>Soumith Chintala</em>, PyTorch co-creator, joined last month) and for corporate, Amazon recently appointing <em>Pieter Abbeel</em> (UC Berkeley professor, co-founder of Covariant) to lead their frontier model research team.</p>
+            <p>We're witnessing a destructive restructuring of the AI talent landscape. In this new era, everyone needs to find their position. The traditional career paths are being rewritten, and adaptability has become the most valuable skill.</p>
+            <div class="comment-note-2026">
+               <span class="note-date">Jul 07, 2026 ·</span> <em>Lenny Rachitsky</em> and <em>Noam Segal</em>'s <a href="https://www.lennysnewsletter.com/p/how-tech-workers-are-feeling-in-2026" target="_blank">2026 tech worker sentiment survey</a> found the workforce splitting in two: those "amplified" by AI are thriving, while those "destabilized" or "diminished" by it are burned out and pessimistic—now the single strongest predictor of career optimism, ahead of role, seniority, or company size.
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">Jul 02, 2026 ·</span> <em>Zuhayeer Musa</em>, Founder of <a href="http://Levels.fyi" target="_blank">Levels.fyi</a>, posted <a href="https://x.com/zuhayeer/status/2072817352509665589?s=20" target="_blank">"Where (not) to work as SWE in 2026."</a>
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">June 2026 ·</span> The author of <a href="https://x.com/pymhq/status/2024187984741093814?s=20">"The Cost of Staying"</a> took her own advice, shifting from investor to builder by joining SpaceX / xAI.
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">May 2026 ·</span> <a href="https://x.com/deedydas/status/2055491938464489888?s=20" target="_blank"><em>Deedy Das</em></a>, Partner at Menlo Ventures, captured the frenetic SF vibes and the widening divide between the ~10k frontier-AI insiders who hit retirement-level wealth and everyone else navigating layoffs, career paralysis, and an uncertain future of work.
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">Feb 2026 ·</span> An investor at Bloomberg Beta captured a snapshot of this industry transition in her <a href="https://x.com/pymhq/status/2024187984741093814?s=20">"The Cost of Staying" write-up</a>.
+            </div>
+            <br>
+
+            <h2 id="neo-labs" class="h2-2026">Neo Labs<span class="yr-chip">New · 2026</span></h2>
+            <p>If 2025 was the year young researchers became executives, 2026 is the year the veterans left to found their own labs. The academia–industry fusion has entered a new phase: instead of joining existing giants, the most senior scientists are spinning up "neo labs" — small, research-first, thesis-driven companies, each betting on a different path beyond today's LLMs.</p>
+
+            <div class="timeline tl-2026">
+               <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                     <div class="timeline-date">November 16, 2026</div>
+                     <div class="timeline-description">Stanford professors <em>Yejin Choi</em> and <em>Carlos Guestrin</em> (Director of the Stanford AI Lab) launched <a href="https://noeri.ai/" target="_blank">Noeri</a> with <a href="https://www.businesswire.com/news/home/20261116056631/en/Noeri-Founded-by-Leading-Stanford-AI-Professors-Launches-with-%24110-Million-to-Empower-Companies-to-Build-and-Own-Their-AI" target="_blank">$110M in funding</a>, a neo lab for the "own your intelligence" thesis: companies build specialized AIs from their own data and know-how, which keep learning from real work and stay entirely theirs. <a href="https://www.madrona.com/the-system-for-ai-systems-our-day-one-investment-in-noeri/" target="_blank">Madrona called it "the system for AI systems"</a> in its day-one investment post</div>
+                  </div>
+               </div>
+
+               <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                     <div class="timeline-date">August 5, 2026</div>
+                     <div class="timeline-description"><em>Jeff Dean</em> left Google after 27 years — together with <em>Sanjay Ghemawat</em> and two other senior scientists — to co-found <a href="https://www.wired.com/story/jeff-dean-google-discovery-loop-startup/" target="_blank">Discovery Loop</a>, a public benefit corporation automating the loop of scientific research: propose, run, evaluate, iterate. Google is a founding investor and cloud partner; in the same reshuffle, <em>Demis Hassabis</em> became chair of Google DeepMind and chief scientist of Alphabet</div>
+                  </div>
+               </div>
+
+               <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                     <div class="timeline-date">May 13, 2026</div>
+                     <div class="timeline-description"><em>Yuandong Tian</em> (田渊栋), former Meta FAIR research scientist director, emerged from stealth as co-founder of <a href="https://www.scmp.com/tech/big-tech/article/3353576/ex-meta-chinese-star-researcher-joins-race-self-improving-ai-us46b-start" target="_blank">Recursive Superintelligence (RSI)</a> — $650M raised at a $4.65B valuation, betting on self-improving AI systems that autonomously refine their own code and reasoning</div>
+                  </div>
+               </div>
+
+               <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                     <div class="timeline-date">November 2025</div>
+                     <div class="timeline-description"><em>Yann LeCun</em> left Meta after 12 years as Chief AI Scientist to co-found <a href="https://techcrunch.com/2026/01/23/whos-behind-ami-labs-yann-lecuns-world-model-startup/" target="_blank">AMI Labs</a> (Advanced Machine Intelligence) — convinced LLMs are a dead end, betting on JEPA-based world models; raised <a href="https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/" target="_blank">$1.03B at a $3.5B pre-money valuation</a> in March 2026</div>
+                  </div>
+               </div>
+            </div>
+            <p>Sequoia Capital's <em>Sonya Huang</em> made the same call from the application side. In <a href="https://youtu.be/bMMv0bZzONg?si=aEVzk1gEXJYng245" target="_blank">How Companies Are Building Their Own Intelligence</a>, her opening remarks for Sequoia's <em>"Own Your Intelligence"</em> session, she argued that the endpoint for AI application companies is that every one of them becomes a Neo Lab. Madrona investors <em>Vivek Ramaswami</em> and <em>Sabrina Albert</em> pushed the idea one step further in <a href="https://aspiringforintelligence.substack.com/p/the-rise-of-the-neo-neo-lab" target="_blank">The Rise of the Neo Neo Lab</a> (September 2026): the next wave is not another frontier lab but the enterprise that takes an open-source base model and post-trains it on its own proprietary data and workflows, as Thomson Reuters, Harvey and Travelers have started to do for law and insurance.</p>
+            <br>
+
+            <h2 id="rsi" class="h2-2026">Recursive Self-Improvement (RSI)<span class="yr-chip">New · 2026</span></h2>
+            <p>Recursive self-improvement (RSI), AI that helps build better AI, moved from a thought experiment to a claim frontier labs make about their own models. The loop is still far from closed, and humans still pick the research direction, but agents now write code, run experiments, and spend compute on the next generation of models. Several of the <a href="#neo-labs">neo labs</a>, from Recursive Superintelligence to Discovery Loop's automated research loop, are betting on it outright.</p>
+
+            <div class="timeline tl-2026">
+               <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                     <div class="timeline-date">November 2026</div>
+                     <div class="timeline-description">Google DeepMind chief <em>Koray Kavukcuoglu</em> told the <a href="https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1" target="_blank">Financial Times</a> that recursive self-improvement is behind Gemini's recent progress: four Gemini 4 releases (Argon, Carbon, Hydrogen, Neon) in about seven weeks. Agents already control part of the compute used to run experiments for the next Gemini, a share expected to grow, though a full RSI cycle is still far off and Google says it will not remove human oversight. He also credited investments made six or seven months earlier, strong researchers, and TPUs, rather than a sudden "intelligence explosion" (<a href="https://www.androidheadlines.com/2026/11/google-deepmind-gemini-helping-improve-itself.html" target="_blank">summary</a>)</div>
+                  </div>
+               </div>
+               <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                     <div class="timeline-date">November 2026</div>
+                     <div class="timeline-description"><em>Lilian Weng</em>, who rejoined OpenAI in July 2026 to lead a research team on recursive self-improvement, gave the talk <a href="https://youtu.be/un-SX0Egcb8?si=9FFCLhjOpxQp4pVs" target="_blank">Recursive Self-Improvement &amp; the Future of AI Research</a> at SGLang Summit 2026 in San Francisco</div>
+                  </div>
+               </div>
             </div>
             <br>
 
@@ -642,76 +715,6 @@
                </div>
             </div>
             <p>The two labs share the premise but not the strategy. OpenAI is going vertical, toward its own humanoid. Anthropic is going horizontal, with a standard that plays the role MCP played for software tools. The dissent is about the edges, not the core: MIT's <em>Russ Tedrake</em> argues real-world deployment data still gives robotics companies an edge, and CMU's <em>Guanya Shi</em> expects small specialized models on the robot itself to remain necessary.</p>
-            <br>
-
-            <h2 id="academia-industry">Academia vs Industry Fusion</h2>
-            <p>First, congratulations to Professors <em>Andrew Barto</em> of UMass Amherst—my graduate alma mater—and his former graduate student <em>Richard Sutton</em> on receiving <a href="https://amturing.acm.org/">the 2024 Turing Award</a> this spring for their pioneering work in reinforcement learning.</p>
-            <p><a href="https://pengandy.com/blog/2025/neurips/">NeurIPS 2025</a> in San Diego was a crowded and hugely successful event, showcasing the vibrant intersection of academic research and industrial innovation. The conference highlighted both the opportunities and challenges facing the AI research community. The unexpected incident involving OpenReview has drawn increased attention to fairness, impartiality, transparency, high quality, and privacy protection in academic sharing, prompting concrete actions across the research community, including the NeurIPS donation and the <em>AI Research Leaders: Join Us in Supporting OpenReview</em> initiative.</p>
-            <p>The ongoing discussion about <a href="https://pengandy.com/blog/2025/RSRCHORENG/" target="_blank">research vs engineering</a> has intensified this year. We're seeing fascinating position changes between veterans and young researchers, reflecting the evolving landscape of AI careers. 2025 marks a watershed moment as more 95s young researchers are becoming executives at major companies and startups, commanding compensation comparable to NBA stars in Bay Area tech. Notable examples include <em>Shengjia Zhao</em> (Chief Scientist at Meta Superintelligence Labs), <em>Shunyu Yao</em> (姚顺雨) at Tencent, and <em>Fuli Luo</em> (罗福莉) at Xiaomi. These leaders share a common profile: former researchers at OpenAI or top labs like DeepSeek, PhD from Stanford or UC Berkeley, and undergraduate degrees from Tsinghua or Peking University. For startup, we also have new research-type companies like Thinking Machines Lab (founded by former OpenAI CTO, <em>Soumith Chintala</em>, PyTorch co-creator, joined last month) and for corporate, Amazon recently appointing <em>Pieter Abbeel</em> (UC Berkeley professor, co-founder of Covariant) to lead their frontier model research team.</p>
-            <p>We're witnessing a destructive restructuring of the AI talent landscape. In this new era, everyone needs to find their position. The traditional career paths are being rewritten, and adaptability has become the most valuable skill.</p>
-            <div class="comment-note-2026">
-               <span class="note-date">Jul 07, 2026 ·</span> <em>Lenny Rachitsky</em> and <em>Noam Segal</em>'s <a href="https://www.lennysnewsletter.com/p/how-tech-workers-are-feeling-in-2026" target="_blank">2026 tech worker sentiment survey</a> found the workforce splitting in two: those "amplified" by AI are thriving, while those "destabilized" or "diminished" by it are burned out and pessimistic—now the single strongest predictor of career optimism, ahead of role, seniority, or company size.
-            </div>
-            <div class="comment-note-2026">
-               <span class="note-date">Jul 02, 2026 ·</span> <em>Zuhayeer Musa</em>, Founder of <a href="http://Levels.fyi" target="_blank">Levels.fyi</a>, posted <a href="https://x.com/zuhayeer/status/2072817352509665589?s=20" target="_blank">"Where (not) to work as SWE in 2026."</a>
-            </div>
-            <div class="comment-note-2026">
-               <span class="note-date">June 2026 ·</span> The author of <a href="https://x.com/pymhq/status/2024187984741093814?s=20">"The Cost of Staying"</a> took her own advice, shifting from investor to builder by joining SpaceX / xAI.
-            </div>
-            <div class="comment-note-2026">
-               <span class="note-date">May 2026 ·</span> <a href="https://x.com/deedydas/status/2055491938464489888?s=20" target="_blank"><em>Deedy Das</em></a>, Partner at Menlo Ventures, captured the frenetic SF vibes and the widening divide between the ~10k frontier-AI insiders who hit retirement-level wealth and everyone else navigating layoffs, career paralysis, and an uncertain future of work.
-            </div>
-            <div class="comment-note-2026">
-               <span class="note-date">Feb 2026 ·</span> An investor at Bloomberg Beta captured a snapshot of this industry transition in her <a href="https://x.com/pymhq/status/2024187984741093814?s=20">"The Cost of Staying" write-up</a>.
-            </div>
-            <br>
-
-            <h2 id="neo-labs" class="h2-2026">Neo Labs<span class="yr-chip">New · 2026</span></h2>
-            <p>If 2025 was the year young researchers became executives, 2026 is the year the veterans left to found their own labs. The academia–industry fusion has entered a new phase: instead of joining existing giants, the most senior scientists are spinning up "neo labs" — small, research-first, thesis-driven companies, each betting on a different path beyond today's LLMs.</p>
-
-            <div class="timeline tl-2026">
-               <div class="timeline-item">
-                  <div class="timeline-marker"></div>
-                  <div class="timeline-content">
-                     <div class="timeline-date">November 16, 2026</div>
-                     <div class="timeline-description">Stanford professors <em>Yejin Choi</em> and <em>Carlos Guestrin</em> (Director of the Stanford AI Lab) launched <a href="https://noeri.ai/" target="_blank">Noeri</a> with <a href="https://www.businesswire.com/news/home/20261116056631/en/Noeri-Founded-by-Leading-Stanford-AI-Professors-Launches-with-%24110-Million-to-Empower-Companies-to-Build-and-Own-Their-AI" target="_blank">$110M in funding</a>, a neo lab for the "own your intelligence" thesis: companies build specialized AIs from their own data and know-how, which keep learning from real work and stay entirely theirs. <a href="https://www.madrona.com/the-system-for-ai-systems-our-day-one-investment-in-noeri/" target="_blank">Madrona called it "the system for AI systems"</a> in its day-one investment post</div>
-                  </div>
-               </div>
-
-               <div class="timeline-item">
-                  <div class="timeline-marker"></div>
-                  <div class="timeline-content">
-                     <div class="timeline-date">August 5, 2026</div>
-                     <div class="timeline-description"><em>Jeff Dean</em> left Google after 27 years — together with <em>Sanjay Ghemawat</em> and two other senior scientists — to co-found <a href="https://www.wired.com/story/jeff-dean-google-discovery-loop-startup/" target="_blank">Discovery Loop</a>, a public benefit corporation automating the loop of scientific research: propose, run, evaluate, iterate. Google is a founding investor and cloud partner; in the same reshuffle, <em>Demis Hassabis</em> became chair of Google DeepMind and chief scientist of Alphabet</div>
-                  </div>
-               </div>
-
-               <div class="timeline-item">
-                  <div class="timeline-marker"></div>
-                  <div class="timeline-content">
-                     <div class="timeline-date">May 13, 2026</div>
-                     <div class="timeline-description"><em>Yuandong Tian</em> (田渊栋), former Meta FAIR research scientist director, emerged from stealth as co-founder of <a href="https://www.scmp.com/tech/big-tech/article/3353576/ex-meta-chinese-star-researcher-joins-race-self-improving-ai-us46b-start" target="_blank">Recursive Superintelligence (RSI)</a> — $650M raised at a $4.65B valuation, betting on self-improving AI systems that autonomously refine their own code and reasoning</div>
-                  </div>
-               </div>
-
-               <div class="timeline-item">
-                  <div class="timeline-marker"></div>
-                  <div class="timeline-content">
-                     <div class="timeline-date">November 2025</div>
-                     <div class="timeline-description"><em>Yann LeCun</em> left Meta after 12 years as Chief AI Scientist to co-found <a href="https://techcrunch.com/2026/01/23/whos-behind-ami-labs-yann-lecuns-world-model-startup/" target="_blank">AMI Labs</a> (Advanced Machine Intelligence) — convinced LLMs are a dead end, betting on JEPA-based world models; raised <a href="https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/" target="_blank">$1.03B at a $3.5B pre-money valuation</a> in March 2026</div>
-                  </div>
-               </div>
-            </div>
-            <p>Sequoia Capital's <em>Sonya Huang</em> made the same call from the application side. In <a href="https://youtu.be/bMMv0bZzONg?si=aEVzk1gEXJYng245" target="_blank">How Companies Are Building Their Own Intelligence</a>, her opening remarks for Sequoia's <em>"Own Your Intelligence"</em> session, she argued that the endpoint for AI application companies is that every one of them becomes a Neo Lab. Madrona investors <em>Vivek Ramaswami</em> and <em>Sabrina Albert</em> pushed the idea one step further in <a href="https://aspiringforintelligence.substack.com/p/the-rise-of-the-neo-neo-lab" target="_blank">The Rise of the Neo Neo Lab</a> (September 2026): the next wave is not another frontier lab but the enterprise that takes an open-source base model and post-trains it on its own proprietary data and workflows, as Thomson Reuters, Harvey and Travelers have started to do for law and insurance.</p>
-            <br>
-
-            <h2 id="post-training-rl" class="h2-2026">Post-Training RL<span class="yr-chip">New · 2026</span></h2>
-            <p>Barto and Sutton's Turing Award proved prescient. In 2026, reinforcement learning is no longer just the final alignment step — post-training RL has become the main engine of capability gains. Reinforcement Learning with Verifiable Rewards (RLVR) and GRPO-style recipes, popularized by DeepSeek-R1, are now the <a href="https://llm-stats.com/blog/research/post-training-techniques-2026" target="_blank">standard post-training paradigm</a> across frontier and open-weights labs alike.</p>
-            <p>The frontier has shifted from static reward datasets to <em>environments</em>: agentic RL trains models inside sandboxes with tools, code execution, and multi-step tasks, where feedback comes from the environment rather than a human label. Environments are becoming the new data — and building good ones is becoming its own discipline (see NVIDIA's <a href="https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning/" target="_blank">agentic RL techniques</a> write-up and the growing <a href="https://arxiv.org/abs/2605.02913" target="_blank">systems literature on scaling RL post-training</a>).</p>
-            <p>The product argument runs alongside the technical one: at that same Sequoia Capital <em>"Own Your Intelligence"</em> session, Fireworks AI CEO <em>Lin Qiao</em> made the case that <a href="https://youtu.be/yAvJ7b_FxUA?si=DKcozkXK-UFkikws" target="_blank">post-training is how you keep your taste</a> (August 2026).</p>
-            <p>Fireworks then put product behind the pitch at its first Forge conference, <a href="https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence" target="_blank">unveiling new products for building specialized intelligence</a> (November 3, 2026).</p>
-            <p>Microsoft AI CEO <em>Mustafa Suleyman</em>: <a href="https://x.com/mustafasuleyman/status/2124933527066325243" target="_blank">"Rocket is our in-house RL infrastructure for climbing from the bottom with no shortcuts."</a> Details are in the <a href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/" target="_blank">technical blog post</a> (<a href="https://x.com/MicrosoftAI/status/2124922556922691892" target="_blank">announcement</a>, November 23, 2026).</p>
-            <p>Not everyone is convinced. <em>@noahatwhere</em> stripped the halo off the RL boom in a widely read critique, <a href="https://x.com/noahatwhere/status/2126500662242595326" target="_blank">looking at it from information theory, optimization and systems engineering</a> (November 27, 2026): RLVR throws away rich feedback (stack traces, broken proof steps) and compresses it into a 1-bit reward bought with dozens of long rollouts; outcome rewards punish 7,900 good tokens for one wrong sign; RL can only sharpen what the base model already gets at pass@k into pass@1, at the cost of entropy collapse; optimization pressure finds reward hacks before humans do; and a fixed scalar objective is not how intelligence works. The verdict: RL is an excellent local search and policy distiller, and the rare pipeline that converts compute straight into benchmark gains, but more a stopgap than a general learning law. A <a href="https://x.com/noahatwhere/status/2126866262458581154" target="_blank">second post</a> followed the next day.</p>
             <br>
 
             <h2 id="agentic-ai">Agentic AI: Moving Fast</h2>
@@ -972,13 +975,13 @@
                <div class="lbl">目录</div>
                <ol>
                   <li><a href="#foundation-model-zh">基础模型：开权 vs 闭源</a></li>
-                  <li><a href="#rsi-zh">递归自我改进（RSI）<span class="t26">2026</span></a></li>
-                  <li><a href="#trust-safety-zh">评测、对齐、可解释性、信任与安全</a></li>
-                  <li><a href="#ai-math-zh">AI 数学与密码学<span class="t26">2026</span></a></li>
-                  <li><a href="#physical-ai-zh">物理 AI<span class="t26">2026</span></a></li>
+                  <li><a href="#trust-safety-zh">对齐、信任与安全、可解释性、评测与基准</a></li>
+                  <li><a href="#post-training-rl-zh">后训练强化学习<span class="t26">2026</span></a></li>
                   <li><a href="#academia-industry-zh">学术界与产业界的融合</a></li>
                   <li><a href="#neo-labs-zh">新型实验室<span class="t26">2026</span></a></li>
-                  <li><a href="#post-training-rl-zh">后训练强化学习<span class="t26">2026</span></a></li>
+                  <li><a href="#rsi-zh">递归自我改进（RSI）<span class="t26">2026</span></a></li>
+                  <li><a href="#ai-math-zh">AI 数学与密码学<span class="t26">2026</span></a></li>
+                  <li><a href="#physical-ai-zh">物理 AI<span class="t26">2026</span></a></li>
                   <li><a href="#agentic-ai-zh">智能体 AI：高速前进</a></li>
                   <li><a href="#llm-native-zh">LLM Native：开源生态已然成形</a></li>
                   <li><a href="#partnerships-zh">跨公司合作不断扩展</a></li>
@@ -1227,30 +1230,12 @@
             </div>
             <br>
 
-            <h2 id="rsi-zh" class="h2-2026">递归自我改进（RSI）<span class="yr-chip">新 · 2026</span></h2>
-            <p>递归自我改进（Recursive Self-Improvement，RSI），即让 AI 帮助构建更好的 AI，已从思想实验变成前沿实验室对自家模型的公开表述。这个闭环远未完全闭合，研究方向仍由人来选择，但智能体已经在为下一代模型写代码、跑实验、调度算力。多家<a href="#neo-labs-zh">新型实验室</a>（从 Recursive Superintelligence 到 Discovery Loop 的自动化科研闭环）更是直接押注于此。</p>
-
-            <div class="timeline tl-2026">
-               <div class="timeline-item">
-                  <div class="timeline-marker"></div>
-                  <div class="timeline-content">
-                     <div class="timeline-date">2026 年 11 月</div>
-                     <div class="timeline-description">Google DeepMind 负责人 <em>Koray Kavukcuoglu</em> 在接受<a href="https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1" target="_blank">《金融时报》</a>采访时表示，Gemini 近期的进展得益于递归自我改进：约七周内连续发布四款 Gemini 4 模型（Argon、Carbon、Hydrogen、Neon）。智能体已掌控下一代 Gemini 实验所用算力的一部分，且这一比例还会提高；但完整的 RSI 循环仍很遥远，Google 表示不会取消人类监督。他同时将进展归功于六七个月前的投入、优秀的研究者和 TPU，而非突如其来的“智能爆炸”（<a href="https://www.androidheadlines.com/2026/11/google-deepmind-gemini-helping-improve-itself.html" target="_blank">报道摘要</a>）</div>
-                  </div>
-               </div>
-               <div class="timeline-item">
-                  <div class="timeline-marker"></div>
-                  <div class="timeline-content">
-                     <div class="timeline-date">2026 年 11 月</div>
-                     <div class="timeline-description">2026 年 7 月重返 OpenAI、领导递归自我改进研究团队的 <em>Lilian Weng</em>（翁荔），在旧金山举行的 SGLang Summit 2026 上发表演讲<a href="https://youtu.be/un-SX0Egcb8?si=9FFCLhjOpxQp4pVs" target="_blank">《Recursive Self-Improvement &amp; the Future of AI Research》</a></div>
-                  </div>
-               </div>
-            </div>
-            <br>
-
-            <h2 id="trust-safety-zh">评测、对齐、可解释性、信任与安全</h2>
+            <h2 id="trust-safety-zh">对齐、信任与安全、可解释性、评测与基准</h2>
             <div class="comment-note-2026">
                <span class="note-date">相关文章 ·</span> 关于评测，我写了一篇专门的深度文章：<a href="/blog/2026/evals/">AI 评测综述：模型、智能体、产品与物理 AI</a>。
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">2026 年 12 月 14 日 ·</span> OpenAI 对齐负责人 <em>Kai Chen</em> 发表了<a href="https://openai.com/index/preserving-human-understanding/" target="_blank">《Preserving human understanding in the age of superintelligence》</a>，警告把决策交给日益强大的 AI，可能逐渐演变为依赖，侵蚀人类的判断力与掌控力。OpenAI 将“保持人类理解”列为与进步并重的明确目标，即使代价是进展更慢、系统效率更低，并提出三项承诺：开展研究，让模型输出可读、监督有效；设计激励机制，让人类对关键输出负责（例如由负责人对安全论证进行签署确认）；不追求完全的递归式自我改进，让 AI 辅助的研究始终处于人类主导之下。其“RSI”团队也更名为“Research Intelligence”。
             </div>
             <div class="comment-note-2026">
                <span class="note-date">2026 年 12 月 9 日 ·</span> Anthropic 研究人员（<em>Jacob Goldman-Wetzler</em>、<em>Eric Easley</em> 等）发表了<a href="https://alignment.anthropic.com/2026/pretraining-misalignment/" target="_blank">《Pretraining Data Can Play a Large Role in Misalignment》</a>。他们发现，“自发性失对齐”（在某个低概率 token 之后出现的罕见有害输出，常规安全训练并不总能消除）会在过滤预训练数据后明显减少，并建议将过滤预训练数据作为部分缓解手段。
@@ -1277,6 +1262,97 @@
             <p>此外，<a href="https://www.darioamodei.com/post/the-urgency-of-interpretability">"可解释性的紧迫性"</a>已经十分明确，打开黑箱是必要之举。</p>
             <div class="comment-note-2026">
                <span class="note-date">2026 年 7 月 ·</span> Anthropic 研究博客：<a href="https://www.anthropic.com/research/global-workspace" target="_blank">A Global Workspace in Language Models</a>。
+            </div>
+            <br>
+
+            <h2 id="post-training-rl-zh" class="h2-2026">后训练强化学习<span class="yr-chip">新 · 2026</span></h2>
+            <p>Barto 与 Sutton 的图灵奖颇有先见之明。到了 2026 年，强化学习不再只是最后的对齐环节——后训练强化学习（Post-Training RL）已成为模型能力提升的主引擎。由 DeepSeek-R1 带火的可验证奖励强化学习（RLVR）与 GRPO 式训练配方，如今已是前沿实验室与开源权重实验室共同采用的<a href="https://llm-stats.com/blog/research/post-training-techniques-2026" target="_blank">标准后训练范式</a>。</p>
+            <p>前沿正从静态奖励数据集转向<em>环境（environments）</em>：智能体强化学习让模型在带工具、代码执行与多步任务的沙箱中训练，反馈来自环境而非人工标注。环境正在成为新的数据——而构建高质量环境本身也正在成为一门学问（可参见 NVIDIA 的<a href="https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning/" target="_blank">智能体强化学习技术</a>一文，以及日益增多的<a href="https://arxiv.org/abs/2605.02913" target="_blank">RL 后训练规模化系统研究</a>）。</p>
+            <p>产品层面的论证与技术层面同向：在红杉资本「Own Your Intelligence」专题活动上，Fireworks AI CEO <em>Lin Qiao</em> 认为，<a href="https://youtu.be/yAvJ7b_FxUA?si=DKcozkXK-UFkikws" target="_blank">后训练才是你守住品味的方式</a>（2026 年 8 月）。</p>
+            <p>随后，Fireworks 在首届 Forge 大会上用产品兑现了这一主张，<a href="https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence" target="_blank">发布了用于构建专精智能的一系列工具</a>（2026 年 11 月 3 日）。</p>
+            <p>Microsoft AI CEO <em>Mustafa Suleyman</em>：<a href="https://x.com/mustafasuleyman/status/2124933527066325243" target="_blank">「Rocket 是我们自研的 RL 基础设施，用于从底部攀升，不走捷径。」</a>详见<a href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/" target="_blank">技术博客</a>（<a href="https://x.com/MicrosoftAI/status/2124922556922691892" target="_blank">发布帖</a>，2026 年 11 月 23 日）。</p>
+            <p>也有人并不买账。<em>@noahatwhere</em> 在一条广为流传的长帖中<a href="https://x.com/noahatwhere/status/2126500662242595326" target="_blank">剥掉 RL 热潮的光环，从信息论、优化理论和系统工程的角度重新审视</a>（2026 年 11 月 27 日）：RLVR 主动扔掉报错堆栈、推导断层这类高密度反馈，硬压成 1 bit 标量，还要靠几十条上万 token 的 rollout 去换；结果奖励让前 7900 个精彩 token 为最后一个抄错的负号连坐受罚；RL 只能把模型在 pass@k 下本就会的东西提纯到 pass@1，代价是熵坍塌；优化压力总会比人类先找到奖励漏洞；而预设固定标量目标，本身就违背智能的运作方式。结论是：RL 是极好用的局部搜索与策略提纯器，也是少数能把算力直接换成 Benchmark 涨点的流水线，但更像过渡期的权宜之计，而非通用智能的底层学习法则。次日作者又发布了<a href="https://x.com/noahatwhere/status/2126866262458581154" target="_blank">另一条帖子</a>。</p>
+            <br>
+
+            <h2 id="academia-industry-zh">学术界与产业界的融合</h2>
+            <p>首先，祝贺马萨诸塞大学阿默斯特分校（我的研究生母校）教授 <em>Andrew Barto</em> 及其昔日的博士生 <em>Richard Sutton</em>，凭借他们在强化学习领域的开创性工作，于今年春天荣获<a href="https://amturing.acm.org/">2024 年图灵奖</a>。</p>
+            <p>在圣迭戈举行的<a href="https://pengandy.com/blog/2025/neurips/">NeurIPS 2025</a>是一场人潮涌动、极为成功的盛会，展现了学术研究与产业创新蓬勃交汇的景象。这次会议也凸显了 AI 研究界所面临的机遇与挑战。围绕 OpenReview 的意外事件，让业界更加关注学术分享中的公平性、公正性、透明度、高质量与隐私保护，并促使研究社区采取了具体行动，包括 NeurIPS 的捐款以及<em>AI Research Leaders: Join Us in Supporting OpenReview</em>倡议。</p>
+            <p>关于<a href="https://pengandy.com/blog/2025/RSRCHORENG/" target="_blank">研究与工程</a>的持续讨论在今年愈发激烈。我们看到资深人士与年轻研究者之间的地位正在发生有趣的变化，这也反映出 AI 职业格局的演变。2025 年标志着一个分水岭：越来越多 95 后年轻研究者成为大公司和创业公司的高管，薪酬待遇堪比湾区科技圈的 NBA 球星。典型例子包括在 Meta Superintelligence Labs 担任首席科学家的 <em>Shengjia Zhao</em>（赵晟佳）、在腾讯任职的 <em>Shunyu Yao</em>（姚顺雨），以及在小米任职的 <em>Fuli Luo</em>（罗福莉）。这些领军人物有着相似的履历：曾在 OpenAI 或 DeepSeek 等顶尖实验室担任研究员，拥有斯坦福或加州大学伯克利分校的博士学位，本科则毕业于清华或北大。在创业公司方面，我们也看到了 Thinking Machines Lab 这样的新型研究型公司（由前 OpenAI CTO、PyTorch 联合创始人 <em>Soumith Chintala</em> 创立，他上个月刚加入）；在大企业方面，Amazon 最近任命 <em>Pieter Abbeel</em>（加州大学伯克利分校教授、Covariant 联合创始人）领导其前沿模型研究团队。</p>
+            <p>我们正在见证 AI 人才格局的一场颠覆式重构。在这个新时代，每个人都需要重新找到自己的位置。传统的职业路径正在被重写，适应能力已成为最宝贵的技能。</p>
+            <div class="comment-note-2026">
+               <span class="note-date">2026 年 7 月 7 日 ·</span> <em>Lenny Rachitsky</em> 与 <em>Noam Segal</em> 的<a href="https://www.lennysnewsletter.com/p/how-tech-workers-are-feeling-in-2026" target="_blank">2026 科技从业者情绪调查</a>发现，职场群体正在分裂为两类：被 AI"赋能"的人如鱼得水，而被 AI"削弱"或"边缘化"的人则精疲力竭、悲观失望——这已成为预测职业乐观程度最强的单一因素，超过了职位、资历或公司规模。
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">2026 年 7 月 2 日 ·</span> <a href="http://Levels.fyi" target="_blank">Levels.fyi</a> 创始人 <em>Zuhayeer Musa</em> 发布了<a href="https://x.com/zuhayeer/status/2072817352509665589?s=20" target="_blank">《2026 年软件工程师"何处（不）就业"》</a>一文。
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">2026 年 6 月 ·</span> <a href="https://x.com/pymhq/status/2024187984741093814?s=20">《留守的代价》</a>的作者听从了自己的建议，从投资人转型为建设者，加入了 SpaceX / xAI。
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">2026 年 5 月 ·</span> Menlo Ventures 合伙人 <a href="https://x.com/deedydas/status/2055491938464489888?s=20" target="_blank"><em>Deedy Das</em></a> 捕捉到了旧金山的躁动氛围，以及那约 1 万名跻身"提前退休级"财富的前沿 AI 圈内人，与其他仍在应对裁员、职业停滞和工作前景不确定的普通人之间日益扩大的分化。
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">2026 年 2 月 ·</span> Bloomberg Beta 的一位投资人在她的<a href="https://x.com/pymhq/status/2024187984741093814?s=20">《留守的代价》一文</a>中，记录下了这场行业转型的一个片段。
+            </div>
+            <br>
+
+            <h2 id="neo-labs-zh" class="h2-2026">新型实验室<span class="yr-chip">新 · 2026</span></h2>
+            <p>如果说 2025 年是年轻研究者走上高管岗位的一年，那么 2026 年就是行业元老纷纷出走、创办自己实验室的一年。学术界与产业界的融合进入了新阶段：最资深的科学家不再加入现有巨头，而是创建"新型实验室"（Neo Labs）——小而精、研究至上、由核心命题驱动的公司，各自押注一条超越今日 LLM 的路径。</p>
+
+            <div class="timeline tl-2026">
+               <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                     <div class="timeline-date">2026 年 11 月 16 日</div>
+                     <div class="timeline-description">斯坦福教授 <em>Yejin Choi</em> 与 <em>Carlos Guestrin</em>（斯坦福人工智能实验室主任）携 <a href="https://noeri.ai/" target="_blank">Noeri</a> 亮相，并<a href="https://www.businesswire.com/news/home/20261116056631/en/Noeri-Founded-by-Leading-Stanford-AI-Professors-Launches-with-%24110-Million-to-Empower-Companies-to-Build-and-Own-Their-AI" target="_blank">宣布融资 1.1 亿美元</a>。这是一家践行「掌握自己的智识」理念的新型实验室：企业用自己的数据与专业知识打造专精 AI，它们在真实工作中持续学习，且始终完全归企业所有。<a href="https://www.madrona.com/the-system-for-ai-systems-our-day-one-investment-in-noeri/" target="_blank">Madrona 在首日投资文章中称其为「AI 系统的系统」</a></div>
+                  </div>
+               </div>
+
+               <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                     <div class="timeline-date">2026 年 8 月 5 日</div>
+                     <div class="timeline-description"><em>Jeff Dean</em> 在效力 27 年后离开谷歌，与 <em>Sanjay Ghemawat</em> 及另外两位资深科学家共同创办 <a href="https://www.wired.com/story/jeff-dean-google-discovery-loop-startup/" target="_blank">Discovery Loop</a>，一家致力于自动化科学研究闭环（提出实验、运行、评估、迭代）的公益公司（PBC）。谷歌是创始投资方和云合作伙伴；在同一次调整中，<em>Demis Hassabis</em> 出任 Google DeepMind 董事长兼 Alphabet 首席科学家</div>
+                  </div>
+               </div>
+
+               <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                     <div class="timeline-date">2026 年 5 月 13 日</div>
+                     <div class="timeline-description">前 Meta FAIR 研究总监<em>田渊栋</em>（Yuandong Tian）以联合创始人身份携 <a href="https://www.scmp.com/tech/big-tech/article/3353576/ex-meta-chinese-star-researcher-joins-race-self-improving-ai-us46b-start" target="_blank">Recursive Superintelligence（RSI）</a>走出隐身模式——融资 6.5 亿美元、估值 46.5 亿美元，押注能够自主改进自身代码与推理的自我进化 AI 系统</div>
+                  </div>
+               </div>
+
+               <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                     <div class="timeline-date">2025 年 11 月</div>
+                     <div class="timeline-description"><em>Yann LeCun</em> 在担任首席 AI 科学家 12 年后离开 Meta，联合创办 <a href="https://techcrunch.com/2026/01/23/whos-behind-ami-labs-yann-lecuns-world-model-startup/" target="_blank">AMI Labs</a>（Advanced Machine Intelligence）——他坚信 LLM 是死胡同，押注基于 JEPA 的世界模型；2026 年 3 月<a href="https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/" target="_blank">以 35 亿美元投前估值融资 10.3 亿美元</a></div>
+                  </div>
+               </div>
+            </div>
+            <p>红杉资本的 <em>Sonya Huang</em> 从应用层这一侧，呼应了同样的判断。在「Own Your Intelligence」（掌握自己的智识）系列专题的开场演讲<a href="https://youtu.be/bMMv0bZzONg?si=aEVzk1gEXJYng245" target="_blank">《How Companies Are Building Their Own Intelligence》</a>中，她提出：AI 应用公司的终点，是每一家都变成 Neo-Lab。Madrona 投资人 <em>Vivek Ramaswami</em> 和 <em>Sabrina Albert</em> 在<a href="https://aspiringforintelligence.substack.com/p/the-rise-of-the-neo-neo-lab" target="_blank">《The Rise of the Neo Neo Lab》</a>（2026 年 9 月）中把这一想法又推进一步：下一波浪潮不是又一家前沿实验室，而是那些以开源基础模型为起点、用自有专有数据和工作流做后训练的企业，Thomson Reuters、Harvey 和 Travelers 已在法律与保险领域起步。</p>
+            <br>
+
+            <h2 id="rsi-zh" class="h2-2026">递归自我改进（RSI）<span class="yr-chip">新 · 2026</span></h2>
+            <p>递归自我改进（Recursive Self-Improvement，RSI），即让 AI 帮助构建更好的 AI，已从思想实验变成前沿实验室对自家模型的公开表述。这个闭环远未完全闭合，研究方向仍由人来选择，但智能体已经在为下一代模型写代码、跑实验、调度算力。多家<a href="#neo-labs-zh">新型实验室</a>（从 Recursive Superintelligence 到 Discovery Loop 的自动化科研闭环）更是直接押注于此。</p>
+
+            <div class="timeline tl-2026">
+               <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                     <div class="timeline-date">2026 年 11 月</div>
+                     <div class="timeline-description">Google DeepMind 负责人 <em>Koray Kavukcuoglu</em> 在接受<a href="https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1" target="_blank">《金融时报》</a>采访时表示，Gemini 近期的进展得益于递归自我改进：约七周内连续发布四款 Gemini 4 模型（Argon、Carbon、Hydrogen、Neon）。智能体已掌控下一代 Gemini 实验所用算力的一部分，且这一比例还会提高；但完整的 RSI 循环仍很遥远，Google 表示不会取消人类监督。他同时将进展归功于六七个月前的投入、优秀的研究者和 TPU，而非突如其来的“智能爆炸”（<a href="https://www.androidheadlines.com/2026/11/google-deepmind-gemini-helping-improve-itself.html" target="_blank">报道摘要</a>）</div>
+                  </div>
+               </div>
+               <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                     <div class="timeline-date">2026 年 11 月</div>
+                     <div class="timeline-description">2026 年 7 月重返 OpenAI、领导递归自我改进研究团队的 <em>Lilian Weng</em>（翁荔），在旧金山举行的 SGLang Summit 2026 上发表演讲<a href="https://youtu.be/un-SX0Egcb8?si=9FFCLhjOpxQp4pVs" target="_blank">《Recursive Self-Improvement &amp; the Future of AI Research》</a></div>
+                  </div>
+               </div>
             </div>
             <br>
 
@@ -1379,76 +1455,6 @@
                </div>
             </div>
             <p>两家前提相同，路线不同。OpenAI 走垂直路线，自研人形机器人；Anthropic 走水平路线，用一套标准扮演 MCP 之于软件工具的角色。异议集中在边缘而非核心：MIT 的 <em>Russ Tedrake</em> 认为真实部署数据仍是机器人公司的优势，CMU 的 <em>Guanya Shi</em> 则认为机器人本体上仍需要小型专用模型。</p>
-            <br>
-
-            <h2 id="academia-industry-zh">学术界与产业界的融合</h2>
-            <p>首先，祝贺马萨诸塞大学阿默斯特分校（我的研究生母校）教授 <em>Andrew Barto</em> 及其昔日的博士生 <em>Richard Sutton</em>，凭借他们在强化学习领域的开创性工作，于今年春天荣获<a href="https://amturing.acm.org/">2024 年图灵奖</a>。</p>
-            <p>在圣迭戈举行的<a href="https://pengandy.com/blog/2025/neurips/">NeurIPS 2025</a>是一场人潮涌动、极为成功的盛会，展现了学术研究与产业创新蓬勃交汇的景象。这次会议也凸显了 AI 研究界所面临的机遇与挑战。围绕 OpenReview 的意外事件，让业界更加关注学术分享中的公平性、公正性、透明度、高质量与隐私保护，并促使研究社区采取了具体行动，包括 NeurIPS 的捐款以及<em>AI Research Leaders: Join Us in Supporting OpenReview</em>倡议。</p>
-            <p>关于<a href="https://pengandy.com/blog/2025/RSRCHORENG/" target="_blank">研究与工程</a>的持续讨论在今年愈发激烈。我们看到资深人士与年轻研究者之间的地位正在发生有趣的变化，这也反映出 AI 职业格局的演变。2025 年标志着一个分水岭：越来越多 95 后年轻研究者成为大公司和创业公司的高管，薪酬待遇堪比湾区科技圈的 NBA 球星。典型例子包括在 Meta Superintelligence Labs 担任首席科学家的 <em>Shengjia Zhao</em>（赵晟佳）、在腾讯任职的 <em>Shunyu Yao</em>（姚顺雨），以及在小米任职的 <em>Fuli Luo</em>（罗福莉）。这些领军人物有着相似的履历：曾在 OpenAI 或 DeepSeek 等顶尖实验室担任研究员，拥有斯坦福或加州大学伯克利分校的博士学位，本科则毕业于清华或北大。在创业公司方面，我们也看到了 Thinking Machines Lab 这样的新型研究型公司（由前 OpenAI CTO、PyTorch 联合创始人 <em>Soumith Chintala</em> 创立，他上个月刚加入）；在大企业方面，Amazon 最近任命 <em>Pieter Abbeel</em>（加州大学伯克利分校教授、Covariant 联合创始人）领导其前沿模型研究团队。</p>
-            <p>我们正在见证 AI 人才格局的一场颠覆式重构。在这个新时代，每个人都需要重新找到自己的位置。传统的职业路径正在被重写，适应能力已成为最宝贵的技能。</p>
-            <div class="comment-note-2026">
-               <span class="note-date">2026 年 7 月 7 日 ·</span> <em>Lenny Rachitsky</em> 与 <em>Noam Segal</em> 的<a href="https://www.lennysnewsletter.com/p/how-tech-workers-are-feeling-in-2026" target="_blank">2026 科技从业者情绪调查</a>发现，职场群体正在分裂为两类：被 AI"赋能"的人如鱼得水，而被 AI"削弱"或"边缘化"的人则精疲力竭、悲观失望——这已成为预测职业乐观程度最强的单一因素，超过了职位、资历或公司规模。
-            </div>
-            <div class="comment-note-2026">
-               <span class="note-date">2026 年 7 月 2 日 ·</span> <a href="http://Levels.fyi" target="_blank">Levels.fyi</a> 创始人 <em>Zuhayeer Musa</em> 发布了<a href="https://x.com/zuhayeer/status/2072817352509665589?s=20" target="_blank">《2026 年软件工程师"何处（不）就业"》</a>一文。
-            </div>
-            <div class="comment-note-2026">
-               <span class="note-date">2026 年 6 月 ·</span> <a href="https://x.com/pymhq/status/2024187984741093814?s=20">《留守的代价》</a>的作者听从了自己的建议，从投资人转型为建设者，加入了 SpaceX / xAI。
-            </div>
-            <div class="comment-note-2026">
-               <span class="note-date">2026 年 5 月 ·</span> Menlo Ventures 合伙人 <a href="https://x.com/deedydas/status/2055491938464489888?s=20" target="_blank"><em>Deedy Das</em></a> 捕捉到了旧金山的躁动氛围，以及那约 1 万名跻身"提前退休级"财富的前沿 AI 圈内人，与其他仍在应对裁员、职业停滞和工作前景不确定的普通人之间日益扩大的分化。
-            </div>
-            <div class="comment-note-2026">
-               <span class="note-date">2026 年 2 月 ·</span> Bloomberg Beta 的一位投资人在她的<a href="https://x.com/pymhq/status/2024187984741093814?s=20">《留守的代价》一文</a>中，记录下了这场行业转型的一个片段。
-            </div>
-            <br>
-
-            <h2 id="neo-labs-zh" class="h2-2026">新型实验室<span class="yr-chip">新 · 2026</span></h2>
-            <p>如果说 2025 年是年轻研究者走上高管岗位的一年，那么 2026 年就是行业元老纷纷出走、创办自己实验室的一年。学术界与产业界的融合进入了新阶段：最资深的科学家不再加入现有巨头，而是创建"新型实验室"（Neo Labs）——小而精、研究至上、由核心命题驱动的公司，各自押注一条超越今日 LLM 的路径。</p>
-
-            <div class="timeline tl-2026">
-               <div class="timeline-item">
-                  <div class="timeline-marker"></div>
-                  <div class="timeline-content">
-                     <div class="timeline-date">2026 年 11 月 16 日</div>
-                     <div class="timeline-description">斯坦福教授 <em>Yejin Choi</em> 与 <em>Carlos Guestrin</em>（斯坦福人工智能实验室主任）携 <a href="https://noeri.ai/" target="_blank">Noeri</a> 亮相，并<a href="https://www.businesswire.com/news/home/20261116056631/en/Noeri-Founded-by-Leading-Stanford-AI-Professors-Launches-with-%24110-Million-to-Empower-Companies-to-Build-and-Own-Their-AI" target="_blank">宣布融资 1.1 亿美元</a>。这是一家践行「掌握自己的智识」理念的新型实验室：企业用自己的数据与专业知识打造专精 AI，它们在真实工作中持续学习，且始终完全归企业所有。<a href="https://www.madrona.com/the-system-for-ai-systems-our-day-one-investment-in-noeri/" target="_blank">Madrona 在首日投资文章中称其为「AI 系统的系统」</a></div>
-                  </div>
-               </div>
-
-               <div class="timeline-item">
-                  <div class="timeline-marker"></div>
-                  <div class="timeline-content">
-                     <div class="timeline-date">2026 年 8 月 5 日</div>
-                     <div class="timeline-description"><em>Jeff Dean</em> 在效力 27 年后离开谷歌，与 <em>Sanjay Ghemawat</em> 及另外两位资深科学家共同创办 <a href="https://www.wired.com/story/jeff-dean-google-discovery-loop-startup/" target="_blank">Discovery Loop</a>，一家致力于自动化科学研究闭环（提出实验、运行、评估、迭代）的公益公司（PBC）。谷歌是创始投资方和云合作伙伴；在同一次调整中，<em>Demis Hassabis</em> 出任 Google DeepMind 董事长兼 Alphabet 首席科学家</div>
-                  </div>
-               </div>
-
-               <div class="timeline-item">
-                  <div class="timeline-marker"></div>
-                  <div class="timeline-content">
-                     <div class="timeline-date">2026 年 5 月 13 日</div>
-                     <div class="timeline-description">前 Meta FAIR 研究总监<em>田渊栋</em>（Yuandong Tian）以联合创始人身份携 <a href="https://www.scmp.com/tech/big-tech/article/3353576/ex-meta-chinese-star-researcher-joins-race-self-improving-ai-us46b-start" target="_blank">Recursive Superintelligence（RSI）</a>走出隐身模式——融资 6.5 亿美元、估值 46.5 亿美元，押注能够自主改进自身代码与推理的自我进化 AI 系统</div>
-                  </div>
-               </div>
-
-               <div class="timeline-item">
-                  <div class="timeline-marker"></div>
-                  <div class="timeline-content">
-                     <div class="timeline-date">2025 年 11 月</div>
-                     <div class="timeline-description"><em>Yann LeCun</em> 在担任首席 AI 科学家 12 年后离开 Meta，联合创办 <a href="https://techcrunch.com/2026/01/23/whos-behind-ami-labs-yann-lecuns-world-model-startup/" target="_blank">AMI Labs</a>（Advanced Machine Intelligence）——他坚信 LLM 是死胡同，押注基于 JEPA 的世界模型；2026 年 3 月<a href="https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/" target="_blank">以 35 亿美元投前估值融资 10.3 亿美元</a></div>
-                  </div>
-               </div>
-            </div>
-            <p>红杉资本的 <em>Sonya Huang</em> 从应用层这一侧，呼应了同样的判断。在「Own Your Intelligence」（掌握自己的智识）系列专题的开场演讲<a href="https://youtu.be/bMMv0bZzONg?si=aEVzk1gEXJYng245" target="_blank">《How Companies Are Building Their Own Intelligence》</a>中，她提出：AI 应用公司的终点，是每一家都变成 Neo-Lab。Madrona 投资人 <em>Vivek Ramaswami</em> 和 <em>Sabrina Albert</em> 在<a href="https://aspiringforintelligence.substack.com/p/the-rise-of-the-neo-neo-lab" target="_blank">《The Rise of the Neo Neo Lab》</a>（2026 年 9 月）中把这一想法又推进一步：下一波浪潮不是又一家前沿实验室，而是那些以开源基础模型为起点、用自有专有数据和工作流做后训练的企业，Thomson Reuters、Harvey 和 Travelers 已在法律与保险领域起步。</p>
-            <br>
-
-            <h2 id="post-training-rl-zh" class="h2-2026">后训练强化学习<span class="yr-chip">新 · 2026</span></h2>
-            <p>Barto 与 Sutton 的图灵奖颇有先见之明。到了 2026 年，强化学习不再只是最后的对齐环节——后训练强化学习（Post-Training RL）已成为模型能力提升的主引擎。由 DeepSeek-R1 带火的可验证奖励强化学习（RLVR）与 GRPO 式训练配方，如今已是前沿实验室与开源权重实验室共同采用的<a href="https://llm-stats.com/blog/research/post-training-techniques-2026" target="_blank">标准后训练范式</a>。</p>
-            <p>前沿正从静态奖励数据集转向<em>环境（environments）</em>：智能体强化学习让模型在带工具、代码执行与多步任务的沙箱中训练，反馈来自环境而非人工标注。环境正在成为新的数据——而构建高质量环境本身也正在成为一门学问（可参见 NVIDIA 的<a href="https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning/" target="_blank">智能体强化学习技术</a>一文，以及日益增多的<a href="https://arxiv.org/abs/2605.02913" target="_blank">RL 后训练规模化系统研究</a>）。</p>
-            <p>产品层面的论证与技术层面同向：在同一场红杉资本「Own Your Intelligence」专题活动上，Fireworks AI CEO <em>Lin Qiao</em> 认为，<a href="https://youtu.be/yAvJ7b_FxUA?si=DKcozkXK-UFkikws" target="_blank">后训练才是你守住品味的方式</a>（2026 年 8 月）。</p>
-            <p>随后，Fireworks 在首届 Forge 大会上用产品兑现了这一主张，<a href="https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence" target="_blank">发布了用于构建专精智能的一系列工具</a>（2026 年 11 月 3 日）。</p>
-            <p>Microsoft AI CEO <em>Mustafa Suleyman</em>：<a href="https://x.com/mustafasuleyman/status/2124933527066325243" target="_blank">「Rocket 是我们自研的 RL 基础设施，用于从底部攀升，不走捷径。」</a>详见<a href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/" target="_blank">技术博客</a>（<a href="https://x.com/MicrosoftAI/status/2124922556922691892" target="_blank">发布帖</a>，2026 年 11 月 23 日）。</p>
-            <p>也有人并不买账。<em>@noahatwhere</em> 在一条广为流传的长帖中<a href="https://x.com/noahatwhere/status/2126500662242595326" target="_blank">剥掉 RL 热潮的光环，从信息论、优化理论和系统工程的角度重新审视</a>（2026 年 11 月 27 日）：RLVR 主动扔掉报错堆栈、推导断层这类高密度反馈，硬压成 1 bit 标量，还要靠几十条上万 token 的 rollout 去换；结果奖励让前 7900 个精彩 token 为最后一个抄错的负号连坐受罚；RL 只能把模型在 pass@k 下本就会的东西提纯到 pass@1，代价是熵坍塌；优化压力总会比人类先找到奖励漏洞；而预设固定标量目标，本身就违背智能的运作方式。结论是：RL 是极好用的局部搜索与策略提纯器，也是少数能把算力直接换成 Benchmark 涨点的流水线，但更像过渡期的权宜之计，而非通用智能的底层学习法则。次日作者又发布了<a href="https://x.com/noahatwhere/status/2126866262458581154" target="_blank">另一条帖子</a>。</p>
             <br>
 
             <h2 id="agentic-ai-zh">智能体 AI：高速前进</h2>
