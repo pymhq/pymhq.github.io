@@ -857,7 +857,7 @@ HAND_BUILT = [
                "of the Coffee collection."),
         # No number, by choice: the wall keeps growing, and a tally would
         # need editing with every new cup.
-        count_en="Latte art · one wall", count_zh="拉花 · 一整面墙",
+        count_en="Countless cups · one wall", count_zh="无数杯 · 一整面墙",
         blurb_en="Latte art on marble, wood and black tables: hearts and "
                  "rosettas in paper, glass and porcelain, with matcha, hot "
                  "chocolate and egg coffee among them. A Victrola cup, a La "
