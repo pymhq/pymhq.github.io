@@ -840,8 +840,9 @@ COLLECTIONS = [
 # occasions: it carries its own stylesheet, its own staggered reveal and a
 # square grid used nowhere else on the site, so driving it from an occasion
 # table would mean teaching PAGE_TEMPLATE a layout that exists exactly once.
-# Only the rack row lives here, and the tally is still counted off the page
-# rather than typed, so the hub cannot claim a number the wall does not hold.
+# Only the rack row lives here. The row states no cup count: the wall grows
+# one tile at a time, and a number would need restating with every cup.
+# wall_count() still reads the page, as a guard that the wall has tiles.
 # ------------------------------------------------------------------
 HAND_BUILT = [
     dict(
@@ -854,9 +855,9 @@ HAND_BUILT = [
         cover=("rose-petals-heart.jpg",
                "Heart latte art with rose petals on grey marble, cover frame "
                "of the Coffee collection."),
-        # Cups, not frames and not occasions: the wall is one subject counted
-        # by the mug, and there is no occasion table behind it to total.
-        count_en="{n} cups · one wall", count_zh="{n} 杯 · 一整面墙",
+        # No number, by choice: the wall keeps growing, and a tally would
+        # need editing with every new cup.
+        count_en="Latte art · one wall", count_zh="拉花 · 一整面墙",
         blurb_en="Latte art on marble, wood and black tables: hearts and "
                  "rosettas in paper, glass and porcelain, with matcha, hot "
                  "chocolate and egg coffee among them. A Victrola cup, a La "
@@ -1115,9 +1116,8 @@ def totals(occasions):
 def wall_count(slug: str) -> int:
     """Tiles on a hand-built collection page, counted off the page itself.
 
-    The wall's own markup is the only source of truth for how many cups are on
-    it, so the hub's tally is read from there rather than restated here. Swap a
-    tile and the number does not move; add one and it does.
+    The hub no longer prints this number; it is kept as a guard, so a change
+    to the tile markup that leaves the wall empty fails the build loudly.
     """
     page = ROOT / "photos" / slug / "index.html"
     if not page.exists():
