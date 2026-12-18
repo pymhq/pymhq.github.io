@@ -192,6 +192,31 @@ INLINE_GLYPHS["storefront"] = '''<g class="rt-doodle" stroke-width="1.3">
 <path fill="#e8dfc8" stroke-width="1.1" d="M -8.5 0.5 L -3.5 0.5 L -3.5 5 L -8.5 5 Z"/>
 <path fill="#e8dfc8" stroke-width="1.1" d="M 3.5 0.5 L 8.5 0.5 L 8.5 5 L 3.5 5 Z"/>
 <path fill="#4a3f2c" stroke-width="1.1" d="M -2 9 L -2 0.5 L 2 0.5 L 2 9 Z"/></g>'''
+# Two for the Seattle sheet only. Edith Macefield's house in Ballard: the small
+# bungalow she would not sell, which the shopping block was built around, and
+# which people tied balloons to after the film Up. A gabled cottage with a
+# bunch of balloons on strings from the chimney, in the chart's own colours.
+INLINE_GLYPHS["balloonhouse"] = '''<g class="rt-doodle" stroke-width="1.1">
+<path fill="none" stroke-width="0.6" d="M 5 -9 L -2.4 -17 M 5 -9 L 2 -19.6 M 5 -9 L 6.4 -18.6 M 5 -9 L 10.6 -16.4"/>
+<circle cx="-2.6" cy="-19.4" r="2.6" fill="#b3542e"/>
+<circle cx="2" cy="-22.2" r="2.6" fill="#3f9fd6"/>
+<circle cx="6.6" cy="-21" r="2.6" fill="#ffc24d"/>
+<circle cx="10.8" cy="-18.6" r="2.4" fill="#96688f"/>
+<path fill="#b3542e" d="M 3.6 -5 L 3.6 -9.4 L 6.4 -9.4 L 6.4 -3 Z"/>
+<path fill="#5b7f95" d="M -11 -1.6 L -1.6 -9.6 L 8 -1.6 Z"/>
+<path fill="#f7f1e0" d="M -9 -1.6 L 6 -1.6 L 6 8 L -9 8 Z"/>
+<path fill="#c9885a" stroke-width="1" d="M -3.4 8 L -3.4 2.4 L 0.4 2.4 L 0.4 8 Z"/>
+<path fill="#e8dfc8" stroke-width="1" d="M -7.6 1 L -4.8 1 L -4.8 4 L -7.6 4 Z M 1.8 1 L 4.6 1 L 4.6 4 L 1.8 4 Z"/>
+<path fill="none" d="M -13 8 H 10"/></g>'''
+# Spinnaker Chocolate on Stone Way: the founder's hot chocolate, a dark
+# stoneware mug on a cream saucer with a square of chocolate leaning on it.
+INLINE_GLYPHS["cocoa"] = '''<g class="rt-doodle" stroke-width="1.1">
+<path fill="#e8dfc8" d="M -11 7.4 Q 0 11.4 11 7.4 Q 0 4.6 -11 7.4 Z"/>
+<path fill="#5a4632" d="M -11.2 6.6 L -9.4 -0.4 L -5.6 0.4 L -7.2 7.4 Z"/>
+<path fill="none" stroke-width="1.8" d="M 6.6 -2.4 Q 11.6 -2.4 11.6 1.2 Q 11.6 4.6 6.6 4.6"/>
+<path fill="#5a636c" d="M -6.6 -4.6 L -6.6 6 Q -6.6 8 -4.6 8 L 4.6 8 Q 6.6 8 6.6 6 L 6.6 -4.6 Z"/>
+<path fill="#c9885a" stroke-width="1" d="M -6.6 -4.6 Q 0 -7.4 6.6 -4.6 Q 0 -1.8 -6.6 -4.6 Z"/>
+<path fill="none" stroke-width="0.8" d="M -1.8 -8 Q -3.2 -10.4 -1.8 -12.8 M 2 -8 Q 3.4 -10.4 2 -12.8"/></g>'''
 INLINE_GLYPHS["glacier_peak"] = INLINE_GLYPHS["cone"]
 INLINE_GLYPHS["rainier"] = INLINE_GLYPHS["cone"]
 INLINE_GLYPHS["orca-pod"] = INLINE_GLYPHS["orca"] + '''

@@ -667,6 +667,17 @@ POIS = [
                                "off the boathouse",
          at=(47.6768, -122.3398), ic="swanboat", scale=0.62,
          label=("hover", 13, 6, "start", None, ["Green Lake"])),
+    # Two that belong to this sheet alone: omit_on keeps them off the index
+    # sheet and off the south Sound sheet, whose frame reaches Ballard.
+    dict(key="macefield", name="Edith Macefield's house, Ballard: the little house that "
+                                "would not sell, tied with balloons after the film Up",
+         at=(47.6619, -122.3751), ic="balloonhouse", scale=0.78,
+         omit_on=("overview", "sound"),
+         label=("hover", 13, 6, "start", None, ["Edith Macefield's house"])),
+    dict(key="spinnaker", name="Spinnaker Chocolate, Stone Way: the Founder's Hot Chocolate",
+         at=(47.6493, -122.3423), ic="cocoa", scale=0.78,
+         omit_on=("overview", "sound"),
+         label=("hover", 13, 6, "start", None, ["Spinnaker Chocolate"])),
     dict(key="locks", name="Hiram M. Chittenden (Ballard) Locks: fish ladder &amp; the step up from the sea",
          at=(47.6656, -122.3974), ic="locks",
          label=("hover", 0, -13, "middle", None, ["Ballard Locks"])),

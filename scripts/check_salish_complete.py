@@ -154,7 +154,7 @@ def main() -> int:
            "humpback", "gulls", "rainforest", "mtns", "baker", "shuksan",
            "rainier", "glacier_peak", "saddle", "marmot", "salmon", "oyster",
            "swanboat", "croissant", "lakeshore", "seastack", "glider",
-           "storefront"}
+           "storefront", "balloonhouse", "cocoa"}
     on_idx = sorted(set(drawn[idx]) & art)
     print(f"   drawings on '{idx}': {len(on_idx)} {on_idx}")
     if on_idx:
