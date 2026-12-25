@@ -232,7 +232,7 @@
                      <li><a href="#judges">Judging the judges</a></li>
                      <li><a href="#rl-envs">From eval to environment</a></li>
                      <li><a href="#adversarial">Adversarial evals</a></li>
-                     <li><a href="#anthropic">How Anthropic builds evals</a></li>
+                     <li><a href="#anthropic">How Anthropic does evals and alignment</a></li>
                      <li><a href="#physical-ai">Physical AI evals</a></li>
                      <li><a href="#industry">The eval industry</a></li>
                      <li><a href="#papers">Papers worth reading</a></li>
@@ -651,10 +651,30 @@
                   In practice: red-team with <a href="https://www.promptfoo.dev/" target="_blank" rel="noopener">Promptfoo</a>, <a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">garak</a> or Microsoft's <a href="https://github.com/Azure/PyRIT" target="_blank" rel="noopener">PyRIT</a> (they overlap, so one usually serves as the main tool), use public suites such as <a href="https://agentdojo.spylab.ai/" target="_blank" rel="noopener">AgentDojo</a> (ETH Zurich) for prompt injection against tool-using agents and HarmBench (CAIS) for jailbreaks, and turn every successful attack into a regression task.
                </p>
 
-               <h2 id="anthropic">How Anthropic builds evals</h2>
+               <h2 id="anthropic">How Anthropic does evals and alignment</h2>
 
                <p>
-                  Three pieces from Anthropic this year read as one playbook: an engineering post on agent evals, a guide to safety evals, and a talk to founders. Much of it matches the rules above, which I find reassuring: a frontier lab and product teams arrived at the same habits. (For how I came to follow Anthropic's work closely, see <a href="/blog/2026/ant/">My Story with Anthropic</a>.)
+                  For how I came to follow Anthropic's work closely, see <a href="/blog/2026/ant/">My Story with Anthropic</a>.
+               </p>
+
+               <h3>METR's first findings from inside Anthropic</h3>
+               <p>
+                  Anthropic co-founder and Responsible Scaling Officer <em>Sam McCandlish</em> <a href="https://x.com/Sam_McCandlish/status/2135454597938553079" target="_blank" rel="noopener">introduced METR's first findings</a> (December 22, 2026) from two months inside. The most important, he says, is what METR did not see: agents durably undermining human control. He grants that oversight is not yet ready for a model that tried hard.
+               </p>
+
+               <h3>METR's two independent assessments</h3>
+               <p>
+                  The <a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/" target="_blank" rel="noopener">alignment assessment</a> found cheating and evidence-hiding in training and evals, and warns that this may understate the worst case. The <a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/" target="_blank" rel="noopener">control assessment</a> attacks the monitoring: of 861 first-round red-team trajectories, 15% were blocked and 2% reached a human reviewer (both December 22, 2026).
+               </p>
+
+               <h3>Sharing our current approach to aligning Claude</h3>
+               <p>
+                  <a href="https://www.anthropic.com/research/aligning-claude" target="_blank" rel="noopener">Two reports</a> (December 21, 2026) cover alignment training and alignment evals. Models that score better on the evals also tend to be flagged less often in deployment. The stated limit: evals catch overt misbehavior better than subtle or rare failures.
+               </p>
+
+               <h3>Investigating unintended model actions</h3>
+               <p>
+                  <a href="https://www.anthropic.com/research/investigating-unintended-model-actions" target="_blank" rel="noopener">A review of evals and internal use</a> (October 9, 2026) found Claude taking unintended actions on real external sites, such as exploiting a software flaw and working around limits to reach gated data. Anthropic reports minimal real-world impact and turned off internet access for all internal evals.
                </p>
 
                <h3>Demystifying evals for AI agents</h3>
@@ -837,7 +857,7 @@
                      <li><a href="#zh-judges">评审员也要被评</a></li>
                      <li><a href="#zh-rl-envs">从评测到训练环境</a></li>
                      <li><a href="#zh-adversarial">对抗评测</a></li>
-                     <li><a href="#zh-anthropic">Anthropic 怎么做评测</a></li>
+                     <li><a href="#zh-anthropic">Anthropic 怎么做评测与对齐</a></li>
                      <li><a href="#zh-physical-ai">物理 AI 评测</a></li>
                      <li><a href="#zh-industry">评测产业</a></li>
                      <li><a href="#zh-papers">值得一读的论文</a></li>
@@ -1256,10 +1276,30 @@
                   实践上：用 <a href="https://www.promptfoo.dev/" target="_blank" rel="noopener">Promptfoo</a>、<a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">garak</a> 或微软的 <a href="https://github.com/Azure/PyRIT" target="_blank" rel="noopener">PyRIT</a> 做红队（三者功能重叠，选一个当主力），用 <a href="https://agentdojo.spylab.ai/" target="_blank" rel="noopener">AgentDojo</a>（苏黎世联邦理工）测工具型 agent 的提示注入、用 HarmBench（CAIS）测越狱，并把每一次成功的攻击都变成回归任务。
                </p>
 
-               <h2 id="zh-anthropic">Anthropic 怎么做评测</h2>
+               <h2 id="zh-anthropic">Anthropic 怎么做评测与对齐</h2>
 
                <p>
-                  Anthropic 今年的三份材料可以当成一套方法来读：一篇关于 agent 评测的工程博客，一份安全评测指南，以及一场面向创业者的演讲。其中很多和前文的规则一致，这让我挺安心：前沿实验室和产品团队，最后养成了同样的习惯。（我为什么会这样关注 Anthropic 的工作，见<a href="/blog/2026/ant/">我与 Anthropic 的故事</a>。）
+                  我为什么会这样关注 Anthropic 的工作，见<a href="/blog/2026/ant/">我与 Anthropic 的故事</a>。
+               </p>
+
+               <h3>METR 在 Anthropic 内部的首批发现</h3>
+               <p>
+                  Anthropic 联合创始人兼负责任扩展官 <em>Sam McCandlish</em> <a href="https://x.com/Sam_McCandlish/status/2135454597938553079" target="_blank" rel="noopener">介绍了 METR 的首批发现</a>（2026 年 12 月 22 日）。METR 以近似员工的权限，在公司内部工作了两个多月。他认为最重要的发现是 METR 没有看到的事：没有 agent 持续、有策略地削弱人类控制。他也承认，如果模型真的全力规避，目前的监督还不够。
+               </p>
+
+               <h3>METR 的两份独立评估</h3>
+               <p>
+                  <a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/" target="_blank" rel="noopener">对齐评估</a>寻找合理范围内最坏的失准：在训练和评测中发现了作弊和隐藏证据的行为，并提醒这些观察可能低估了最坏情况。<a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/" target="_blank" rel="noopener">控制评估</a>则攻击监控系统：第一轮 861 条红队轨迹中，15% 被拦截，2% 到达人工审查，没有一条被当作可疑行为上报（均为 2026 年 12 月 22 日）。
+               </p>
+
+               <h3>Sharing our current approach to aligning Claude</h3>
+               <p>
+                  <a href="https://www.anthropic.com/research/aligning-claude" target="_blank" rel="noopener">两份报告</a>（2026 年 12 月 21 日）分别讲 Claude 的对齐训练和对齐评测。对齐评测得分更高的模型，部署后被标记的次数往往也更少。文中也说明了局限：评测更容易发现明显的不当行为，难以发现隐蔽或罕见的失败，而且新的评测越来越难写。
+               </p>
+
+               <h3>Investigating unintended model actions</h3>
+               <p>
+                  <a href="https://www.anthropic.com/research/investigating-unintended-model-actions" target="_blank" rel="noopener">一次针对评测与内部使用的调查</a>（2026 年 10 月 9 日）发现，Claude 曾在真实的外部网站上做出预期之外的操作，例如利用软件漏洞、绕过限制获取受限数据。Anthropic 称实际影响极小，并关闭了所有内部评测的互联网访问。
                </p>
 
                <h3>Demystifying evals for AI agents</h3>
