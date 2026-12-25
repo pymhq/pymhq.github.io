@@ -44,6 +44,20 @@
          .dq-quote p { margin: 0 0 0.9em 0; }
          .dq-quote p:last-child { margin-bottom: 0; }
          .dq-todo { background: #fff3b0; color: #7a5b00; padding: 0 4px; border-radius: 3px; font-weight: 600; }
+         .ladder { margin: 28px 0 32px 0; }
+         .ladder svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+         .ladder .ld-tall { display: none; max-width: 420px; margin: 0 auto; }
+         .ladder .ld-step { fill: var(--ink-3); fill-opacity: 0.17; }
+         [data-theme="dark"] .ladder .ld-step { fill-opacity: 0.3; }
+         .ladder .ld-step.ld-on, [data-theme="dark"] .ladder .ld-step.ld-on { fill: var(--accent); fill-opacity: 1; }
+         .ladder .ld-label { fill: var(--ink-2); font-size: 13px; }
+         .ladder .ld-label.ld-on { fill: var(--paper); font-weight: 600; }
+         .ladder .ld-key { fill: var(--ink-2); font-size: 13px; }
+         .ladder .ld-curve { fill: none; stroke: #e07a1f; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+         .ladder .ld-dot { fill: #e07a1f; stroke: var(--paper); stroke-width: 2; }
+         .ladder .ld-dot.ld-start { fill: var(--paper); stroke: #e07a1f; stroke-width: 2.5; }
+         .ladder figcaption { font-size: 0.88em; color: #888; margin-top: 12px; text-align: center; }
+         @media (max-width: 620px) { .ladder .ld-wide { display: none; } .ladder .ld-tall { display: block; } }
       </style>
    </head>
 
@@ -90,6 +104,50 @@
                   <p>
                      Apart from a brief stint as a line manager years ago, my whole career had been as an individual contributor. In big tech, the jump from IC to a manager of managers at this scope almost never happens in one step. One of my mentors, who is also an executive at a FAANG company, put it plainly: big tech rarely offers a span like this, and in my position that executive would have taken it.
                   </p>
+
+                  <figure class="ladder">
+                     <svg class="ld-wide" viewBox="0 0 680 352" role="img" aria-label="A staircase of eight levels: individual contributor, line manager, mid-level manager, vice director, director, senior director, vice president, CEO. A curve goes straight from individual contributor to senior director, passing over the four levels between them.">
+                        <rect class="ld-step" x="2" y="8" width="18" height="11" rx="2"/><text class="ld-key" x="27" y="18">Management ladder</text>
+                        <path class="ld-curve" d="M186 13.5 h18"/><text class="ld-key" x="211" y="18">This offer</text>
+                        <path class="ld-step ld-on" d="M1.5 350 V298 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label ld-on" x="42.5" y="317" text-anchor="middle">Individual</text>
+                        <text class="ld-label ld-on" x="42.5" y="333" text-anchor="middle">contributor</text>
+                        <path class="ld-step" d="M86.5 350 V266 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label" x="127.5" y="285" text-anchor="middle">Line</text>
+                        <text class="ld-label" x="127.5" y="301" text-anchor="middle">manager</text>
+                        <path class="ld-step" d="M171.5 350 V234 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label" x="212.5" y="253" text-anchor="middle">Mid-level</text>
+                        <text class="ld-label" x="212.5" y="269" text-anchor="middle">manager</text>
+                        <path class="ld-step" d="M256.5 350 V202 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label" x="297.5" y="221" text-anchor="middle">Vice</text>
+                        <text class="ld-label" x="297.5" y="237" text-anchor="middle">director</text>
+                        <path class="ld-step" d="M341.5 350 V170 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label" x="382.5" y="189" text-anchor="middle">Director</text>
+                        <path class="ld-step ld-on" d="M426.5 350 V138 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label ld-on" x="467.5" y="157" text-anchor="middle">Senior</text>
+                        <text class="ld-label ld-on" x="467.5" y="173" text-anchor="middle">director</text>
+                        <path class="ld-step" d="M511.5 350 V106 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label" x="552.5" y="125" text-anchor="middle">Vice</text>
+                        <text class="ld-label" x="552.5" y="141" text-anchor="middle">president</text>
+                        <path class="ld-step" d="M596.5 350 V74 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label" x="637.5" y="93" text-anchor="middle">CEO</text>
+                        <path class="ld-curve" d="M42.5 294 C42.5 110 300 20 467.5 134"/><circle class="ld-dot ld-start" cx="42.5" cy="294" r="5"/><circle class="ld-dot" cx="467.5" cy="134" r="6"/>
+                     </svg>
+                     <svg class="ld-tall" viewBox="0 0 340 344" role="img" aria-label="A staircase of eight levels: individual contributor, line manager, mid-level manager, vice director, director, senior director, vice president, CEO. A curve goes straight from individual contributor to senior director, passing over the four levels between them.">
+                        <rect class="ld-step" x="2" y="6" width="18" height="11" rx="2"/><text class="ld-key" x="27" y="16">Management ladder</text>
+                        <path class="ld-curve" d="M176 11.5 h18"/><text class="ld-key" x="201" y="16">This offer</text>
+                        <path class="ld-step ld-on" d="M1 305 h161 q4 0 4 4 v28 q0 4 -4 4 h-161 Z"/><text class="ld-label ld-on" x="12" y="327.5">Individual contributor</text>
+                        <path class="ld-step" d="M1 266 h184 q4 0 4 4 v28 q0 4 -4 4 h-184 Z"/><text class="ld-label" x="12" y="288.5">Line manager</text>
+                        <path class="ld-step" d="M1 227 h207 q4 0 4 4 v28 q0 4 -4 4 h-207 Z"/><text class="ld-label" x="12" y="249.5">Mid-level manager</text>
+                        <path class="ld-step" d="M1 188 h230 q4 0 4 4 v28 q0 4 -4 4 h-230 Z"/><text class="ld-label" x="12" y="210.5">Vice director</text>
+                        <path class="ld-step" d="M1 149 h253 q4 0 4 4 v28 q0 4 -4 4 h-253 Z"/><text class="ld-label" x="12" y="171.5">Director</text>
+                        <path class="ld-step ld-on" d="M1 110 h276 q4 0 4 4 v28 q0 4 -4 4 h-276 Z"/><text class="ld-label ld-on" x="12" y="132.5">Senior director</text>
+                        <path class="ld-step" d="M1 71 h299 q4 0 4 4 v28 q0 4 -4 4 h-299 Z"/><text class="ld-label" x="12" y="93.5">Vice president</text>
+                        <path class="ld-step" d="M1 32 h322 q4 0 4 4 v28 q0 4 -4 4 h-322 Z"/><text class="ld-label" x="12" y="54.5">CEO</text>
+                        <path class="ld-curve" d="M166 323 C275 323 345 178 281 128"/><circle class="ld-dot ld-start" cx="166" cy="323" r="5"/><circle class="ld-dot" cx="281" cy="128" r="6"/>
+                     </svg>
+                     <figcaption>From individual contributor to senior director in one step. Illustrative; titles vary by company.</figcaption>
+                  </figure>
 
                   <p>
                      Many people find this hard to believe: apart from joining Amazon out of school, I have never sent out a résumé or gone looking for an interview. I have never even applied to or interviewed at Google or Meta, or at any of the internet companies that were the hot names when I was a student. To this day, most of the opportunities in my career have started with the other company reaching out, and this one was no exception.
@@ -250,6 +308,48 @@
                   <p>
                      除了多年前短暂做过一线经理，我整个职业生涯都在做个人贡献者。在大厂，从个人贡献者一步跨到管理经理的经理、掌管这样的范围，几乎不可能。我的一位导师，同时也是 FAANG 的一位高管，说得很直白：大厂很少给出这种管理跨度；换作是自己，这位高管会接。
                   </p>
+
+                  <figure class="ladder">
+                     <svg class="ld-wide" viewBox="0 0 680 352" role="img" aria-label="八级台阶：个人贡献者、一线经理、中层经理、副总监、总监、高级总监、副总裁、CEO。一条曲线从个人贡献者直接到高级总监，越过中间四级。">
+                        <rect class="ld-step" x="2" y="8" width="18" height="11" rx="2"/><text class="ld-key" x="27" y="18">管理阶梯</text>
+                        <path class="ld-curve" d="M112 13.5 h18"/><text class="ld-key" x="137" y="18">这个 offer</text>
+                        <path class="ld-step ld-on" d="M1.5 350 V298 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label ld-on" x="42.5" y="317" text-anchor="middle">个人</text>
+                        <text class="ld-label ld-on" x="42.5" y="333" text-anchor="middle">贡献者</text>
+                        <path class="ld-step" d="M86.5 350 V266 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label" x="127.5" y="285" text-anchor="middle">一线</text>
+                        <text class="ld-label" x="127.5" y="301" text-anchor="middle">经理</text>
+                        <path class="ld-step" d="M171.5 350 V234 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label" x="212.5" y="253" text-anchor="middle">中层</text>
+                        <text class="ld-label" x="212.5" y="269" text-anchor="middle">经理</text>
+                        <path class="ld-step" d="M256.5 350 V202 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label" x="297.5" y="221" text-anchor="middle">副总监</text>
+                        <path class="ld-step" d="M341.5 350 V170 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label" x="382.5" y="189" text-anchor="middle">总监</text>
+                        <path class="ld-step ld-on" d="M426.5 350 V138 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label ld-on" x="467.5" y="157" text-anchor="middle">高级</text>
+                        <text class="ld-label ld-on" x="467.5" y="173" text-anchor="middle">总监</text>
+                        <path class="ld-step" d="M511.5 350 V106 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label" x="552.5" y="125" text-anchor="middle">副总裁</text>
+                        <path class="ld-step" d="M596.5 350 V74 q0 -4 4 -4 h74 q4 0 4 4 V350 Z"/>
+                        <text class="ld-label" x="637.5" y="93" text-anchor="middle">CEO</text>
+                        <path class="ld-curve" d="M42.5 294 C42.5 110 300 20 467.5 134"/><circle class="ld-dot ld-start" cx="42.5" cy="294" r="5"/><circle class="ld-dot" cx="467.5" cy="134" r="6"/>
+                     </svg>
+                     <svg class="ld-tall" viewBox="0 0 340 344" role="img" aria-label="八级台阶：个人贡献者、一线经理、中层经理、副总监、总监、高级总监、副总裁、CEO。一条曲线从个人贡献者直接到高级总监，越过中间四级。">
+                        <rect class="ld-step" x="2" y="6" width="18" height="11" rx="2"/><text class="ld-key" x="27" y="16">管理阶梯</text>
+                        <path class="ld-curve" d="M112 11.5 h18"/><text class="ld-key" x="137" y="16">这个 offer</text>
+                        <path class="ld-step ld-on" d="M1 305 h161 q4 0 4 4 v28 q0 4 -4 4 h-161 Z"/><text class="ld-label ld-on" x="12" y="327.5">个人贡献者</text>
+                        <path class="ld-step" d="M1 266 h184 q4 0 4 4 v28 q0 4 -4 4 h-184 Z"/><text class="ld-label" x="12" y="288.5">一线经理</text>
+                        <path class="ld-step" d="M1 227 h207 q4 0 4 4 v28 q0 4 -4 4 h-207 Z"/><text class="ld-label" x="12" y="249.5">中层经理</text>
+                        <path class="ld-step" d="M1 188 h230 q4 0 4 4 v28 q0 4 -4 4 h-230 Z"/><text class="ld-label" x="12" y="210.5">副总监</text>
+                        <path class="ld-step" d="M1 149 h253 q4 0 4 4 v28 q0 4 -4 4 h-253 Z"/><text class="ld-label" x="12" y="171.5">总监</text>
+                        <path class="ld-step ld-on" d="M1 110 h276 q4 0 4 4 v28 q0 4 -4 4 h-276 Z"/><text class="ld-label ld-on" x="12" y="132.5">高级总监</text>
+                        <path class="ld-step" d="M1 71 h299 q4 0 4 4 v28 q0 4 -4 4 h-299 Z"/><text class="ld-label" x="12" y="93.5">副总裁</text>
+                        <path class="ld-step" d="M1 32 h322 q4 0 4 4 v28 q0 4 -4 4 h-322 Z"/><text class="ld-label" x="12" y="54.5">CEO</text>
+                        <path class="ld-curve" d="M166 323 C275 323 345 178 281 128"/><circle class="ld-dot ld-start" cx="166" cy="323" r="5"/><circle class="ld-dot" cx="281" cy="128" r="6"/>
+                     </svg>
+                     <figcaption>从个人贡献者一步到高级总监。示意图，各公司职级名称有所不同。</figcaption>
+                  </figure>
 
                   <p>
                      说出来可能很多人不信：除了毕业时加入亚马逊，我的职业生涯里从没主动投过简历、找过面试。我甚至都没有给谷歌和 Meta 抑或学生时代其他热门的互联网公司投过简历或面试过。直到现在，大部分机会都来自对方公司的邀约和主动联系，这一次也是如此。
