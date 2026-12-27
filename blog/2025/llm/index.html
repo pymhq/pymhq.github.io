@@ -248,7 +248,7 @@
                   <li><a href="#performance">Faster and Faster Performance Optimization</a></li>
                   <li><a href="#pitch">Pitch Over Performance</a></li>
                   <li><a href="#productivity">Productivity</a></li>
-                  <li><a href="#llm-3-years">LLM 3 Years</a></li>
+                  <li><a href="#llm-3-years">LLM <del>3</del> 4 Years</a></li>
                   <li><a href="#whats-next">What's Next</a></li>
                </ol>
             </nav>
@@ -945,7 +945,7 @@
             </div>
             <br>
 
-            <h2 id="llm-3-years">LLM 3 Years</h2>
+            <h2 id="llm-3-years">LLM <del>3</del> 4 Years</h2>
             <p>From conversational AI in 2019 to Bedrock in 2023—I become a three-year "veteran" in the LLM domain. OpenAI turns 10 this month: https://openai.com/index/ten-years/. This space is growing at an unimaginable pace, hype and the unknown intertwined. When an industrial revolution is underway, people can only move forward step by step. See <a href="https://x.com/karpathy/status/2004607146781278521?s=20">@karpathy</a> and <a href="https://www.reddit.com/r/ClaudeAI/comments/1q2k2c0/google_engineer_says_claude_code_rebuilt_their/">@rakyll</a> threads. Recommended interviews: <a href="https://radical.vc/geoffrey-hinton-and-jeff-dean-in-conversation/"><em>Geoff Hinton</em> & <em>Jeff Dean</em></a>, <a href="https://youtu.be/aR20FWCCjAs?si=muktbHb3paxsdjqE"><em>Ilya Sutskever</em></a>, <a href="https://youtu.be/mfv0V1SxbNA?si=GQ2etIl96mmm_VCR"><em>Linus Torvalds</em></a>, <a href="https://www.deeplearning.ai/the-batch/issue-333/"><em>Andrew Ng</em></a> and <a href="https://blog.google/technology/ai/2025-research-breakthroughs/">Google's blog</a>.</p>
             <br>
 
@@ -1054,7 +1054,7 @@
                   <li><a href="#performance-zh">越来越快的性能优化</a></li>
                   <li><a href="#pitch-zh">叙事胜于性能</a></li>
                   <li><a href="#productivity-zh">生产力工具</a></li>
-                  <li><a href="#llm-3-years-zh">与 LLM 相伴的三年</a></li>
+                  <li><a href="#llm-3-years-zh">与 LLM <del>3</del> 4 年</a></li>
                   <li><a href="#whats-next-zh">接下来会发生什么</a></li>
                </ol>
             </nav>
@@ -1750,7 +1750,7 @@
             </div>
             <br>
 
-            <h2 id="llm-3-years-zh">与 LLM 相伴的三年</h2>
+            <h2 id="llm-3-years-zh">与 LLM <del>3</del> 4 年</h2>
             <p>从 2019 年接触对话式 AI，到 2023 年投身 Bedrock，我已成为 LLM 领域一名"三年老兵"。OpenAI 本月迎来十周年：https://openai.com/index/ten-years/。这个领域正以难以想象的速度增长，炒作与未知交织在一起。当一场产业革命正在发生时，人们只能一步一步向前走。可参见 <a href="https://x.com/karpathy/status/2004607146781278521?s=20">@karpathy</a> 与 <a href="https://www.reddit.com/r/ClaudeAI/comments/1q2k2c0/google_engineer_says_claude_code_rebuilt_their/">@rakyll</a> 的讨论帖。推荐访谈：<a href="https://radical.vc/geoffrey-hinton-and-jeff-dean-in-conversation/"><em>Geoff Hinton</em> 与 <em>Jeff Dean</em></a>、<a href="https://youtu.be/aR20FWCCjAs?si=muktbHb3paxsdjqE"><em>Ilya Sutskever</em></a>、<a href="https://youtu.be/mfv0V1SxbNA?si=GQ2etIl96mmm_VCR"><em>Linus Torvalds</em></a>、<a href="https://www.deeplearning.ai/the-batch/issue-333/"><em>Andrew Ng</em></a>，以及<a href="https://blog.google/technology/ai/2025-research-breakthroughs/">谷歌的博客</a>。</p>
             <br>
 
@@ -1854,7 +1854,9 @@
           root.querySelectorAll('h2[id]').forEach(function(h){
             var a = document.createElement('a');
             a.href = '#' + h.id;
-            a.textContent = (h.childNodes[0].textContent || h.textContent).trim();
+            // Headings with an inline <del> correction keep their full markup.
+            if (h.childNodes[0].nodeType === 3 && h.querySelector(':scope > del')) a.innerHTML = h.innerHTML;
+            else a.textContent = (h.childNodes[0].textContent || h.textContent).trim();
             nav.appendChild(a); map[h.id] = a;
           });
           obs = new IntersectionObserver(function(entries){
