@@ -109,8 +109,7 @@ img {
               <p style="font-size: 1.1em; font-style: italic; line-height: 1.7; margin-bottom: 12px;">
                 “Primitives are the raw parts or the most foundational-level building blocks for software developers. They’re indivisible (if they can be functionally split into two they must) and they do one thing really well. They’re meant to be used together rather than as solutions in and of themselves. And, we’ll build them for maximum developer flexibility. We won’t put a bunch of constraints on primitives to guard against developers hurting themselves. Rather, we’ll optimize for developer freedom and innovation.”
               </p>
-              <p style="font-size: 0.88em; color: #888; margin: 0;">
-                — 2003 AWS Vision document
+              <p style="font-size: 0.88em; color: #888; margin: 0;">2003 AWS Vision document
               </p>
             </div>
             <br>
@@ -163,7 +162,7 @@ img {
               Request Variance: LLM requests vary in size and resource use, RAG → long inputs, short outputs, Reasoning → short inputs, long outputs. This unevenness causes overloaded replicas, leading to longer inter-token latency.
             </li>
             <li>
-              Decode ≠ Prefill: LLM inference is two workloads, Prefill is compute-bound and Decode is memory-bound. Prefill needs a lot of computing resources to convert input into data structure that gets handed off to the next process. Decode (token generation) is that the model generates each token sequentially one at a time. And this puts a very different set of demands on AI infrastructure. Each time a token is generated, the entire model has to be read from memory, but only a small amount of compute is used. For this reason, token generation puts lots of demand on memory but only a small amount of compute. And for agentic AI scenario, customers care about fast prefill and really fast token generation. Standard deployments run both phases on the same GPU—inefficient. Disaggregated serving become necessary, separating these phases to independently scale and optimize them.
+              Decode ≠ Prefill: LLM inference is two workloads, Prefill is compute-bound and Decode is memory-bound. Prefill needs a lot of computing resources to convert input into data structure that gets handed off to the next process. Decode (token generation) is that the model generates each token sequentially one at a time. And this puts a very different set of demands on AI infrastructure. Each time a token is generated, the entire model has to be read from memory, but only a small amount of compute is used. For this reason, token generation puts lots of demand on memory but only a small amount of compute. And for agentic AI scenario, customers care about fast prefill and really fast token generation. Standard deployments run both phases on the same GPU, inefficient. Disaggregated serving become necessary, separating these phases to independently scale and optimize them.
               <div class="comment-note-2026">
                  <span class="note-date">Mar 26, 2026 ·</span> Cerebras CEO &amp; Founder @andrewdfeldman elaborated on <a href="https://x.com/andrewdfeldman/status/2037153848146399548" target="_blank">"What is disaggregated inference?"</a> in a tweet.
               </div>
@@ -227,8 +226,7 @@ img {
               <p style="font-size: 1.1em; font-style: italic; line-height: 1.7; margin-bottom: 12px;">
                 "原语是软件开发者最原始、最基础层面的构建模块。它们不可再分（如果功能上可以拆成两个，就必须拆开），并且只专注做好一件事。它们的设计初衷是被组合使用，而不是作为独立的解决方案本身。而且，我们会为了最大化开发者的灵活性去构建它们。我们不会给原语加上一大堆限制来防止开发者'伤到自己'。相反，我们会为开发者的自由与创新去做优化。"
               </p>
-              <p style="font-size: 0.88em; color: #888; margin: 0;">
-                —— 2003 年 AWS 愿景文档
+              <p style="font-size: 0.88em; color: #888; margin: 0;">2003 年 AWS 愿景文档
               </p>
             </div>
             <br>
@@ -281,7 +279,7 @@ img {
               请求方差：LLM 请求在大小和资源使用上差异很大，RAG 场景 → 长输入、短输出，推理（Reasoning）场景 → 短输入、长输出。这种不均匀性会导致某些副本过载，从而拉长 token 间的生成延迟。
             </li>
             <li>
-              解码（Decode）≠ 预填充（Prefill）：LLM 推理实际上是两种工作负载，Prefill 是计算密集型，Decode 是内存密集型。Prefill 需要大量计算资源，将输入转化为传递给下一阶段的数据结构。Decode（token 生成）则是模型逐个、依次生成每一个 token。这对 AI 基础设施提出了截然不同的要求：每生成一个 token，都必须把整个模型从内存中读取一遍，但实际用到的计算量却很小。因此，token 生成对内存的需求很高，对计算的需求却很低。而在智能体 AI 场景下，客户既关心快速的 Prefill，也关心极快的 token 生成速度。标准部署方式让这两个阶段共用同一块 GPU——效率低下。因此，将这两个阶段分离、独立扩展和优化的"分离式服务"（disaggregated serving）变得必要。
+              解码（Decode）≠ 预填充（Prefill）：LLM 推理实际上是两种工作负载，Prefill 是计算密集型，Decode 是内存密集型。Prefill 需要大量计算资源，将输入转化为传递给下一阶段的数据结构。Decode（token 生成）则是模型逐个、依次生成每一个 token。这对 AI 基础设施提出了截然不同的要求：每生成一个 token，都必须把整个模型从内存中读取一遍，但实际用到的计算量却很小。因此，token 生成对内存的需求很高，对计算的需求却很低。而在智能体 AI 场景下，客户既关心快速的 Prefill，也关心极快的 token 生成速度。标准部署方式让这两个阶段共用同一块 GPU，效率低下。因此，将这两个阶段分离、独立扩展和优化的"分离式服务"（disaggregated serving）变得必要。
               <div class="comment-note-2026">
                  <span class="note-date">2026 年 3 月 26 日 ·</span> Cerebras CEO 兼创始人 @andrewdfeldman 在一条推文中详细阐述了<a href="https://x.com/andrewdfeldman/status/2037153848146399548" target="_blank">"什么是分离式推理？"</a>。
               </div>
@@ -293,7 +291,7 @@ img {
               提示缓存（Prompt caching）至关重要：许多工作负载都是多轮的（聊天智能体、工具调用、代码补全）。将请求路由到已缓存上下文的副本，可以避免重复的 Prefill 计算。做得好的话，能把尾部延迟降低几个数量级。
             </li>
             <li>
-              容量稀缺：GPU / 加速器有限。对每个组织而言，计算资源都极为有限，这与 CPU 原生应用相比是一个重大差异——CPU 原生应用的资源限制通常没这么严重。在这种背景下，优化推理调度器（具备缓存感知 + 分离感知评分能力）、QoS 感知推理（把延迟敏感与延迟容忍的工作负载，更高效地匹配到合适的基础设施上）以及变体自动扩缩容（Variant Autoscaling，兼顾流量与硬件感知的自动扩缩容）都变得重要起来。在 LLM 的世界里，高可用性与高利用率至关重要。
+              容量稀缺：GPU / 加速器有限。对每个组织而言，计算资源都极为有限，这与 CPU 原生应用相比是一个重大差异，CPU 原生应用的资源限制通常没这么严重。在这种背景下，优化推理调度器（具备缓存感知 + 分离感知评分能力）、QoS 感知推理（把延迟敏感与延迟容忍的工作负载，更高效地匹配到合适的基础设施上）以及变体自动扩缩容（Variant Autoscaling，兼顾流量与硬件感知的自动扩缩容）都变得重要起来。在 LLM 的世界里，高可用性与高利用率至关重要。
             </li>
             <br>
             <h2>最后一公里的交付</h2>

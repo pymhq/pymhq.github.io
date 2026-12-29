@@ -185,7 +185,7 @@ img {
             <p>Have to admit, Google Cloud Run made a right move. As prev builter of AWS App Runner, a product positioned similarly to Cloud Run, I'm excited to see Cloud Run now on GPUs, as announced at Google Cloud Next 2025. Serverless GPU support is a big deal, it enables Cloud Run to handle large models and opens the door to emerging opportunities in agentic AI, another big deal.</p>
             <br>
             <h2>Last Mile Delivery</h2>
-            <p>Currently, there's less discussion on lower-level engineering technologies compared to scientific research, even though there are a fair amount of innovations ongoing. Many underestimate the importance of this area, but it's actually the 'last mile' in delivering AI capabilities to end users. Research, engineering, and product are inseparable. The most pressing bottleneck right now lies in engineering—specifically in making models with high availability, high performance, and cost-efficient under today’s short compute resources.</p>
+            <p>Currently, there's less discussion on lower-level engineering technologies compared to scientific research, even though there are a fair amount of innovations ongoing. Many underestimate the importance of this area, but it's actually the 'last mile' in delivering AI capabilities to end users. Research, engineering, and product are inseparable. The most pressing bottleneck right now lies in engineering, specifically in making models with high availability, high performance, and cost-efficient under today’s short compute resources.</p>
             <br>
             <h2>Key Primitives (or Building Blocks)</h2>
             <p>The fundamentals of serverless remain unchanged. CNCF turns 10 now, Kubernetes, Lambda, ECS and Alexa turn 11. Bedrock and Claude turn 2. Someone says Bedrock is the "Lambda of LLM." I say it is more than that. As I putted in <a href="https://www.linkedin.com/posts/pengandy-us_fundamental-tech-activity-7256875949151924225-cYdd?utm_source=share&utm_medium=member_desktop&rcm=ACoAAA0iWrwBSLtD_x4zWdZyiXvCtbP7oTB5-_I">post</a> during <a href="https://aws.amazon.com/serverless/10th-anniversary/">Serverless 10 year</a>, serverless continues to play a key role in the LLM world, handling the heavy lifting and delivering real AI/ML value to customers. This principle has held true since before the 'Attention is All You Need' era.</p>
@@ -243,7 +243,7 @@ img {
                 <span class="swap-hint">· 点击翻转</span>
               </figcaption>
             </figure>
-            <p>我第一次被任命为 CNCF Ambassador 是在 2022 年底，并在 2023 年阿姆斯特丹 KubeCon Europe 期间正式公布。记得当时 Amazon 只有三人入选大使，其中一位是我的导师和同事——同一 VP 组织下的一位 Principal Engineer，而我是唯一一位常驻西雅图的。一年任期结束后，我于 2024 年再次被任命为 CNCF Ambassador，开启新的两年任期。能够获得认可、并与来自 37 个国家、124 家公司的 154 位大使一起，继续成为全球云原生社区的一员，是一份殊荣。这段旅程对我而言既难忘又意义深远。</p>
+            <p>我第一次被任命为 CNCF Ambassador 是在 2022 年底，并在 2023 年阿姆斯特丹 KubeCon Europe 期间正式公布。记得当时 Amazon 只有三人入选大使，其中一位是我的导师和同事，同一 VP 组织下的一位 Principal Engineer，而我是唯一一位常驻西雅图的。一年任期结束后，我于 2024 年再次被任命为 CNCF Ambassador，开启新的两年任期。能够获得认可、并与来自 37 个国家、124 家公司的 154 位大使一起，继续成为全球云原生社区的一员，是一份殊荣。这段旅程对我而言既难忘又意义深远。</p>
             <br>
             <h2>CPU vs GPU</h2>
             <p>LLM 开启了基于 GPU 计算的新纪元，驱动着模型训练与推理，并为智能体 AI（agentic AI）铺平了道路。仿佛一夜之间，CPU 时代就淡出了舞台。我在两侧都工作过，实际上是 Amazon 两类产品的创始工程师：GPU 一侧是 Bedrock；CPU 一侧则不少，包括 App Runner、ECS/Fargate、Lambda 和 Elastic Beanstalk。</p>
@@ -252,7 +252,7 @@ img {
               横向扩展 vs 纵向扩展（Scale out vs Scale up）：AI 工作负载是纵向扩展型的。更大的模型需要更多算力。科学与算法层面的限制决定了简单的横向扩展行不通。
             </li>
             <li>
-              计算受限 vs 内存受限（Compute vs Memory Bound）：大模型推理是两种工作负载：Prefill（预填充）与 Token 生成。Prefill 需要大量计算资源，把输入转换为交给下一环节的数据结构。Token 生成则是模型逐个、按顺序地生成每个 token。这对 AI 基础设施提出了截然不同的要求。每生成一个 token，都要把整个模型从内存中读取一遍，但只消耗少量计算——因此 Token 生成对内存要求极高、计算消耗却很少，几乎与 Prefill 完全相反。而在智能体 AI 场景中，客户既要快的 Prefill，也要非常快的 Token 生成。
+              计算受限 vs 内存受限（Compute vs Memory Bound）：大模型推理是两种工作负载：Prefill（预填充）与 Token 生成。Prefill 需要大量计算资源，把输入转换为交给下一环节的数据结构。Token 生成则是模型逐个、按顺序地生成每个 token。这对 AI 基础设施提出了截然不同的要求。每生成一个 token，都要把整个模型从内存中读取一遍，但只消耗少量计算，因此 Token 生成对内存要求极高、计算消耗却很少，几乎与 Prefill 完全相反。而在智能体 AI 场景中，客户既要快的 Prefill，也要非常快的 Token 生成。
             </li>
             <br>
             <p>Red Hat 的<a href="https://x.com/RedHat_AI/status/1924801643423400138">推文《Why not just scale LLMs like any other app?》</a>对这些挑战做了深入的阐述。Nvidia 在上个月 GTC25 上推出的 <a href="https://github.com/ai-dynamo/dynamo">Dynamo</a>（开源推理框架）正与上述两阶段结构相契合，提供高吞吐与低延迟。Red Hat 的 llm-d、LMSYS.org 的 SGLang 等类似框架也在做同样的事情。</p>
@@ -262,17 +262,17 @@ img {
             <br>
             <p><em>Peter DeSantis</em> 在 re:Invent 2024 上做了一场精彩的主题演讲，点出了 AI 工作负载的多样化挑战。"AI 工作负载的一个很酷的地方在于，它给我们的团队带来了以全然不同的方式去创新的新机会。"Peter 说。</p>
             <li>
-              稀缺性（Scarcity）：GPU / 加速器容量是有限的。对每个组织而言计算资源都高度紧张——这与 CPU 系统形成鲜明对比，后者的资源约束通常没那么严峻。各家公司都在用自己的战略路径应对这一挑战，且不少已取得稳步进展。"AI 不必像今天这么贵，未来也不会这么贵。芯片是最大的元凶。迄今为止大多数 AI 都构建在单一芯片供应商之上，价格昂贵。Trainium 应该会有所帮助……"<em>Andy Jassy</em> 在最新的致股东信中写道。
+              稀缺性（Scarcity）：GPU / 加速器容量是有限的。对每个组织而言计算资源都高度紧张，这与 CPU 系统形成鲜明对比，后者的资源约束通常没那么严峻。各家公司都在用自己的战略路径应对这一挑战，且不少已取得稳步进展。"AI 不必像今天这么贵，未来也不会这么贵。芯片是最大的元凶。迄今为止大多数 AI 都构建在单一芯片供应商之上，价格昂贵。Trainium 应该会有所帮助……"<em>Andy Jassy</em> 在最新的致股东信中写道。
             </li>
             <br>
             <h2>Kubernetes 社区动向</h2>
             <p>我原本期待 Kubernetes 在这个领域走得更快。GPT-3.5 在 2022 年底问世，但直到 2024 年年中，社区才成立了两个相关工作组：WG Serving 和 WG Accelerator Management，用于改进 Kubernetes 上的推理服务负载，特别是硬件加速的 AI/ML 推理。</p>
             <br>
             <h2><a href="https://youtu.be/PKmoD3Gv31w?si=EcDmypF08cyykhVY">Google Cloud Run on GPU</a></h2>
-            <p>不得不承认，Google Cloud Run 走对了一步。作为 AWS App Runner（一款定位与 Cloud Run 相似的产品）的前构建者，我很高兴看到 Cloud Run 如 Google Cloud Next 2025 所宣布的那样支持了 GPU。Serverless GPU 支持意义重大：它让 Cloud Run 能够承载大模型，并为智能体 AI 打开了新的机会之门——同样意义重大。</p>
+            <p>不得不承认，Google Cloud Run 走对了一步。作为 AWS App Runner（一款定位与 Cloud Run 相似的产品）的前构建者，我很高兴看到 Cloud Run 如 Google Cloud Next 2025 所宣布的那样支持了 GPU。Serverless GPU 支持意义重大：它让 Cloud Run 能够承载大模型，并为智能体 AI 打开了新的机会之门，同样意义重大。</p>
             <br>
             <h2>最后一公里交付</h2>
-            <p>当前，相比科学研究，底层工程技术的讨论要少得多——尽管这里正进行着大量创新。许多人低估了这一领域的重要性，但它其实是把 AI 能力交付给最终用户的"最后一公里"。研究、工程与产品密不可分。眼下最紧迫的瓶颈在工程——具体来说，是在当今算力紧缺的条件下，让模型具备高可用、高性能与成本效益。</p>
+            <p>当前，相比科学研究，底层工程技术的讨论要少得多，尽管这里正进行着大量创新。许多人低估了这一领域的重要性，但它其实是把 AI 能力交付给最终用户的"最后一公里"。研究、工程与产品密不可分。眼下最紧迫的瓶颈在工程，具体来说，是在当今算力紧缺的条件下，让模型具备高可用、高性能与成本效益。</p>
             <br>
             <h2>关键原语（或曰构建模块）</h2>
             <p>无服务计算的根基没有变。CNCF 十岁了，Kubernetes、Lambda、ECS 和 Alexa 十一岁了，Bedrock 和 Claude 两岁了。有人说 Bedrock 是"LLM 界的 Lambda"。我认为它远不止于此。正如我在 <a href="https://aws.amazon.com/serverless/10th-anniversary/">Serverless 十周年</a>期间的<a href="https://www.linkedin.com/posts/pengandy-us_fundamental-tech-activity-7256875949151924225-cYdd?utm_source=share&utm_medium=member_desktop&rcm=ACoAAA0iWrwBSLtD_x4zWdZyiXvCtbP7oTB5-_I">动态</a>中所写，serverless 在 LLM 世界继续扮演关键角色：承担繁重的底层工作，把真正的 AI/ML 价值交付给客户。这个道理，早在《Attention is All You Need》时代之前就已成立。</p>

@@ -374,7 +374,7 @@ def build_svgs() -> dict[str, str]:
         ("logo-mark-display", "osmanthus mark, display",
          ring(WATER_DISPLAY["ring_gap"]) + water_display() + art),
     ):
-        opened = head + f"<title>Andy Peng — {title}</title>"
+        opened = head + f"<title>Andy Peng: {title}</title>"
         out[f"{prefix}.svg"] = opened + style + body + "</svg>"
         out[f"{prefix}-flat.svg"] = flatten(opened + body + "</svg>")
     return out

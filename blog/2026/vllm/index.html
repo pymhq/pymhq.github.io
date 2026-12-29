@@ -151,7 +151,7 @@ img {
             </div>
             <article class="post-content">
                <div id="markdown-content">
-                  <p>A timeline of community contributions and milestones from the vLLM ecosystem in 2026 — big-feature releases alongside my own engagements as <a href="https://github.com/pymhq" target="_blank">@pymhq</a>, organized by quarter (newest first).</p>
+                  <p>A timeline of community contributions and milestones from the vLLM ecosystem in 2026: big-feature releases alongside my own engagements as <a href="https://github.com/pymhq" target="_blank">@pymhq</a>, organized by quarter (newest first).</p>
                </div>
             </article>
             <p style="font-size: 0.82em; color: #888; line-height: 1.6;">
@@ -169,14 +169,14 @@ img {
 
             <h3>pymhq Contributions</h3>
             <ul>
-               <li><strong>May 14</strong> &mdash; <a href="https://github.com/vllm-project/vllm/issues/42687" target="_blank">vllm#42687</a> (issue): Gemma-4 fails to start on GPUs with &lt;70GB memory because the default <code>max_num_batched_tokens</code> falls below the multimodal token-size threshold. Capacity-planning footgun for sub-H100 multimodal deployments.</li>
-               <li><strong>May 13</strong> &mdash; <a href="https://github.com/vllm-project/vllm/pull/42536" target="_blank">vllm#42536</a> (PR review): Remove verifier model type check in speculative config. Stale guard removed now that the speculator stack handles the check itself. Merged.</li>
+               <li><strong>May 14</strong>: <a href="https://github.com/vllm-project/vllm/issues/42687" target="_blank">vllm#42687</a> (issue): Gemma-4 fails to start on GPUs with &lt;70GB memory because the default <code>max_num_batched_tokens</code> falls below the multimodal token-size threshold. Capacity-planning footgun for sub-H100 multimodal deployments.</li>
+               <li><strong>May 13</strong>: <a href="https://github.com/vllm-project/vllm/pull/42536" target="_blank">vllm#42536</a> (PR review): Remove verifier model type check in speculative config. Stale guard removed now that the speculator stack handles the check itself. Merged.</li>
             </ul>
 
-            <h3>May 26 &mdash; EAGLE 3.1: Stabilizing the Drafter Against Attention Drift</h3>
+            <h3>May 26: EAGLE 3.1: Stabilizing the Drafter Against Attention Drift</h3>
 
             <p>
-               The EAGLE, vLLM, and TorchSpec teams jointly published <a href="https://vllm.ai/blog/2026-05-26-eagle-3-1" target="_blank">EAGLE 3.1</a>, an enhanced speculative-decoding algorithm that tackles <em>attention drift</em> &mdash; the instability that degrades EAGLE-3 drafting under different chat templates, long-context inputs, and out-of-distribution system prompts.
+               The EAGLE, vLLM, and TorchSpec teams jointly published <a href="https://vllm.ai/blog/2026-05-26-eagle-3-1" target="_blank">EAGLE 3.1</a>, an enhanced speculative-decoding algorithm that tackles <em>attention drift</em>: the instability that degrades EAGLE-3 drafting under different chat templates, long-context inputs, and out-of-distribution system prompts.
             </p>
 
             <div class="release-note">
@@ -197,7 +197,7 @@ img {
             </p>
 
             <p>
-               <strong>Why it matters here:</strong> attention drift was a known failure mode for the EAGLE-style draft heads this newsletter tracks &mdash; the same family as P-EAGLE. EAGLE 3.1 lands in vLLM <a href="https://github.com/vllm-project/vllm/releases/tag/v0.22.0" target="_blank">v0.22.0</a>.
+               <strong>Why it matters here:</strong> attention drift was a known failure mode for the EAGLE-style draft heads this newsletter tracks, the same family as P-EAGLE. EAGLE 3.1 lands in vLLM <a href="https://github.com/vllm-project/vllm/releases/tag/v0.22.0" target="_blank">v0.22.0</a>.
             </p>
 
             <p>
@@ -216,19 +216,19 @@ img {
             <h2>Q1 2026 (Jan&ndash;Mar)</h2>
 
             <p>
-               The launch quarter &mdash; vLLM 0.16.0 shipped P-EAGLE on Feb 26, the Model Acceleration SIG kicked off mid-month, and efficient multi-LoRA serving for MoE models landed alongside the release.
+               The launch quarter: vLLM 0.16.0 shipped P-EAGLE on Feb 26, the Model Acceleration SIG kicked off mid-month, and efficient multi-LoRA serving for MoE models landed alongside the release.
             </p>
 
             <h3>pymhq Contributions</h3>
             <ul>
-               <li><strong>Mar 30</strong> &mdash; <a href="https://github.com/vllm-project/speculators/issues/335" target="_blank">speculators#335</a> (RFC comment): Use vLLM's <code>extract_hidden_states</code> system (and enable online training). Wires the hidden-states extraction path from <a href="https://github.com/vllm-project/vllm/issues/33118" target="_blank">vllm#33118</a> into the speculators training loop &mdash; prerequisite for online training of EAGLE-style draft heads.</li>
-               <li><strong>Mar 12</strong> &mdash; <a href="https://github.com/vllm-project/speculators/issues/292" target="_blank">speculators#292</a> (RFC comment): Add P-EAGLE support in training. Carries the parallel-drafting collapse back into the training recipe.</li>
-               <li><strong>Mar 10</strong> &mdash; <a href="https://github.com/vllm-project/vllm/issues/36718" target="_blank">vllm#36718</a> (issue): vLLM 0.15.0 startup on H200 fails inside deep_gemm. Production-deployment regression.</li>
-               <li><strong>Feb 28</strong> &mdash; <a href="https://github.com/vllm-project/vllm/issues/26679" target="_blank">vllm#26679</a> (comment): Ensure output consistency when using LoRA with Eagle3 Speculative Decoding. Follow-up to the Feb 23 SIG discussion.</li>
-               <li><strong>Feb 16</strong> &mdash; <a href="https://github.com/vllm-project/vllm/issues/34643" target="_blank">vllm#34643</a> (issue): vLLM leaves orphan processes when parent dies on OOM. Surfaced during Qwen3 30B Coder testing; raised at the Feb 16 SIG.</li>
+               <li><strong>Mar 30</strong>: <a href="https://github.com/vllm-project/speculators/issues/335" target="_blank">speculators#335</a> (RFC comment): Use vLLM's <code>extract_hidden_states</code> system (and enable online training). Wires the hidden-states extraction path from <a href="https://github.com/vllm-project/vllm/issues/33118" target="_blank">vllm#33118</a> into the speculators training loop: prerequisite for online training of EAGLE-style draft heads.</li>
+               <li><strong>Mar 12</strong>: <a href="https://github.com/vllm-project/speculators/issues/292" target="_blank">speculators#292</a> (RFC comment): Add P-EAGLE support in training. Carries the parallel-drafting collapse back into the training recipe.</li>
+               <li><strong>Mar 10</strong>: <a href="https://github.com/vllm-project/vllm/issues/36718" target="_blank">vllm#36718</a> (issue): vLLM 0.15.0 startup on H200 fails inside deep_gemm. Production-deployment regression.</li>
+               <li><strong>Feb 28</strong>: <a href="https://github.com/vllm-project/vllm/issues/26679" target="_blank">vllm#26679</a> (comment): Ensure output consistency when using LoRA with Eagle3 Speculative Decoding. Follow-up to the Feb 23 SIG discussion.</li>
+               <li><strong>Feb 16</strong>: <a href="https://github.com/vllm-project/vllm/issues/34643" target="_blank">vllm#34643</a> (issue): vLLM leaves orphan processes when parent dies on OOM. Surfaced during Qwen3 30B Coder testing; raised at the Feb 16 SIG.</li>
             </ul>
 
-            <h3>Mar 30 &mdash; Extracting Hidden States from vLLM</h3>
+            <h3>Mar 30: Extracting Hidden States from vLLM</h3>
 
             <p>
                The vLLM team published <a href="https://vllm.ai/blog/2026-03-30-extract-hidden-states" target="_blank">Extracting hidden states from vLLM</a> (by Fynn Schmitt-Ulms), introducing a native hidden-states extraction system landing in vLLM 0.18.0+. It closes the long-standing gap that forced downstream training libraries to either swap in a separate transformer implementation (losing vLLM's performance) or patch vLLM internals (creating maintenance burden) just to capture intermediate-layer representations.
@@ -237,7 +237,7 @@ img {
             <div class="release-note">
                <strong>How it works</strong>
                <ul style="margin-top: 8px;">
-                  <li>Reuses existing Eagle-3 model pathways and the KV Connector API &mdash; no bespoke hooks per model.</li>
+                  <li>Reuses existing Eagle-3 model pathways and the KV Connector API, no bespoke hooks per model.</li>
                   <li>Stores hidden states in dummy draft-model attention layers via vLLM's paged memory system.</li>
                   <li>Flexible output sinks: disk or device-to-device transfer.</li>
                   <li>No overhead on standard inference workloads when the feature is off.</li>
@@ -245,11 +245,11 @@ img {
             </div>
 
             <p>
-               As a concrete sizing example, Qwen3-8B with 8k tokens across 4 layers produces 268 MB of FP16 hidden-state data &mdash; manageable for offline capture, and the motivation behind ongoing work on async writes and device-to-device connectors for multi-node training scenarios.
+               As a concrete sizing example, Qwen3-8B with 8k tokens across 4 layers produces 268 MB of FP16 hidden-state data: manageable for offline capture, and the motivation behind ongoing work on async writes and device-to-device connectors for multi-node training scenarios.
             </p>
 
             <p>
-               <strong>Why it matters for speculative decoding:</strong> hidden states are the training signal for EAGLE-style draft heads (including P-EAGLE). A performant, native extraction path is the prerequisite for online training of these draft models &mdash; which is exactly what <a href="https://github.com/vllm-project/speculators/issues/335" target="_blank">speculators#335</a> is wiring up on the training side.
+               <strong>Why it matters for speculative decoding:</strong> hidden states are the training signal for EAGLE-style draft heads (including P-EAGLE). A performant, native extraction path is the prerequisite for online training of these draft models, which is exactly what <a href="https://github.com/vllm-project/speculators/issues/335" target="_blank">speculators#335</a> is wiring up on the training side.
             </p>
 
             <p>
@@ -257,13 +257,13 @@ img {
             </p>
             <ul>
                <li><a href="https://vllm.ai/blog/2026-03-30-extract-hidden-states" target="_blank">vLLM blog: Extracting hidden states from vLLM</a></li>
-               <li>RFC: <a href="https://github.com/vllm-project/vllm/issues/33118" target="_blank">vllm#33118</a> &mdash; hidden states extraction</li>
+               <li>RFC: <a href="https://github.com/vllm-project/vllm/issues/33118" target="_blank">vllm#33118</a>, hidden states extraction</li>
             </ul>
 
-            <h3>Feb 26 &mdash; Speculative Decoding: P-EAGLE Goes Live in vLLM 0.16.0</h3>
+            <h3>Feb 26: Speculative Decoding: P-EAGLE Goes Live in vLLM 0.16.0</h3>
 
             <p>
-               <a href="https://github.com/vllm-project/vllm/releases/tag/v0.16.0" target="_blank">vLLM 0.16.0</a> shipped with P-EAGLE support &mdash; a meaningful milestone for speculative decoding in production inference. The release bundles several related improvements:
+               <a href="https://github.com/vllm-project/vllm/releases/tag/v0.16.0" target="_blank">vLLM 0.16.0</a> shipped with P-EAGLE support: a meaningful milestone for speculative decoding in production inference. The release bundles several related improvements:
             </p>
 
             <div class="release-note">
@@ -277,7 +277,7 @@ img {
 
             <h4>What is P-EAGLE?</h4>
             <p>
-               P-EAGLE (Parallel-Drafting EAGLE) rethinks the drafting step in EAGLE-style speculative decoding. Where EAGLE generates K draft tokens through K sequential forward passes, P-EAGLE collapses them into a <em>single</em> forward pass &mdash; cutting the overhead of the draft phase significantly. The result is a throughput lift that comes essentially for free once the checkpoints are in place.
+               P-EAGLE (Parallel-Drafting EAGLE) rethinks the drafting step in EAGLE-style speculative decoding. Where EAGLE generates K draft tokens through K sequential forward passes, P-EAGLE collapses them into a <em>single</em> forward pass, cutting the overhead of the draft phase significantly. The result is a throughput lift that comes essentially for free once the checkpoints are in place.
             </p>
 
             <p>
@@ -299,10 +299,10 @@ img {
                </li>
             </ul>
 
-            <h3>Feb 26 &mdash; Speeding Up Multi-LoRA Serving for MoE Models</h3>
+            <h3>Feb 26: Speeding Up Multi-LoRA Serving for MoE Models</h3>
 
             <p>
-               Also on Feb 26, the vLLM team published work on efficient multi-LoRA serving for Mixture-of-Experts models &mdash; a problem that grows quickly in complexity as the number of fine-tuned variants scales. The approach targets the specific characteristics of MoE routing to reduce overhead when switching between adapters.
+               Also on Feb 26, the vLLM team published work on efficient multi-LoRA serving for Mixture-of-Experts models: a problem that grows quickly in complexity as the number of fine-tuned variants scales. The approach targets the specific characteristics of MoE routing to reduce overhead when switching between adapters.
             </p>
 
             <p>
@@ -314,29 +314,29 @@ img {
                <li><a href="https://aws.amazon.com/blogs/machine-learning/efficiently-serve-dozens-of-fine-tuned-models-with-vllm-on-amazon-sagemaker-ai-and-amazon-bedrock/" target="_blank">Amazon Science blog: Efficiently Serve Dozens of Fine-Tuned Models with vLLM on Amazon SageMaker AI and Amazon Bedrock</a></li>
             </ul>
 
-            <h3>Feb 23 &mdash; vLLM SIG Model Acceleration: Second Meeting</h3>
+            <h3>Feb 23: vLLM SIG Model Acceleration: Second Meeting</h3>
 
             <div class="sig-box">
-               <div class="sig-date">Feb 23, 2026 &mdash; Second Meeting</div>
+               <div class="sig-date">Feb 23, 2026: Second Meeting</div>
                <ul>
-                  <li>Explored the interaction between LoRA adapters and EAGLE draft heads &mdash; specifically how LoRA fine-tuning affects acceptance length and what that means for speculative decoding pipelines.</li>
+                  <li>Explored the interaction between LoRA adapters and EAGLE draft heads: specifically how LoRA fine-tuning affects acceptance length and what that means for speculative decoding pipelines.</li>
                   <li>Discussed feasibility of integrating these patterns upstream in vLLM.</li>
                </ul>
             </div>
 
-            <h3>Feb 16 &mdash; vLLM SIG Model Acceleration: Inaugural Meeting (+ vllm#34643)</h3>
+            <h3>Feb 16: vLLM SIG Model Acceleration: Inaugural Meeting (+ vllm#34643)</h3>
 
             <p>
-               February marked the launch of the <strong>Model Acceleration SIG</strong> within the vLLM community &mdash; a dedicated working group covering quantization and speculative decoding.
+               February marked the launch of the <strong>Model Acceleration SIG</strong> within the vLLM community: a dedicated working group covering quantization and speculative decoding.
             </p>
 
             <div class="sig-box">
-               <div class="sig-date">Feb 16, 2026 &mdash; Inaugural Meeting &nbsp;<span style="font-size:0.85em;font-weight:400;color:#888;">(Year of the Horse 🐴)</span></div>
+               <div class="sig-date">Feb 16, 2026: Inaugural Meeting &nbsp;<span style="font-size:0.85em;font-weight:400;color:#888;">(Year of the Horse 🐴)</span></div>
                <ul>
-                  <li>Discussed the hidden states extraction RFC: <a href="https://github.com/vllm-project/vllm/issues/33118" target="_blank">#33118</a> &mdash; a prerequisite for enabling EAGLE-style draft heads without model-specific hooks.</li>
+                  <li>Discussed the hidden states extraction RFC: <a href="https://github.com/vllm-project/vllm/issues/33118" target="_blank">#33118</a>, a prerequisite for enabling EAGLE-style draft heads without model-specific hooks.</li>
                   <li>Reviewed an OOM-handling bug surfaced during testing with Qwen3 30B Coder: <a href="https://github.com/vllm-project/vllm/issues/34643" target="_blank">#34643</a>.</li>
                </ul>
-               <img src="/assets/blog/vllm/sig-meeting-0216.png" alt="vLLM SIG Model Acceleration inaugural meeting recording — Feb 16, 2026" class="img-fluid" style="max-width: 100%; height: auto; margin-top: 12px; border-radius: 4px;">
+               <img src="/assets/blog/vllm/sig-meeting-0216.png" alt="vLLM SIG Model Acceleration inaugural meeting recording: Feb 16, 2026" class="img-fluid" style="max-width: 100%; height: auto; margin-top: 12px; border-radius: 4px;">
             </div>
 
 

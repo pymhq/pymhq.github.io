@@ -2,7 +2,7 @@
 <rect x="0" y="0" width="1200" height="630" fill="#ffffff"/>
 <rect x="0" y="0" width="1200" height="10" fill="#5b6ee1"/>
 <text x="70" y="78" font-size="46" font-weight="700" fill="#222222">Three innovation cycles of the past decade</text>
-<text x="70" y="118" font-size="23" fill="#666">MLSys 2026 reading guide &#8212; NLP &#8594; Cloud Native &#8594; LLM / AI Native</text>
+<text x="70" y="118" font-size="23" fill="#666">MLSys 2026 reading guide: NLP &#8594; Cloud Native &#8594; LLM / AI Native</text>
 <line x1="70" y1="170" x2="104" y2="170" stroke="#e8923c" stroke-width="5" stroke-linecap="round"/>
 <text x="114" y="176" font-size="20" fill="#222222">NLP / Conversational AI</text>
 <line x1="407" y1="170" x2="441" y2="170" stroke="#2f9e8f" stroke-width="5" stroke-linecap="round"/>

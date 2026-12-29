@@ -30,8 +30,7 @@ keeps the habit and fools nobody.
 
 ### ZH side
 
-Chinese prose normally takes `——`, and roughly 3,000 of them are already on this
-site. New Chinese content still does not use it. Reach for `，` `：` `（）` or a
+Chinese prose normally takes `——`. This site does not use it. Reach for `，` `：` `（）` or a
 full stop instead:
 
 | ❌ | ✅ |
@@ -41,14 +40,15 @@ full stop instead:
 
 Everything else in `ZH-TRANSLATION-SOP.md` (全角标点、中英文之间空格) still applies.
 
-## Scope: new content only
+## Scope: every page
 
-The rule starts 2026-08-14 and is not retroactive. The 3,288 existing instances
-stay: rewriting a decade of posts would churn every page for a habit that only
-matters going forward, and the older essays have their own settled voice.
+The rule started 2026-08-14 for new content only. On 2026-12-29 every existing
+page was cleaned as well, titles, body text, `<meta>` text, SVG labels and social
+cards included, so any em dash visible on a page is now a regression.
 
-One exception, so the rule actually takes hold: if you are already editing a
-sentence for other reasons, fix its dashes on the way past.
+One exception: a table cell whose whole content is `—`, meaning "empty", keeps it.
+
+Code comments and internal docs are outside the rule.
 
 ## Check before committing
 
@@ -56,7 +56,7 @@ sentence for other reasons, fix its dashes on the way past.
 # added lines in the working tree / staged diff that introduce a dash
 python3 scripts/check_dashes.py
 
-# a specific file, whole-file scan (expect legacy hits on old posts)
+# a specific file, whole-file scan (hits inside code comments are harmless)
 python3 scripts/check_dashes.py --files blog/2026/newpost/index.html
 ```
 

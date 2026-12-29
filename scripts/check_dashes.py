@@ -16,13 +16,14 @@ The en dash U+2013 is legal between numbers or dates (2023-2026, pp. 14-18) and
 illegal in prose, so it is reported as a warning with the line for a human to
 judge, never as a failure.
 
-Two escape hatches, both narrow:
+Three escape hatches, all narrow:
 
   * The files that DEFINE the rule (WRITING-SOP.md and this script) have to
     spell the banned characters out, so they are skipped wholesale.
   * Any single line containing the token `dash-ok` is exempt. Use it only when
     quoting someone else's text verbatim, where silently repunctuating them
     would be a misquote.
+  * A table cell whose whole content is one dash means "empty" and is allowed.
 
 Usage:
     python3 scripts/check_dashes.py                  # staged + unstaged vs HEAD
@@ -48,6 +49,8 @@ TEXT_SUFFIXES = {".html", ".md", ".xml", ".txt", ".json", ".py", ".css", ".js"}
 # The rule's own definition has to quote the characters it bans.
 SELF_EXEMPT = {"WRITING-SOP.md", "scripts/check_dashes.py"}
 LINE_EXEMPT = "dash-ok"
+# An element holding nothing but a dash is an empty table cell, not prose.
+EMPTY_CELL = re.compile(r">\s*(?:%s|&mdash;)\s*</" % EM)
 
 
 def diff_added_lines(staged_only: bool) -> list[tuple[str, int, str]]:
@@ -122,6 +125,7 @@ def main() -> int:
             continue
         if path in SELF_EXEMPT or LINE_EXEMPT in text:
             continue
+        text = EMPTY_CELL.sub("></", text)
         if EM in text or ENTITY.search(text):
             fails.append((path, lineno, text))
         elif EN in text and not RANGE_EN.search(text):

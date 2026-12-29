@@ -123,7 +123,7 @@
     <!-- sea inside the panel -->
     <path d="M 935,624 C 965,610 990,616 1015,606 C 1040,596 1065,602 1090,592 C 1115,583 1140,588 1160,580 L 1160,660 L 935,660 Z"
           fill="#b9d8e8" stroke="#333" stroke-width="1.6"/>
-    <text x="1047" y="568" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="bold" letter-spacing="1" fill="#2f2a24">La Côte d'Azur — détail</text>
+    <text x="1047" y="568" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="bold" letter-spacing="1" fill="#2f2a24">La Côte d'Azur: détail</text>
     <text x="1085" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" font-style="italic" fill="#3d6e8c">Mer Méditerranée</text>
     <g font-family="Georgia,serif" font-size="11.5" fill="#2f2a24">
       <circle cx="963" cy="620" r="4" fill="#d1352b" stroke="#fff" stroke-width="1.3"/>
