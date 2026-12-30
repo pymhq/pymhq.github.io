@@ -234,7 +234,7 @@
                <div class="lbl">Contents</div>
                <ol>
                   <li><a href="#foundation-model">Foundation Model: Open vs Closed</a></li>
-                  <li><a href="#trust-safety">Alignment, Trust &amp; Safety, Interpretability, Evaluation &amp; Benchmark</a></li>
+                  <li><a href="#trust-safety">Trust &amp; Safety, Alignment, Interpretability, Evaluation &amp; Benchmark</a></li>
                   <li><a href="#post-training-rl">Post-Training RL<span class="t26">2026</span></a></li>
                   <li><a href="#academia-industry">Academia vs Industry Fusion</a></li>
                   <li><a href="#neo-labs">Neo Labs<span class="t26">2026</span></a></li>
@@ -512,7 +512,7 @@
             </div>
             <br>
 
-            <h2 id="trust-safety">Alignment, Trust & Safety, Interpretability, Evaluation & Benchmark</h2>
+            <h2 id="trust-safety">Trust & Safety, Alignment, Interpretability, Evaluation & Benchmark</h2>
             <div class="comment-note-2026">
                <span class="note-date">Related post ·</span> I wrote a dedicated deep dive on evaluation: <a href="/blog/2026/evals/">The State of AI Evaluation: Models, Agents, Products and Physical AI</a>.
             </div>
@@ -533,6 +533,9 @@
             </div>
             <div class="comment-note-2026">
                <span class="note-date">Dec 4, 2026 ·</span> Anthropic co-founder and Chief Science Officer <em>Jared Kaplan</em> published <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank">"Measuring model capabilities for pacing the frontier"</a>, responding to OpenAI Chief Scientist <em>Jakub Pachocki</em>'s proposal to pace the frontier by pretraining loss. Kaplan argues loss alone is a poor limit: it misses gains from RL (GPT-4.5 has lower loss than o3 yet a lower AECI score, 137 vs 149), it can be gamed by training choices, and capping pretraining would push labs toward riskier RL. Instead he proposes tracking several metrics together: post-training capability (ECI/AECI), evasion of monitors, and how much AI accelerates AI research.
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">Dec 3, 2026 ·</span> <em>Jack Lindsey</em> of Anthropic published <a href="https://transformer-circuits.pub/2026/priorities-update/index.html" target="_blank">"Interpretability team priorities update"</a>. The team is shifting from a long-term agenda of fully decomposing models into interpretable components toward research likely to affect AI safety work immediately or within 6 to 18 months. Current directions: white-box monitoring for unverbalized misaligned reasoning, root-causing problematic behaviors, mechanistic localization, generalization science, metamodels that decode activations, and the basic science of LLM cognition.
             </div>
             <div class="comment-note-2026">
                <span class="note-date">Nov 2026 ·</span> Anthropic CEO <a href="https://x.com/DarioAmodei/status/2127395811915145423?s=20" target="_blank">@DarioAmodei</a> published <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank">"We Must Pace the Frontier, Part 2"</a>, a follow-up to the September essay below, arguing self-regulation alone is not enough and proposing frontier AI legislation as a federal floor: risk assessments covering internal deployment, mandatory third-party testing with power to block releases, a 60 to 90 day speed limit on recursive self-improvement, and capability thresholds that require matching safety and security. Anthropic's own steps include delaying its next pretraining run by at least six weeks and moving over 100 more staff to alignment, security and safeguards.
@@ -1053,7 +1056,7 @@
                <div class="lbl">目录</div>
                <ol>
                   <li><a href="#foundation-model-zh">基础模型：开权 vs 闭源</a></li>
-                  <li><a href="#trust-safety-zh">对齐、信任与安全、可解释性、评测与基准</a></li>
+                  <li><a href="#trust-safety-zh">信任与安全、对齐、可解释性、评测与基准</a></li>
                   <li><a href="#post-training-rl-zh">后训练强化学习<span class="t26">2026</span></a></li>
                   <li><a href="#academia-industry-zh">学术界与产业界的融合</a></li>
                   <li><a href="#neo-labs-zh">新型实验室<span class="t26">2026</span></a></li>
@@ -1333,7 +1336,7 @@
             </div>
             <br>
 
-            <h2 id="trust-safety-zh">对齐、信任与安全、可解释性、评测与基准</h2>
+            <h2 id="trust-safety-zh">信任与安全、对齐、可解释性、评测与基准</h2>
             <div class="comment-note-2026">
                <span class="note-date">相关文章 ·</span> 关于评测，我写了一篇专门的深度文章：<a href="/blog/2026/evals/">AI 评测综述：模型、智能体、产品与物理 AI</a>。
             </div>
@@ -1354,6 +1357,9 @@
             </div>
             <div class="comment-note-2026">
                <span class="note-date">2026 年 12 月 4 日 ·</span> Anthropic 联合创始人兼首席科学官 <em>Jared Kaplan</em> 发表了<a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank">《Measuring model capabilities for pacing the frontier》</a>，回应 OpenAI 首席科学家 <em>Jakub Pachocki</em> 以预训练损失（loss）作为前沿“限速”指标的提议。Kaplan 认为单看损失并不够：它无法反映强化学习带来的提升（GPT-4.5 的损失低于 o3，AECI 得分却更低，137 对 149），可以被训练选择“操纵”，而且限制预训练会把各实验室推向风险更高的强化学习。他主张同时追踪多项指标：训练后的整体能力（ECI/AECI）、规避监控的能力，以及 AI 对 AI 研究的加速程度。
+            </div>
+            <div class="comment-note-2026">
+               <span class="note-date">2026 年 12 月 3 日 ·</span> Anthropic 的 <em>Jack Lindsey</em> 发表了<a href="https://transformer-circuits.pub/2026/priorities-update/index.html" target="_blank">《Interpretability team priorities update》</a>，介绍可解释性团队的重点调整：从“将模型完整分解为可解释组件”的长期议程，转向能够立即或在 6 至 18 个月内影响 AI 安全工作的研究。目前的方向包括：以白盒监控发现模型未说出口的失对齐推理、追溯问题行为的根本原因、机制定位、泛化科学、用于解码激活值的元模型，以及大语言模型认知的基础科学。
             </div>
             <div class="comment-note-2026">
                <span class="note-date">2026 年 11 月 ·</span> Anthropic 首席执行官 <a href="https://x.com/DarioAmodei/status/2127395811915145423?s=20" target="_blank">@DarioAmodei</a> 发表了<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank">《We Must Pace the Frontier, Part 2》</a>，作为下方 9 月文章的续篇，认为仅靠行业自律远远不够，主张以联邦“底线”方式立法监管前沿 AI：风险评估覆盖内部部署，强制第三方测试并有权阻止发布，对递归式自我改进设定 60 到 90 天的“限速”等待期，模型越过能力阈值时须配套相应的安全与安保要求。Anthropic 自身的举措包括将下一个模型的预训练推迟至少六周，并再调配 100 多名技术人员投入对齐、安全与防护工作。
